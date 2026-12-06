@@ -15,7 +15,7 @@ README_PATH = ROOT / "README.md"
 PROFILE_PATH = ROOT / "data" / "profile.json"
 STATS_PATH = ROOT / "data" / "github-stats.json"
 SITE_SOURCE_PATH = ROOT / "src" / "pages" / "index.astro"
-CSS_PATH = ROOT / "src" / "styles" / "global.css"
+CSS_PATH = ROOT / "src" / "styles" / "exhibition.css"
 SCRIPT_PATH = ROOT / "src" / "scripts" / "site.ts"
 DIST_PATH = ROOT / "dist"
 BASE_PATH = "/DiegoRomanP/"
@@ -34,8 +34,6 @@ def normalize_uri_for_scheme_check(value):
 
 
 class PageAudit(HTMLParser):
-    """Collect structural and local-resource details from the built static page."""
-
     def __init__(self):
         super().__init__(convert_charrefs=True)
         self.tags = []
@@ -77,7 +75,7 @@ class PageAudit(HTMLParser):
             self.resource_paths.append(attrs["srcset"])
         if tag == "script" and attrs.get("src"):
             self.resource_paths.append(attrs["src"])
-        if tag == "link" and attrs.get("rel") in {"stylesheet", "icon"} and attrs.get("href"):
+        if tag == "link" and attrs.get("rel") in {"stylesheet", "icon", "preload"} and attrs.get("href"):
             self.resource_paths.append(attrs["href"])
             if attrs.get("rel") == "icon":
                 self.icon_paths.append(attrs["href"])
@@ -289,23 +287,41 @@ class ProfileReadmeTests(unittest.TestCase):
         )
         self.assertIn("Diego Román", self.page.text)
         self.assertIn(self.profile["intro"], self.page.text)
-        for project in self.profile["projects"]:
+        showcase = self.profile["readmeShowcase"]
+        for pillar in showcase["pillars"]:
+            with self.subTest(pillar=pillar["number"]):
+                self.assertIn(pillar["title"], self.page.text)
+        for project in showcase["featuredProjects"]:
             with self.subTest(project=project["id"]):
                 self.assertIn(project["name"], self.page.text)
                 self.assertEqual(self.page.links.count(project["url"]), 1)
+        for project in showcase["ecosystemProjects"]:
+            with self.subTest(project=project["id"]):
+                self.assertIn(project["name"], self.page.text)
+                self.assertEqual(self.page.links.count(project["url"]), 1)
+        self.assertIn("https://safe-a-life-frontend.vercel.app", self.page.links)
+        self.assertIn("https://github.com/DiegoRomanP/context-ia-obsidian/releases/tag/v0.1.0", self.page.links)
         for language in self.stats["metrics"]["languages"][:4]:
             self.assertIn(language["name"], self.page.text)
             count_label = "repositorio" if language["count"] == 1 else "repositorios"
             self.assertIn(f"{language['count']} {count_label}", self.page.text)
         if len(self.stats["metrics"]["languages"]) > 4:
             self.assertIn("Otros lenguajes", self.page.text)
+        self.assertIn(self.profile["education"]["degree"], self.page.text)
+        self.assertIn(self.profile["education"]["institution"], self.page.text)
+        for item in self.profile["education"]["complementary"]:
+            self.assertIn(item["name"], self.page.text)
+            self.assertIn(item["institution"], self.page.text)
+        for course in self.profile["education"]["courses"]:
+            self.assertIn(course, self.page.text)
         for landmark in ("header", "nav", "main", "footer"):
             self.assertIn(landmark, self.page.tags)
         self.assertIn("skip-link", self.html)
+        expected_fragments = {"contenido", "inicio", "proyectos", "plugins", "github-stats", "formacion"}
+        self.assertTrue(expected_fragments.issubset(set(self.page.fragments)))
         for fragment in self.page.fragments:
             with self.subTest(fragment=fragment):
                 self.assertIn(fragment, self.page.ids)
-        self.assertIn("https://github.com/DiegoRomanP/context-ia-obsidian/releases/tag/v0.1.0", self.page.links)
         self.assertTrue(all(alt.strip() for alt in self.page.image_alts))
 
     def test_built_resources_are_local_base_aware_and_free_of_trackers(self):
@@ -319,9 +335,19 @@ class ProfileReadmeTests(unittest.TestCase):
                 self.assertTrue((DIST_PATH / relative_path).is_file(), resource)
                 self.assertFalse(resource.startswith("//"))
 
+        preloaded_fonts = [path for path in self.page.resource_paths if path.endswith(".woff2")]
+        self.assertGreaterEqual(len(preloaded_fonts), 2)
+        css_font_urls = re.findall(r'url\("(/DiegoRomanP/assets/fonts/[^"]+\.woff2)"\)', self.css)
+        self.assertGreaterEqual(len(css_font_urls), 6)
+        for font_url in css_font_urls:
+            with self.subTest(font=font_url):
+                self.assertTrue((DIST_PATH / font_url.removeprefix(BASE_PATH)).is_file(), font_url)
+
         self.assertTrue(all(alt.strip() for alt in self.page.image_alts))
         self.assertFalse(any(attribute.lower().startswith("on") for attribute in self.page.attributes))
         self.assertNotRegex(self.html, r"(?i)google-analytics|googletagmanager|plausible\.io|hotjar")
+        self.assertNotRegex(self.html, r"(?i)img\.shields\.io")
+        self.assertNotRegex(self.css, r"(?i)img\.shields\.io")
         for tag, attribute, raw_value in self.page.url_attributes:
             values = raw_value.split(",") if attribute == "srcset" else [raw_value]
             for value in values:
@@ -334,9 +360,20 @@ class ProfileReadmeTests(unittest.TestCase):
                         self.assertEqual(parsed.scheme.lower(), "https")
                     else:
                         self.assertTrue(uri.startswith(BASE_PATH) or uri.startswith("#"))
-        self.assertIn("github-languages.svg", self.html)
-        self.assertIn("lexitrace-flow.svg", self.html)
-        self.assertIn("lexitrace-flow-mobile.svg", self.html)
+        for expected_asset in (
+            "monolith-mesh.png",
+            "github-telemetry-dark.svg",
+            "github-telemetry-light.svg",
+            "github-languages.svg",
+            "lexitrace-flow.svg",
+            "lexitrace-flow-mobile.svg",
+        ):
+            with self.subTest(expected_asset=expected_asset):
+                self.assertIn(expected_asset, self.html)
+                self.assertTrue(
+                    any(path.endswith(expected_asset) for path in self.page.resource_paths),
+                    expected_asset,
+                )
 
         for asset in (ROOT / "public" / "assets").rglob("*.svg"):
             source = asset.read_text(encoding="utf-8")
@@ -463,21 +500,26 @@ class ProfileReadmeTests(unittest.TestCase):
         self.assertIn("Reviewer debe validar este alcance", maintenance)
 
     def test_system_theme_reduced_motion_mobile_layout_and_keyboard_focus_are_defined(self):
+        self.assertIn("@media (max-width: 920px)", self.css)
         self.assertIn("@media (max-width: 700px)", self.css)
         self.assertIn("@media (max-width: 380px)", self.css)
         self.assertIn("@media (prefers-color-scheme: dark)", self.css)
         self.assertIn("@media (prefers-reduced-motion: reduce)", self.css)
         self.assertIn(":focus-visible", self.css)
-        theme_button = re.search(r"\.theme-switcher button\s*\{([^}]+)\}", self.css)
+        self.assertIn("content-visibility: auto", self.css)
+        theme_button = re.search(r"\.theme-btn\s*\{([^}]+)\}", self.css)
         self.assertIsNotNone(theme_button)
         assert theme_button is not None
         self.assertRegex(theme_button.group(1), r"min-height:\s*44px")
         self.assertRegex(theme_button.group(1), r"min-width:\s*44px")
-        self.assertIn("data-theme=\"dark\"", self.css)
+        self.assertIn('data-theme="dark"', self.css)
         self.assertIn("motion/mini", self.script)
+        self.assertIn("localStorage", self.script)
+        self.assertIn("REDUCED_MOTION_QUERY", self.script)
         self.assertIn("controls.stop()", self.script)
         self.assertIn("IntersectionObserver", self.script)
         self.assertNotRegex(self.script, r"setInterval|requestAnimationFrame|canvas")
+        self.assertNotRegex(self.script, r"https?://")
 
     def test_cv_and_local_artifacts_are_not_ignored_into_the_public_build(self):
         rules = (ROOT / ".gitignore").read_text(encoding="utf-8").splitlines()
