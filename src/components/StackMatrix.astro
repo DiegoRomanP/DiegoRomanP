@@ -1,0 +1,39 @@
+---
+import type { StackBadgeGroup } from "../types";
+
+interface Props {
+  groups: StackBadgeGroup[];
+}
+
+const { groups } = Astro.props;
+---
+
+<section id="herramientas" class="exhibition-room stack-room" aria-labelledby="tools-title">
+  <div class="room-inner">
+    <div class="room-header" data-reveal>
+      <h2 id="tools-title" class="room-title">Stack Tecnológico por Dominio</h2>
+      <p class="room-subtitle">
+        Tecnologías verificables en los repositorios públicos; sin escalas artificiales de porcentaje.
+      </p>
+    </div>
+
+    <div class="stack-matrix">
+      {groups.map((group, index) => (
+        <article class="stack-row" data-reveal>
+          <div class="stack-row-head">
+            <span class="stack-index">{String(index + 1).padStart(2, "0")}</span>
+            <h3 class="stack-group-title">{group.label}</h3>
+          </div>
+          <ul class="local-badge-list">
+            {group.badges.map((badge) => (
+              <li class="local-badge" data-group={index}>
+                <span class="badge-dot" aria-hidden="true"></span>
+                <span>{badge.name}</span>
+              </li>
+            ))}
+          </ul>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

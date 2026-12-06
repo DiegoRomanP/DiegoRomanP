@@ -1,0 +1,31 @@
+---
+import type { ShowcasePillar } from "../types";
+
+interface Props {
+  pillars: ShowcasePillar[];
+  intro: string;
+}
+
+const { pillars, intro } = Astro.props;
+---
+
+<section class="exhibition-room pillars-band" aria-labelledby="pilares-title">
+  <div class="room-inner">
+    <div class="room-header pillars-header" data-reveal>
+      <div class="room-heading-group">
+        <h2 id="pilares-title" class="room-title"><span class="room-index">00</span> Tres líneas de trabajo</h2>
+      </div>
+      <p class="pillars-intro">{intro}</p>
+    </div>
+
+    <ol class="pillars-strip">
+      {pillars.map((pillar) => (
+        <li class="pillar-column" data-reveal>
+          <span class="pillar-number">{pillar.number}</span>
+          <h3 class="pillar-title">{pillar.title}</h3>
+          <p class="pillar-summary">{pillar.summary}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>

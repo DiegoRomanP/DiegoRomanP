@@ -1,0 +1,103 @@
+---
+import type { StatsSnapshot } from "../types";
+
+interface Props {
+  stats: StatsSnapshot;
+  baseUrl: string;
+}
+
+const { stats, baseUrl } = Astro.props;
+const shownLanguages = stats.metrics.languages.slice(0, 4);
+const otherLanguages = stats.metrics.languages.slice(4).reduce((total, language) => total + language.count, 0);
+const chartRows = shownLanguages.length + (otherLanguages > 0 ? 1 : 0) || 1;
+const chartHeight = 100 + chartRows * 34;
+const languageRows = shownLanguages.map((language) => ({ name: language.name, count: language.count }));
+if (otherLanguages > 0) languageRows.push({ name: "Otros lenguajes", count: otherLanguages });
+if (languageRows.length === 0) languageRows.push({ name: "Sin datos de lenguaje", count: 0 });
+const number = new Intl.NumberFormat("es-PE", { maximumFractionDigits: 0 });
+const timestamp = `${stats.generatedAt.slice(0, 10)} ${stats.generatedAt.slice(11, 16)} UTC`;
+---
+
+<section id="github-stats" class="exhibition-room telemetry-room" aria-labelledby="stats-title">
+  <div class="room-inner">
+    <div class="room-header" data-reveal>
+      <h2 id="stats-title" class="room-title"><span class="room-index">03</span> Telemetría Pública en GitHub</h2>
+      <p class="room-subtitle">
+        Lectura acotada a repositorios públicos propios sin forks extraídos directamente de la API de GitHub.
+      </p>
+    </div>
+
+    <dl class="telemetry-kpis" data-reveal>
+      <div class="telemetry-kpi">
+        <dt class="telemetry-kpi-label">Repositorios propios (sin forks)</dt>
+        <dd class="telemetry-kpi-value">{number.format(stats.metrics.publicOwnedRepositories)}</dd>
+      </div>
+      <div class="telemetry-kpi">
+        <dt class="telemetry-kpi-label">Seguidores públicos</dt>
+        <dd class="telemetry-kpi-value">{number.format(stats.metrics.followers)}</dd>
+      </div>
+      <div class="telemetry-kpi">
+        <dt class="telemetry-kpi-label">Estrellas totales</dt>
+        <dd class="telemetry-kpi-value">{number.format(stats.metrics.stars)}</dd>
+      </div>
+      <div class="telemetry-kpi">
+        <dt class="telemetry-kpi-label">Lenguajes principales</dt>
+        <dd class="telemetry-kpi-value">{number.format(stats.metrics.languages.length)}</dd>
+      </div>
+    </dl>
+
+    <div class="telemetry-visuals" data-reveal>
+      <div class="telemetry-card-frame">
+        <img
+          class="telemetry-card-img telemetry-card-dark"
+          src={`${baseUrl}assets/github-telemetry-dark.svg`}
+          alt="Telemetría pública en GitHub de Diego Román en tema oscuro"
+          width="920"
+          height="248"
+          loading="lazy"
+          decoding="async"
+        />
+        <img
+          class="telemetry-card-img telemetry-card-light"
+          src={`${baseUrl}assets/github-telemetry-light.svg`}
+          alt="Telemetría pública en GitHub de Diego Román en tema claro"
+          width="920"
+          height="248"
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
+
+      <div class="language-ledger">
+        <img
+          class="language-chart-img"
+          src={`${baseUrl}assets/github-languages.svg`}
+          alt="Gráfico de barras con el conteo de lenguajes principales declarados por repositorio público propio"
+          width="320"
+          height={chartHeight}
+          loading="lazy"
+          decoding="async"
+        />
+        <ul class="language-counts" aria-label="Conteo textual de repositorios por lenguaje principal">
+          {languageRows.map((language) => (
+            <li class="language-count-item">
+              <span class="language-count-name">{language.name}</span>
+              <strong class="language-count-value">
+                {number.format(language.count)} {language.count === 1 ? "repositorio" : "repositorios"}
+              </strong>
+            </li>
+          ))}
+        </ul>
+        <p class="telemetry-note">
+          El campo <code>language</code> de GitHub representa el lenguaje principal del repositorio, no sus bytes ni un nivel de dominio. Los repositorios sin lenguaje declarado se excluyen.
+        </p>
+      </div>
+    </div>
+
+    <p class="telemetry-source" data-reveal>
+      Snapshot: <time datetime={stats.generatedAt}>{timestamp}</time> · Fuentes:
+      <a href={stats.sources.profile}>perfil público</a> y
+      <a href={stats.sources.repositories}>repositorios propios</a> de la API de GitHub.
+    </p>
+  </div>
+</section>

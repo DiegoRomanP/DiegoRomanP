@@ -1,7 +1,14 @@
 ---
 import profile from "../../data/profile.json";
 import stats from "../../data/github-stats.json";
+import CredentialsRoom from "../components/CredentialsRoom.astro";
 import ExhibitionHero from "../components/ExhibitionHero.astro";
+import PillarsBand from "../components/PillarsBand.astro";
+import PluginsShowcase from "../components/PluginsShowcase.astro";
+import ProjectsGallery from "../components/ProjectsGallery.astro";
+import SiteFooter from "../components/SiteFooter.astro";
+import StackMatrix from "../components/StackMatrix.astro";
+import TelemetryRoom from "../components/TelemetryRoom.astro";
 import "../styles/exhibition.css";
 
 const baseUrl = import.meta.env.BASE_URL;
@@ -10,6 +17,7 @@ const canonicalUrl = new URL(
   baseUrl.replace(/^\/+/, ""),
   Astro.site ?? new URL("https://diegoromanp.github.io"),
 ).toString();
+const { readmeShowcase } = profile;
 ---
 
 <!doctype html>
@@ -54,8 +62,25 @@ const canonicalUrl = new URL(
   </head>
   <body>
     <a class="skip-link" href="#contenido">Saltar al contenido</a>
+    <div class="scroll-progress-bar" aria-hidden="true"></div>
+
     <ExhibitionHero profile={profile} stats={stats} baseUrl={baseUrl} />
-    <main id="contenido"></main>
+
+    <main id="contenido">
+      <PillarsBand pillars={readmeShowcase.pillars} intro={profile.intro} />
+      <ProjectsGallery
+        projects={readmeShowcase.featuredProjects}
+        visualTrace={readmeShowcase.visualTrace}
+        baseUrl={baseUrl}
+      />
+      <PluginsShowcase projects={readmeShowcase.ecosystemProjects} />
+      <TelemetryRoom stats={stats} baseUrl={baseUrl} />
+      <StackMatrix groups={readmeShowcase.stackBadgeGroups} />
+      <CredentialsRoom education={profile.education} />
+    </main>
+
+    <SiteFooter profile={profile} buildRevision={buildRevision} />
+
     <script>
       import "../scripts/site.ts";
     </script>

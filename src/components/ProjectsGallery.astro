@@ -1,0 +1,114 @@
+---
+import type { FeaturedProject, ReadmeShowcase } from "../types";
+
+interface Props {
+  projects: FeaturedProject[];
+  visualTrace: ReadmeShowcase["visualTrace"];
+  baseUrl: string;
+}
+
+const { projects, visualTrace, baseUrl } = Astro.props;
+
+const DOMAIN_BY_PROJECT_ID: Record<string, string> = {
+  "jaqaru-aprende": "fullstack",
+  "save-a-life": "fullstack",
+  studyai: "ia-rag",
+  lexitrace: "ia-rag",
+  "difusion-ddpm-sdedit": "dl-graphics",
+  "operacion-tigre": "dl-graphics",
+};
+---
+
+<section id="proyectos" class="exhibition-room projects-room" aria-labelledby="projects-title">
+  <div class="room-inner">
+    <div class="room-header projects-header" data-reveal>
+      <div class="room-heading-group">
+        <h2 id="projects-title" class="room-title"><span class="room-index">01</span> Proyectos Destacados</h2>
+        <p class="room-subtitle">
+          Seis sistemas seleccionados por restricciones de ingeniería, trazabilidad documental, entrenamiento desde cero y renderizado gráfico.
+        </p>
+      </div>
+
+      <div class="filter-bar" role="group" aria-label="Filtrar proyectos por dominio" data-project-filters>
+        <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">Todos</button>
+        <button type="button" class="filter-btn" data-filter="ia-rag" aria-pressed="false">IA &amp; RAG</button>
+        <button type="button" class="filter-btn" data-filter="fullstack" aria-pressed="false">Full Stack</button>
+        <button type="button" class="filter-btn" data-filter="dl-graphics" aria-pressed="false">DL &amp; Gráficos</button>
+      </div>
+    </div>
+
+    <div class="projects-catalog" data-projects-grid>
+      {projects.map((project, index) => {
+        const number = String(index + 1).padStart(2, "0");
+        const domain = DOMAIN_BY_PROJECT_ID[project.id] ?? "fullstack";
+        const liveUrl = "liveUrl" in project ? project.liveUrl : undefined;
+        const liveLabel = "liveLabel" in project && project.liveLabel ? project.liveLabel : "Demo en vivo";
+
+        return (
+          <article
+            class="project-plate"
+            data-domain={domain}
+            data-project-id={project.id}
+            data-reveal
+          >
+            <div class="plate-meta">
+              <span class="plate-index">{number}</span>
+              <span class="plate-period">{project.period}</span>
+              <span class="plate-category">{project.category}</span>
+            </div>
+
+            <h3 class="project-name">{project.name}</h3>
+            <p class="project-descriptor">{project.subtitle}</p>
+            <p class="project-summary">{project.summary}</p>
+            <p class="project-highlight">
+              <strong>Clave:</strong> {project.highlight}
+            </p>
+
+            <ul class="stack-tags" aria-label={`Tecnologías de ${project.name}`}>
+              {project.stack.map((tech) => (
+                <li class="stack-tag">{tech}</li>
+              ))}
+            </ul>
+
+            <div class="plate-actions">
+              <a
+                class="plate-link"
+                href={project.url}
+                aria-label={`Ver repositorio de ${project.name}`}
+              >
+                Ver repositorio <span aria-hidden="true">↗</span>
+              </a>
+              {liveUrl && (
+                <a
+                  class="plate-link plate-link-accent"
+                  href={liveUrl}
+                  aria-label={`${liveLabel} de ${project.name}`}
+                >
+                  {liveLabel} <span aria-hidden="true">↗</span>
+                </a>
+              )}
+            </div>
+          </article>
+        );
+      })}
+    </div>
+
+    <details class="trace-disclosure" data-reveal>
+      <summary>{visualTrace.summary}</summary>
+      <figure class="trace-figure">
+        <picture>
+          <source media="(min-width: 641px)" srcset={`${baseUrl}assets/lexitrace-flow.svg`} />
+          <img
+            src={`${baseUrl}assets/lexitrace-flow-mobile.svg`}
+            alt={visualTrace.alt}
+            width="760"
+            height="322"
+            loading="lazy"
+            decoding="async"
+          />
+        </picture>
+        <figcaption>{visualTrace.caption}</figcaption>
+      </figure>
+    </details>
+  </div>
+</section>

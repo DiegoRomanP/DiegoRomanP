@@ -9,17 +9,29 @@ interface Props {
 const { profile, buildRevision } = Astro.props;
 ---
 
-<footer class="site-footer">
-  <div class="container footer-inner">
-    <div>
-      <p class="footer-title">Seguimos la conversación.</p>
-      <p class="footer-note">Código, proyectos y formación en los enlaces públicos.</p>
+<footer class="exhibition-footer">
+  <div class="footer-inner">
+    <div class="footer-cta-band" data-reveal>
+      <div class="footer-cta-copy">
+        <p class="footer-cta-title">¿Revisamos el código?</p>
+        <p class="footer-cta-note">
+          Repositorios públicos, documentación de arquitectura y experimentos reproducibles en GitHub.
+        </p>
+      </div>
+      <a class="btn-exhibition btn-primary" href={profile.links.repositories}>
+        <span>Explorar repositorios</span>
+        <span aria-hidden="true">↗</span>
+      </a>
     </div>
-    <nav class="footer-links" aria-label="Enlaces profesionales">
-      <a href={profile.links.github}>GitHub <span aria-hidden="true">↗</span></a>
-      <a href={profile.links.linkedin}>LinkedIn <span aria-hidden="true">↗</span></a>
-      <a href={profile.links.repositories}>Repositorios <span aria-hidden="true">↗</span></a>
-    </nav>
-    <p class="build-revision">Build local/CI · revisión <code>{buildRevision}</code></p>
+
+    <div class="footer-bottom">
+      <p class="footer-identity">{profile.name} · @{profile.username}</p>
+      <nav class="footer-links" aria-label="Enlaces profesionales">
+        <a href={profile.links.github}>GitHub <span aria-hidden="true">↗</span></a>
+        <a href={profile.links.linkedin}>LinkedIn <span aria-hidden="true">↗</span></a>
+        <a href={profile.links.repositories}>Repositorios <span aria-hidden="true">↗</span></a>
+      </nav>
+      <p class="build-revision">Build estático Astro · revisión <code>{buildRevision}</code></p>
+    </div>
   </div>
 </footer>
