@@ -125,5 +125,302 @@
         "note": "formación en ICPNA"
       }
     ]
+  },
+  "readmeShowcase": {
+    "hero": {
+      "darkAsset": "public/assets/profile-hero-dark.svg",
+      "lightAsset": "public/assets/profile-hero-light.svg",
+      "alt": "Presentación visual de Diego Román: Ciencia de la Computación en la UNI, sistemas Full Stack, IA aplicada, modelos generativos y gráficos",
+      "width": 920,
+      "lead": "Estudiante de Ciencia de la Computación en la Universidad Nacional de Ingeniería (UNI) desde 2022. Diseño software full stack e IA aplicada con fuentes verificables, productos pensados para restricciones reales de conectividad y privacidad, modelos generativos entrenados desde cero y pipelines gráficos en OpenGL/GLSL.",
+      "badges": [
+        {
+          "label": "Portafolio Web",
+          "alt": "Portafolio web de Diego Román",
+          "url": "https://diegoromanp.github.io/DiegoRomanP/",
+          "badgeUrl": "https://img.shields.io/badge/Portafolio-Web-0F766E?style=for-the-badge&logo=astro&logoColor=white"
+        },
+        {
+          "label": "LinkedIn",
+          "alt": "Perfil de LinkedIn de Diego Román",
+          "url": "https://www.linkedin.com/in/diego-osvaldo-roman-palomino/",
+          "badgeUrl": "https://img.shields.io/badge/LinkedIn-Diego_Rom%C3%A1n-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white"
+        },
+        {
+          "label": "Repositorios Públicos",
+          "alt": "Repositorios públicos en GitHub de Diego Román",
+          "url": "https://github.com/DiegoRomanP?tab=repositories",
+          "badgeUrl": "https://img.shields.io/badge/Repositorios-P%C3%BAblicos-1E293B?style=for-the-badge&logo=github&logoColor=white",
+          "dynamicRepoCount": true
+        },
+        {
+          "label": "UNI · Ciencia de la Computación",
+          "alt": "Ciencia de la Computación en la UNI",
+          "url": "https://github.com/DiegoRomanP",
+          "badgeUrl": "https://img.shields.io/badge/UNI-Ciencia_de_la_Computaci%C3%B3n-4338CA?style=for-the-badge&logo=academia&logoColor=white"
+        },
+        {
+          "label": "Inglés C1",
+          "alt": "Nivel de inglés avanzado C1 con formación en ICPNA",
+          "url": "https://www.linkedin.com/in/diego-osvaldo-roman-palomino/",
+          "badgeUrl": "https://img.shields.io/badge/Ingl%C3%A9s-C1_(ICPNA)-B45309?style=for-the-badge"
+        }
+      ]
+    },
+    "pillars": [
+      {
+        "number": "01",
+        "title": "IA Aplicada & RAG Trazable",
+        "summary": "Sistemas sobre documentos que enlazan cada respuesta a su documento, página y fragmento en Qdrant, con abstención explícita cuando falta evidencia."
+      },
+      {
+        "number": "02",
+        "title": "Productos Full Stack con Restricciones Reales",
+        "summary": "Aplicaciones con TypeScript, FastAPI, Node.js y PostgreSQL construidas para contextos exigentes: PWA offline-first (< 15 kB gzip) y coordinación hospitalaria sin exponer PII."
+      },
+      {
+        "number": "03",
+        "title": "Deep Learning & Gráficos desde Cero",
+        "summary": "Modelos de difusión DDPM/DDIM y SDEdit entrenados desde cero en PyTorch y renderizado híbrido 3D/2D en OpenGL 3.3 Core Profile con shaders GLSL 330 propios."
+      }
+    ],
+    "featuredProjects": [
+      {
+        "id": "jaqaru-aprende",
+        "name": "Jaqaru Aprende",
+        "subtitle": "PWA offline-first para enseñanza y preservación del idioma jaqaru",
+        "period": "dic. 2026",
+        "category": "PWA · Impacto comunitario",
+        "url": "https://github.com/DiegoRomanP/Jaqaru-Education-System",
+        "summary": "PWA offline-first (< 15 kB gzip para redes 3G rurales, cero PII estudiantil) y portal editorial RBAC para enseñanza y preservación comunitaria del idioma originario jaqaru (Tupe, Yauyos, Perú), respetando sus 39 grafías oficiales y consentimiento/revocación auditable de audio nativo.",
+        "highlight": "< 15 kB gzip · cero PII estudiantil · 39 grafías oficiales · audio con revocación auditable",
+        "stack": ["TypeScript", "PWA", "Offline-First", "RBAC"]
+      },
+      {
+        "id": "studyai",
+        "name": "StudyAI",
+        "subtitle": "Planificador de estudio adaptativo con IA y repetición SM-2",
+        "period": "dic. 2026",
+        "category": "EdTech · Full Stack & IA",
+        "url": "https://github.com/DiegoRomanP/StudyAI",
+        "summary": "Planificador de estudio adaptativo con IA que convierte documentos (PDF/Markdown) y metas académicas en sesiones, cuestionarios, priorización Pareto y repetición espaciada SM-2; backend FastAPI por capas + React 18/TypeScript, modo demo offline y RAG semántico con Claude.",
+        "highlight": "FastAPI por capas · priorización Pareto y SM-2 · modo demo offline + RAG con Claude",
+        "stack": ["FastAPI", "React 18", "TypeScript", "Claude RAG"]
+      },
+      {
+        "id": "save-a-life",
+        "name": "Save a Life",
+        "subtitle": "Coordinación hospitalaria de donación voluntaria en Lima",
+        "period": "dic. 2026",
+        "category": "Salud · Full Stack",
+        "url": "https://github.com/DiegoRomanP/Safe-a-Life",
+        "liveUrl": "https://safe-a-life-frontend.vercel.app",
+        "liveLabel": "Demo en vivo",
+        "summary": "Plataforma full stack (TypeScript, Node.js 24, PostgreSQL/Supabase, OpenAPI 3.1, CI y Security workflows) que coordina hospitales autorizados de Lima con donantes voluntarios compatibles sin contacto directo paciente-donante (prototipo académico con datos sintéticos).",
+        "highlight": "OpenAPI 3.1 · CI y Security workflows · prototipo académico con datos sintéticos",
+        "stack": ["TypeScript", "Node.js 24", "PostgreSQL", "Supabase", "OpenAPI 3.1"]
+      },
+      {
+        "id": "lexitrace",
+        "name": "LexiTrace",
+        "subtitle": "Investigación documental y jurídica con RAG verificable",
+        "period": "sep. 2026 · ★ 1",
+        "category": "RAG · Evidencia trazable",
+        "url": "https://github.com/DiegoRomanP/lexitrace-legal-evidence-rag",
+        "summary": "Workspace de investigación documental y jurídica con RAG que convierte PDFs seleccionables en respuestas trazables con citas a documento, página, fragmento y puntaje en Qdrant, absteniéndose cuando la evidencia es insuficiente (no ofrece asesoría legal).",
+        "highlight": "Citas a documento, página, fragmento y puntaje en Qdrant · abstención explícita",
+        "stack": ["FastAPI", "React", "TypeScript", "SQLite", "Qdrant"]
+      },
+      {
+        "id": "difusion-ddpm-sdedit",
+        "name": "Difusión DDPM & SDEdit desde cero",
+        "subtitle": "Modelo generativo 64×64 e imagen-a-imagen en PyTorch",
+        "period": "nov. 2026",
+        "category": "Deep Learning · Generativo",
+        "url": "https://github.com/DiegoRomanP/Difusion-Y-SDEdit",
+        "summary": "Modelo generativo de difusión DDPM/DDIM entrenado desde cero en PyTorch (87 274 pasos en RTX 4070 Ti) para generación 64×64 y síntesis imagen-a-imagen con SDEdit, alcanzando FID 10.10 y KID 0.0039 sobre 4 152 imágenes de test.",
+        "highlight": "FID 10.10 · KID 0.0039 · 87 274 pasos en RTX 4070 Ti · 4 152 imágenes de test",
+        "stack": ["PyTorch", "DDPM/DDIM", "SDEdit", "Python"]
+      },
+      {
+        "id": "operacion-tigre",
+        "name": "Operación Tigre",
+        "subtitle": "Videojuego híbrido 3D + 2D en OpenGL 3.3 y GLSL 330",
+        "period": "dic. 2026",
+        "category": "Gráficos · Shaders GLSL",
+        "url": "https://github.com/DiegoRomanP/Game-Jam-3Personas-hacen-un-Tigre",
+        "summary": "Videojuego híbrido 3D + 2D contrarreloj en Python, PyGame y OpenGL 3.3 Core Profile con shaders GLSL 330 propios (iluminación Blinn-Phong + cel-shading Toon, rim lighting, LCD Game Boy y monitor CRT).",
+        "highlight": "OpenGL 3.3 Core Profile · Blinn-Phong + Toon · rim lighting · filtros LCD y CRT",
+        "stack": ["Python", "PyGame", "OpenGL 3.3", "GLSL 330"]
+      }
+    ],
+    "ecosystemProjects": [
+      {
+        "id": "legalhub-pe",
+        "name": "LegalHub PE",
+        "category": "Plugins & Skills IA",
+        "url": "https://github.com/DiegoRomanP/legalhub-pe",
+        "summary": "Marketplace de plugins y skills de Claude Code y Cowork para derecho peruano (base-legal-pe, laboral-pe).",
+        "stack": ["Claude Code", "Skills", "Shell"]
+      },
+      {
+        "id": "context-ia-obsidian",
+        "name": "Context IA Obsidian",
+        "category": "Plugin · Notas",
+        "url": "https://github.com/DiegoRomanP/context-ia-obsidian",
+        "release": {
+          "label": "Release v0.1.0",
+          "url": "https://github.com/DiegoRomanP/context-ia-obsidian/releases/tag/v0.1.0"
+        },
+        "summary": "Plugin TypeScript para resumir o explicar notas, investigar con fuentes y generar imágenes dentro de Obsidian.",
+        "stack": ["TypeScript", "Obsidian"]
+      },
+      {
+        "id": "give-me-some-credit",
+        "name": "Give me some Credit",
+        "category": "ML · Clasificación",
+        "url": "https://github.com/DiegoRomanP/Give-me-some-Credit",
+        "summary": "Predicción crediticia end-to-end con XGBoost, Optuna, balanceo de clases, FastAPI, Streamlit y Docker.",
+        "stack": ["XGBoost", "Optuna", "FastAPI", "Streamlit", "Docker"]
+      }
+    ],
+    "visualTrace": {
+      "summary": "Ver esquema visual de trazabilidad en LexiTrace (PDF → Consulta → Cita verificable)",
+      "asset": "public/assets/lexitrace-flow-mobile.svg",
+      "alt": "Esquema funcional de LexiTrace: un PDF seleccionado, una consulta y una respuesta con citas al documento, página y fragmento",
+      "caption": "Esquema conceptual de LexiTrace: cada respuesta enlaza documento, página y fragmento, y se abstiene cuando falta evidencia."
+    },
+    "stackBadgeGroups": [
+      {
+        "label": "IA Aplicada, RAG & ML",
+        "badges": [
+          {
+            "name": "Python",
+            "alt": "Python",
+            "badgeUrl": "https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white"
+          },
+          {
+            "name": "PyTorch",
+            "alt": "PyTorch",
+            "badgeUrl": "https://img.shields.io/badge/PyTorch-EE4C2C?style=flat-square&logo=pytorch&logoColor=white"
+          },
+          {
+            "name": "Qdrant",
+            "alt": "Qdrant",
+            "badgeUrl": "https://img.shields.io/badge/Qdrant-DC244C?style=flat-square&logoColor=white"
+          },
+          {
+            "name": "XGBoost",
+            "alt": "XGBoost",
+            "badgeUrl": "https://img.shields.io/badge/XGBoost-0F766E?style=flat-square&logoColor=white"
+          },
+          {
+            "name": "Optuna",
+            "alt": "Optuna",
+            "badgeUrl": "https://img.shields.io/badge/Optuna-1D4ED8?style=flat-square&logoColor=white"
+          },
+          {
+            "name": "Claude",
+            "alt": "Anthropic Claude",
+            "badgeUrl": "https://img.shields.io/badge/Claude-D97757?style=flat-square&logo=anthropic&logoColor=white"
+          }
+        ]
+      },
+      {
+        "label": "Backend, APIs & Datos",
+        "badges": [
+          {
+            "name": "FastAPI",
+            "alt": "FastAPI",
+            "badgeUrl": "https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white"
+          },
+          {
+            "name": "Node.js",
+            "alt": "Node.js",
+            "badgeUrl": "https://img.shields.io/badge/Node.js-5FA04E?style=flat-square&logo=nodedotjs&logoColor=white"
+          },
+          {
+            "name": "PostgreSQL",
+            "alt": "PostgreSQL",
+            "badgeUrl": "https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white"
+          },
+          {
+            "name": "Supabase",
+            "alt": "Supabase",
+            "badgeUrl": "https://img.shields.io/badge/Supabase-3FCF8E?style=flat-square&logo=supabase&logoColor=0F172A"
+          },
+          {
+            "name": "SQLite",
+            "alt": "SQLite",
+            "badgeUrl": "https://img.shields.io/badge/SQLite-003B57?style=flat-square&logo=sqlite&logoColor=white"
+          },
+          {
+            "name": "OpenAPI 3.1",
+            "alt": "OpenAPI 3.1",
+            "badgeUrl": "https://img.shields.io/badge/OpenAPI_3.1-6BA539?style=flat-square&logo=openapiinitiative&logoColor=white"
+          }
+        ]
+      },
+      {
+        "label": "Frontend, Plugins & Gráficos",
+        "badges": [
+          {
+            "name": "TypeScript",
+            "alt": "TypeScript",
+            "badgeUrl": "https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white"
+          },
+          {
+            "name": "React",
+            "alt": "React",
+            "badgeUrl": "https://img.shields.io/badge/React-20232A?style=flat-square&logo=react&logoColor=61DAFB"
+          },
+          {
+            "name": "Astro",
+            "alt": "Astro",
+            "badgeUrl": "https://img.shields.io/badge/Astro-BC52EE?style=flat-square&logo=astro&logoColor=white"
+          },
+          {
+            "name": "Obsidian",
+            "alt": "Obsidian",
+            "badgeUrl": "https://img.shields.io/badge/Obsidian-7C3AED?style=flat-square&logo=obsidian&logoColor=white"
+          },
+          {
+            "name": "OpenGL 3.3",
+            "alt": "OpenGL 3.3",
+            "badgeUrl": "https://img.shields.io/badge/OpenGL_3.3-5586A4?style=flat-square&logo=opengl&logoColor=white"
+          },
+          {
+            "name": "GLSL 330",
+            "alt": "GLSL 330",
+            "badgeUrl": "https://img.shields.io/badge/GLSL_330-334155?style=flat-square&logoColor=white"
+          }
+        ]
+      },
+      {
+        "label": "Ingeniería & Automatización",
+        "badges": [
+          {
+            "name": "Docker",
+            "alt": "Docker",
+            "badgeUrl": "https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white"
+          },
+          {
+            "name": "GitHub Actions",
+            "alt": "GitHub Actions",
+            "badgeUrl": "https://img.shields.io/badge/GitHub_Actions-2088FF?style=flat-square&logo=githubactions&logoColor=white"
+          },
+          {
+            "name": "Streamlit",
+            "alt": "Streamlit",
+            "badgeUrl": "https://img.shields.io/badge/Streamlit-FF4B4B?style=flat-square&logo=streamlit&logoColor=white"
+          },
+          {
+            "name": "Linux",
+            "alt": "Linux",
+            "badgeUrl": "https://img.shields.io/badge/Linux-0F172A?style=flat-square&logo=linux&logoColor=FCC624"
+          }
+        ]
+      }
+    ]
   }
 }

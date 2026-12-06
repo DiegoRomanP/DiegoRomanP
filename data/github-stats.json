@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-11-30T21:29:51.330Z",
+  "generatedAt": "2026-12-06T21:19:25.239Z",
   "sources": {
     "profile": "https://api.github.com/users/DiegoRomanP",
     "repositories": "https://api.github.com/users/DiegoRomanP/repos?type=owner&per_page=100"
@@ -47,6 +47,12 @@
       "language": "Jupyter Notebook"
     },
     {
+      "name": "Game-Jam-3Personas-hacen-un-Tigre",
+      "url": "https://github.com/DiegoRomanP/Game-Jam-3Personas-hacen-un-Tigre",
+      "stars": 0,
+      "language": "Python"
+    },
+    {
       "name": "Give-me-some-Credit",
       "url": "https://github.com/DiegoRomanP/Give-me-some-Credit",
       "stars": 0,
@@ -61,6 +67,12 @@
     {
       "name": "Implement-of-FaceNet-in-recognition-faces",
       "url": "https://github.com/DiegoRomanP/Implement-of-FaceNet-in-recognition-faces",
+      "stars": 0,
+      "language": "Python"
+    },
+    {
+      "name": "Jaqaru-Education-System",
+      "url": "https://github.com/DiegoRomanP/Jaqaru-Education-System",
       "stars": 0,
       "language": "Python"
     },
@@ -162,7 +174,7 @@
     }
   ],
   "metrics": {
-    "publicOwnedRepositories": 25,
+    "publicOwnedRepositories": 27,
     "stars": 1,
     "followers": 7,
     "languages": [
@@ -172,7 +184,7 @@
       },
       {
         "name": "Python",
-        "count": 7
+        "count": 9
       },
       {
         "name": "TypeScript",

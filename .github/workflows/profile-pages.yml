@@ -55,7 +55,7 @@ jobs:
       - name: Commit only generated profile data when it changed
         if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
         run: |
-          git add -- README.md data/github-stats.json public/assets/github-languages.svg
+          git add -- README.md data/github-stats.json public/assets/github-languages.svg public/assets/github-telemetry-dark.svg public/assets/github-telemetry-light.svg
           if git diff --cached --quiet; then
             echo "No generated profile changes to commit."
           else

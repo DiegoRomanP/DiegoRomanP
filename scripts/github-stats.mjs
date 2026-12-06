@@ -7,6 +7,60 @@ const API_PAGE_SIZE = 100;
 const MAX_API_PAGES = 100;
 const REQUEST_TIMEOUT_MS = 10_000;
 const LANGUAGES_SHOWN_IN_CHART = 4;
+const TELEMETRY_MAX_LEGEND_ITEMS = 6;
+
+const TELEMETRY_THEMES = {
+  dark: {
+    canvas: "#0B0F17",
+    card: "#131B2E",
+    cardBorder: "#24324D",
+    kpiBg: "#0F172A",
+    kpiBorder: "#1E293B",
+    eyebrow: "#38BDF8",
+    textPrimary: "#F8FAFC",
+    textSecondary: "#CBD5E1",
+    textMuted: "#94A3B8",
+    barTrack: "#1E293B",
+    kpiAccents: ["#38BDF8", "#818CF8", "#F59E0B", "#34D399"],
+    languageColors: {
+      Python: "#38BDF8",
+      "Jupyter Notebook": "#F59E0B",
+      TypeScript: "#22D3EE",
+      JavaScript: "#FACC15",
+      Shell: "#34D399",
+      CSS: "#A78BFA",
+      HTML: "#FB923C",
+      Java: "#F87171",
+      Otros: "#64748B",
+    },
+    fallbackColors: ["#38BDF8", "#F59E0B", "#34D399", "#A78BFA", "#FB923C", "#64748B"],
+  },
+  light: {
+    canvas: "#F8FAFC",
+    card: "#FFFFFF",
+    cardBorder: "#E2E8F0",
+    kpiBg: "#F8FAFC",
+    kpiBorder: "#E2E8F0",
+    eyebrow: "#0369A1",
+    textPrimary: "#0F172A",
+    textSecondary: "#334155",
+    textMuted: "#475569",
+    barTrack: "#E2E8F0",
+    kpiAccents: ["#0369A1", "#4338CA", "#B45309", "#047857"],
+    languageColors: {
+      Python: "#0284C7",
+      "Jupyter Notebook": "#D97706",
+      TypeScript: "#0891B2",
+      JavaScript: "#CA8A04",
+      Shell: "#059669",
+      CSS: "#7C3AED",
+      HTML: "#EA580C",
+      Java: "#DC2626",
+      Otros: "#475569",
+    },
+    fallbackColors: ["#0284C7", "#D97706", "#059669", "#7C3AED", "#EA580C", "#475569"],
+  },
+};
 
 function isRecord(value) {
   return value !== null && typeof value === "object" && !Array.isArray(value);
@@ -475,6 +529,150 @@ export function renderLanguageChart(snapshot) {
     "</svg>",
     "",
   ].join("\n");
+}
+
+function truncateLabel(value, maxLength) {
+  const text = String(value);
+  return text.length > maxLength ? `${text.slice(0, maxLength - 1)}…` : text;
+}
+
+export function renderTelemetryCard(snapshot, theme = "dark") {
+  validateSnapshot(snapshot);
+  if (theme !== "dark" && theme !== "light") {
+    throw new Error("El tema de la tarjeta de telemetría debe ser 'dark' o 'light'.");
+  }
+
+  const palette = TELEMETRY_THEMES[theme];
+  const allLanguages = snapshot.metrics.languages;
+  const totalWithLanguage = allLanguages.reduce((total, language) => total + language.count, 0);
+
+  let displayLanguages;
+  if (allLanguages.length <= TELEMETRY_MAX_LEGEND_ITEMS) {
+    displayLanguages = allLanguages.map((language) => ({ ...language }));
+  } else {
+    const topFive = allLanguages.slice(0, TELEMETRY_MAX_LEGEND_ITEMS - 1).map((language) => ({ ...language }));
+    const othersCount = allLanguages
+      .slice(TELEMETRY_MAX_LEGEND_ITEMS - 1)
+      .reduce((total, language) => total + language.count, 0);
+    displayLanguages = [...topFive, { name: "Otros", count: othersCount }];
+  }
+
+  const kpis = [
+    {
+      value: formatCount(snapshot.metrics.publicOwnedRepositories),
+      label: "Repos propios (sin forks)",
+      x: 36,
+      y: 60,
+      accent: palette.kpiAccents[0],
+    },
+    {
+      value: formatCount(snapshot.metrics.followers),
+      label: "Seguidores públicos",
+      x: 226,
+      y: 60,
+      accent: palette.kpiAccents[1],
+    },
+    {
+      value: formatCount(snapshot.metrics.stars),
+      label: "Estrellas totales",
+      x: 36,
+      y: 128,
+      accent: palette.kpiAccents[2],
+    },
+    {
+      value: formatCount(allLanguages.length),
+      label: "Lenguajes distintos",
+      x: 226,
+      y: 128,
+      accent: palette.kpiAccents[3],
+    },
+  ];
+
+  const kpiMarkup = kpis
+    .map(
+      ({ value, label, x, y, accent }) => [
+        `  <rect x="${x}" y="${y}" width="178" height="58" rx="10" fill="${palette.kpiBg}" stroke="${palette.kpiBorder}" />`,
+        `  <rect x="${x}" y="${y + 10}" width="3" height="38" rx="1.5" fill="${accent}" />`,
+        `  <text x="${x + 14}" y="${y + 30}" fill="${palette.textPrimary}" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="24" font-weight="800">${xmlEscape(value)}</text>`,
+        `  <text x="${x + 14}" y="${y + 49}" fill="${palette.textMuted}" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5">${xmlEscape(label)}</text>`,
+      ].join("\n"),
+    )
+    .join("\n");
+
+  const barX = 468;
+  const barY = 76;
+  const barWidth = 416;
+  const barHeight = 14;
+  let segmentOffset = barX;
+  const segmentMarkup =
+    totalWithLanguage > 0
+      ? displayLanguages
+          .map(({ name, count }, index) => {
+            const color = palette.languageColors[name] ?? palette.fallbackColors[index % palette.fallbackColors.length];
+            const isLast = index === displayLanguages.length - 1;
+            const rawWidth = isLast ? barX + barWidth - segmentOffset : (count / totalWithLanguage) * barWidth;
+            const width = Math.max(0, rawWidth);
+            const currentX = segmentOffset;
+            segmentOffset += width;
+            return `    <rect x="${currentX.toFixed(2)}" y="${barY}" width="${width.toFixed(2)}" height="${barHeight}" fill="${color}" />`;
+          })
+          .join("\n")
+      : "";
+
+  const legendMarkup =
+    displayLanguages.length > 0
+      ? displayLanguages
+          .map(({ name, count }, index) => {
+            const color = palette.languageColors[name] ?? palette.fallbackColors[index % palette.fallbackColors.length];
+            const col = index % 2;
+            const row = Math.floor(index / 2);
+            const colX = col === 0 ? 468 : 684;
+            const rowY = 122 + row * 32;
+            const percent = totalWithLanguage > 0 ? Math.round((count / totalWithLanguage) * 100) : 0;
+            const metricText = `${formatCount(count)} · ${percent}%`;
+            return [
+              `  <circle cx="${colX + 5}" cy="${rowY - 4}" r="4.5" fill="${color}" />`,
+              `  <text x="${colX + 16}" y="${rowY}" fill="${palette.textPrimary}" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" font-weight="600">${xmlEscape(truncateLabel(name, 28))}</text>`,
+              `  <text x="${colX + 200}" y="${rowY}" fill="${palette.textMuted}" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" text-anchor="end">${xmlEscape(metricText)}</text>`,
+            ].join("\n");
+          })
+          .join("\n")
+      : `  <text x="468" y="132" fill="${palette.textMuted}" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13">Sin datos de lenguaje informado</text>`;
+
+  const timestamp = formatUtcTimestamp(snapshot.generatedAt);
+  const title = "Telemetría pública en GitHub de Diego Román";
+  const repoCount = snapshot.metrics.publicOwnedRepositories;
+  const followerCount = snapshot.metrics.followers;
+  const starCount = snapshot.metrics.stars;
+  const langCount = allLanguages.length;
+  const description = `${repoCount} ${repoCount === 1 ? "repositorio propio público sin forks" : "repositorios propios públicos sin forks"}, ${followerCount} ${followerCount === 1 ? "seguidor" : "seguidores"}, ${starCount} ${starCount === 1 ? "estrella" : "estrellas"} y ${langCount} ${langCount === 1 ? "lenguaje principal declarado" : "lenguajes principales declarados"}. Actualizado ${timestamp}.`;
+
+  return [
+    `<svg xmlns="http://www.w3.org/2000/svg" width="920" height="248" viewBox="0 0 920 248" role="img" aria-labelledby="telemetry-title telemetry-desc">`,
+    `  <title id="telemetry-title">${xmlEscape(title)}</title>`,
+    `  <desc id="telemetry-desc">${xmlEscape(description)}</desc>`,
+    `  <defs>`,
+    `    <clipPath id="telemetry-bar-clip">`,
+    `      <rect x="${barX}" y="${barY}" width="${barWidth}" height="${barHeight}" rx="7" />`,
+    `    </clipPath>`,
+    `  </defs>`,
+    `  <rect width="920" height="248" rx="18" fill="${palette.canvas}" />`,
+    `  <rect x="12" y="12" width="416" height="224" rx="14" fill="${palette.card}" stroke="${palette.cardBorder}" />`,
+    `  <rect x="444" y="12" width="464" height="224" rx="14" fill="${palette.card}" stroke="${palette.cardBorder}" />`,
+    `  <text x="36" y="42" fill="${palette.eyebrow}" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" letter-spacing="1.1">PULSO PÚBLICO EN GITHUB</text>`,
+    kpiMarkup,
+    `  <text x="36" y="206" fill="${palette.textSecondary}" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11">Actualizado: ${xmlEscape(timestamp)}</text>`,
+    `  <text x="36" y="224" fill="${palette.textMuted}" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11">Fuente verificable: GitHub REST API</text>`,
+    `  <text x="468" y="42" fill="${palette.eyebrow}" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" letter-spacing="1.1">LENGUAJES PRINCIPALES POR REPOSITORIO</text>`,
+    `  <text x="468" y="62" fill="${palette.textMuted}" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5">1 repositorio = 1 lenguaje · n = ${xmlEscape(formatCount(totalWithLanguage))} · sin bytes ni nivel</text>`,
+    `  <rect x="${barX}" y="${barY}" width="${barWidth}" height="${barHeight}" rx="7" fill="${palette.barTrack}" />`,
+    segmentMarkup ? `  <g clip-path="url(#telemetry-bar-clip)">\n${segmentMarkup}\n  </g>` : "",
+    legendMarkup,
+    `  <text x="468" y="224" fill="${palette.textMuted}" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11">Repositorios sin lenguaje declarado quedan fuera del denominador.</text>`,
+    "</svg>",
+  ]
+    .filter(Boolean)
+    .join("\n") + "\n";
 }
 
 export function formatUtcTimestamp(isoTimestamp) {

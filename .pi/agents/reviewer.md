@@ -1,6 +1,7 @@
 ---
 name: reviewer
 description: Revisa manualmente el Markdown y la representación del perfil GitHub con Playwright; no modifica archivos.
+model: google/gemini-4-neon
 thinking: high
 tools: read, grep, find, ls, mcp:playwright
 skills: github-profile-readme

@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="280" viewBox="0 0 920 280" role="img" aria-labelledby="hero-title hero-desc">
+  <title id="hero-title">Diego Román (@DiegoRomanP) — Ciencia de la Computación UNI · Full Stack e IA Aplicada</title>
+  <desc id="hero-desc">Banner de presentación en tema oscuro de Diego Román: sistemas Full Stack e IA aplicada con evidencia verificable, PWA offline-first, PyTorch Diffusion y OpenGL 3.3 con GLSL.</desc>
+  <defs>
+    <pattern id="hero-grid-dark" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M 28 0 L 0 0 0 28" fill="none" stroke="#1E293B" stroke-width="0.8" opacity="0.55" />
+    </pattern>
+    <linearGradient id="hero-accent-dark" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#38BDF8" />
+      <stop offset="52%" stop-color="#818CF8" />
+      <stop offset="100%" stop-color="#F59E0B" />
+    </linearGradient>
+    <radialGradient id="hero-glow-dark" cx="82%" cy="32%" r="44%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.18" />
+      <stop offset="60%" stop-color="#818CF8" stop-opacity="0.07" />
+      <stop offset="100%" stop-color="#0B0F17" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <rect width="920" height="280" rx="20" fill="#0B0F17" />
+  <rect x="12" y="12" width="896" height="256" rx="16" fill="#131B2E" stroke="#24324D" stroke-width="1.2" />
+  <rect x="12" y="12" width="896" height="256" rx="16" fill="url(#hero-grid-dark)" />
+  <rect x="12" y="12" width="896" height="256" rx="16" fill="url(#hero-glow-dark)" />
+  <rect x="48" y="12" width="220" height="3" rx="1.5" fill="url(#hero-accent-dark)" />
+
+  <text x="48" y="54" fill="#38BDF8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" letter-spacing="0.8">CIENCIA DE LA COMPUTACIÓN · UNI (LIMA, PERÚ) · FULL STACK &amp; APPLIED AI</text>
+
+  <text x="48" y="106" fill="#F8FAFC" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="40" font-weight="800" letter-spacing="-0.8">Diego Román</text>
+  <rect x="312" y="77" width="144" height="32" rx="16" fill="#0F172A" stroke="#334155" stroke-width="1.2" />
+  <text x="384" y="98" fill="#CBD5E1" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13.5" font-weight="600" text-anchor="middle">@DiegoRomanP</text>
+
+  <text x="48" y="142" fill="#CBD5E1" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="15.5">
+    <tspan x="48" y="142">Construyo sistemas Full Stack e IA aplicada con evidencia verificable,</tspan>
+    <tspan x="48" y="166" fill="#94A3B8">arquitectura offline-first, modelos generativos y gráficos en tiempo real.</tspan>
+  </text>
+
+  <g aria-hidden="true">
+    <rect x="664" y="42" width="208" height="142" rx="14" fill="#0F172A" stroke="#24324D" stroke-width="1.2" />
+    <circle cx="768" cy="113" r="54" fill="none" stroke="#1E293B" stroke-width="1.1" stroke-dasharray="4 4" />
+    <circle cx="768" cy="113" r="30" fill="none" stroke="#24324D" stroke-width="1" />
+    <path d="M 720 94 L 758 108 M 816 94 L 778 108 M 720 132 L 758 118 M 816 132 L 778 118" stroke="#38BDF8" stroke-width="1.4" opacity="0.65" />
+    <rect x="682" y="60" width="76" height="34" rx="8" fill="#131B2E" stroke="#38BDF8" stroke-width="1.1" />
+    <text x="720" y="81" fill="#F8FAFC" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="700" text-anchor="middle">RAG</text>
+    <rect x="778" y="60" width="76" height="34" rx="8" fill="#131B2E" stroke="#34D399" stroke-width="1.1" />
+    <text x="816" y="81" fill="#F8FAFC" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="700" text-anchor="middle">PWA</text>
+    <rect x="682" y="132" width="76" height="34" rx="8" fill="#131B2E" stroke="#F59E0B" stroke-width="1.1" />
+    <text x="720" y="153" fill="#F8FAFC" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="700" text-anchor="middle">DDPM</text>
+    <rect x="778" y="132" width="76" height="34" rx="8" fill="#131B2E" stroke="#818CF8" stroke-width="1.1" />
+    <text x="816" y="153" fill="#F8FAFC" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="700" text-anchor="middle">GLSL</text>
+    <circle cx="768" cy="113" r="13" fill="#131B2E" stroke="#38BDF8" stroke-width="1.4" />
+    <circle cx="768" cy="113" r="4.5" fill="#F59E0B" />
+  </g>
+
+  <g>
+    <rect x="48" y="204" width="204" height="36" rx="10" fill="#0F172A" stroke="#24324D" />
+    <circle cx="64" cy="222" r="4" fill="#38BDF8" />
+    <text x="76" y="226" fill="#F8FAFC" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" font-weight="600">RAG &amp; Evidencia Trazable</text>
+
+    <rect x="264" y="204" width="208" height="36" rx="10" fill="#0F172A" stroke="#24324D" />
+    <circle cx="280" cy="222" r="4" fill="#34D399" />
+    <text x="292" y="226" fill="#F8FAFC" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" font-weight="600">PWA Offline-First (&lt;15 kB)</text>
+
+    <rect x="484" y="204" width="224" height="36" rx="10" fill="#0F172A" stroke="#24324D" />
+    <circle cx="500" cy="222" r="4" fill="#F59E0B" />
+    <text x="512" y="226" fill="#F8FAFC" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" font-weight="600">PyTorch Diffusion (FID 10.10)</text>
+
+    <rect x="720" y="204" width="152" height="36" rx="10" fill="#0F172A" stroke="#24324D" />
+    <circle cx="736" cy="222" r="4" fill="#818CF8" />
+    <text x="748" y="226" fill="#F8FAFC" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" font-weight="600">OpenGL 3.3 + GLSL</text>
+  </g>
+</svg>

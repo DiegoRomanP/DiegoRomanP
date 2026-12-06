@@ -6,7 +6,9 @@ import { fileURLToPath } from "node:url";
 import { validateProfileData } from "../scripts/check-profile-data.mjs";
 import { validateReadmeMarkdown } from "../scripts/markdown-safety.mjs";
 import { renderReadme } from "../scripts/render-readme.mjs";
-import { renderLanguageChart, validateSnapshot } from "../scripts/github-stats.mjs";
+import * as githubStats from "../scripts/github-stats.mjs";
+
+const { renderLanguageChart, validateSnapshot } = githubStats;
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -47,54 +49,164 @@ test("the profile facts are complete, approved and free of private contact data"
   assert.match(profile.intro, /Universidad Nacional de Ingeniería \(UNI\) desde 2022/);
   assert.match(profile.education.languages[1].level, /C1/);
   assert.doesNotMatch(JSON.stringify(profile), /main_fullstack_ia|@|\+\d{6,}/i);
+  assert.ok(profile.readmeShowcase, "data/profile.json must include readmeShowcase");
+  assert.equal(profile.readmeShowcase.pillars.length, 3);
+  assert.equal(profile.readmeShowcase.featuredProjects.length, 6);
+  assert.equal(profile.readmeShowcase.ecosystemProjects.length, 3);
+  assert.ok(profile.readmeShowcase.stackBadgeGroups.length >= 3);
+
+  assert.throws(
+    () => validateProfileData({ ...profile, readmeShowcase: null }, stats),
+    /readmeShowcase/,
+  );
+  assert.throws(
+    () =>
+      validateProfileData(
+        {
+          ...profile,
+          readmeShowcase: {
+            ...profile.readmeShowcase,
+            hero: { ...profile.readmeShowcase.hero, lead: "TODO completar después" },
+          },
+        },
+        stats,
+      ),
+    /placeholder|provisional|TODO/i,
+  );
+  assert.throws(
+    () =>
+      validateProfileData(
+        {
+          ...profile,
+          readmeShowcase: {
+            ...profile.readmeShowcase,
+            featuredProjects: profile.readmeShowcase.featuredProjects.map((project, index) =>
+              index === 0 ? { ...project, url: "http://example.com/unsafe" } : project,
+            ),
+          },
+        },
+        stats,
+      ),
+    /HTTPS|GitHub/i,
+  );
 });
 
-test("the local language chart is regenerated from the same validated public snapshot", async () => {
+test("the local language chart and telemetry SVGs are regenerated from the same validated public snapshot", async () => {
   const stats = validateSnapshot(await readJson("data/github-stats.json"));
   const svg = await readFile(path.join(ROOT, "public/assets/github-languages.svg"), "utf8");
   assert.equal(svg, renderLanguageChart(stats));
+
+  assert.equal(typeof githubStats.renderTelemetryCard, "function");
+  const telemetryDark = await readFile(path.join(ROOT, "public/assets/github-telemetry-dark.svg"), "utf8");
+  const telemetryLight = await readFile(path.join(ROOT, "public/assets/github-telemetry-light.svg"), "utf8");
+  assert.equal(telemetryDark, githubStats.renderTelemetryCard(stats, "dark"));
+  assert.equal(telemetryLight, githubStats.renderTelemetryCard(stats, "light"));
+
+  for (const heroPath of ["public/assets/profile-hero-dark.svg", "public/assets/profile-hero-light.svg"]) {
+    const heroSvg = await readFile(path.join(ROOT, heroPath), "utf8");
+    assert.match(heroSvg, /width="920"\s+height="280"\s+viewBox="0 0 920 280"/);
+  }
 });
 
-test("the generated README is GFM, Spanish, synchronized and uses local accessible images", async () => {
+test("the generated README is GFM with allowlisted HTML, Spanish, synchronized and accessible", async () => {
   const profile = await readJson("data/profile.json");
   const stats = validateSnapshot(await readJson("data/github-stats.json"));
   const readme = await readFile(path.join(ROOT, "README.md"), "utf8");
 
   assert.equal(readme, renderReadme(profile, stats));
   assert.equal((readme.match(/^#\s/gm) ?? []).length, 1);
-  assert.match(readme, /^# Hola, soy Diego Román 👋$/m);
-  assert.match(readme, /GitHub en cifras/);
-  assert.ok(readme.includes(stats.generatedAt.slice(0, 10)));
+  assert.match(readme, /<div align="center">/);
+  assert.match(readme, /<picture>[\s\S]*profile-hero-dark\.svg[\s\S]*profile-hero-light\.svg[\s\S]*<\/picture>/);
+  assert.match(
+    readme,
+    /<picture>[\s\S]*github-telemetry-dark\.svg[\s\S]*github-telemetry-light\.svg[\s\S]*<\/picture>/,
+  );
+  assert.match(readme, /https:\/\/img\.shields\.io\/badge\//);
+  assert.match(readme, /01 · IA Aplicada &amp; RAG Trazable/);
+  assert.match(readme, /02 · Productos Full Stack con Restricciones Reales/);
+  assert.match(readme, /03 · Deep Learning &amp; Gráficos desde Cero/);
+
+  const requiredProjectUrls = [
+    "https://github.com/DiegoRomanP/Jaqaru-Education-System",
+    "https://github.com/DiegoRomanP/StudyAI",
+    "https://github.com/DiegoRomanP/Safe-a-Life",
+    "https://safe-a-life-frontend.vercel.app",
+    "https://github.com/DiegoRomanP/lexitrace-legal-evidence-rag",
+    "https://github.com/DiegoRomanP/Difusion-Y-SDEdit",
+    "https://github.com/DiegoRomanP/Game-Jam-3Personas-hacen-un-Tigre",
+    "https://github.com/DiegoRomanP/legalhub-pe",
+    "https://github.com/DiegoRomanP/context-ia-obsidian",
+    "https://github.com/DiegoRomanP/context-ia-obsidian/releases/tag/v0.1.0",
+    "https://github.com/DiegoRomanP/Give-me-some-Credit",
+  ];
+  for (const url of requiredProjectUrls) {
+    assert.ok(readme.includes(`href="${url}"`), `README must link to ${url}`);
+  }
+
+  for (const snippet of [
+    "Jaqaru Aprende",
+    "StudyAI",
+    "Save a Life",
+    "LexiTrace",
+    "FID 10.10",
+    "KID 0.0039",
+    "Operación Tigre",
+    "OpenGL 3.3",
+    "GLSL 330",
+    "LegalHub PE",
+    "Context IA Obsidian",
+    "Give me some Credit",
+  ]) {
+    assert.ok(readme.includes(snippet), `README must include ${snippet}`);
+  }
+
+  assert.match(readme, /<details>[\s\S]*<summary>[\s\S]*lexitrace-flow-mobile\.svg[\s\S]*<\/details>/);
   assert.match(readme, new RegExp(`${stats.generatedAt.slice(0, 10)} \\d{2}:\\d{2} UTC`));
-  assert.ok(readme.includes(`| Repositorios propios públicos (sin forks) | ${stats.metrics.publicOwnedRepositories} |`));
-  assert.ok(readme.includes(`| Estrellas en esos repositorios | ${stats.metrics.stars} |`));
-  assert.ok(readme.includes(`| Seguidores de la cuenta | ${stats.metrics.followers} |`));
+  assert.ok(readme.includes(String(stats.metrics.publicOwnedRepositories)));
+  assert.ok(readme.includes(String(stats.metrics.stars)));
+  assert.ok(readme.includes(String(stats.metrics.followers)));
   assert.match(readme, /no representa bytes de código ni nivel de dominio/i);
   assert.match(readme, /Ciencia de la Computación.*Universidad Nacional de Ingeniería/s);
   assert.match(readme, /Diplomado en Ciencia de Datos Avanzada/);
+  assert.match(readme, /AI Foundations Associate/);
+  assert.match(readme, /Claude Code in Action/);
   assert.match(readme, /Claude Code 101/);
   assert.match(readme, /formación en ICPNA/);
-  assert.doesNotMatch(readme, /<\s*\/?\s*[A-Za-z][^>]*>/);
   assert.doesNotMatch(readme, /github-readme-stats|komarev|visitor.?count|contribution.?graph/i);
   assert.doesNotMatch(readme, /main_fullstack_ia|GITHUB_TOKEN|Bearer\s/i);
+  assert.doesNotMatch(readme, /<[A-Za-z][^>]*\s(?:style|class|on[a-z]+)\s*=/i);
+  assert.doesNotMatch(readme, /<!--|<\s*\/?\s*(?:script|iframe|style|object|embed|svg|form|input)\b/i);
 
-  const projectLinks = [...readme.matchAll(/(?<!!)\[([^\]]+)\]\((https:\/\/github\.com\/DiegoRomanP\/[^)]+)\)/g)]
-    .map(([, , url]) => url);
-  for (const project of profile.projects) {
-    assert.equal(projectLinks.filter((url) => url === project.url).length, 1, project.name);
+  const tableCells = [...readme.matchAll(/<t[dh]\b[^>]*>([\s\S]*?)<\/t[dh]>/gi)].map(([, content]) => content);
+  assert.ok(tableCells.length >= 9, "README must render Bento tables");
+  for (const cell of tableCells) {
+    assert.doesNotMatch(cell, /\*\*[^*\n]+\*\*/, `Unparsed bold Markdown inside HTML cell: ${cell}`);
+    assert.doesNotMatch(cell, /!?\[[^\]]+\]\([^)]+\)/, `Unparsed Markdown link inside HTML cell: ${cell}`);
   }
 
-  const images = [...readme.matchAll(/!\[([^\]]*)\]\(([^)]+)\)/g)];
-  assert.equal(images.length, 2);
-  for (const [, alt, relativePath] of images) {
-    assert.ok(alt.trim());
-    assert.ok(!/^https?:\/\//i.test(relativePath));
+  const localAssets = [
+    ...[...readme.matchAll(/\b(?:src|srcset)="(public\/assets\/[^"]+)"/g)].map(([, asset]) => asset),
+  ];
+  assert.ok(localAssets.includes("public/assets/profile-hero-dark.svg"));
+  assert.ok(localAssets.includes("public/assets/profile-hero-light.svg"));
+  assert.ok(localAssets.includes("public/assets/github-telemetry-dark.svg"));
+  assert.ok(localAssets.includes("public/assets/github-telemetry-light.svg"));
+  assert.ok(localAssets.includes("public/assets/lexitrace-flow-mobile.svg"));
+  for (const relativePath of new Set(localAssets)) {
     await assert.doesNotReject(readFile(path.join(ROOT, relativePath)));
+  }
+
+  const imgTags = [...readme.matchAll(/<img\b[^>]*>/gi)].map(([tag]) => tag);
+  assert.ok(imgTags.length >= 8);
+  for (const tag of imgTags) {
+    const altMatch = tag.match(/\balt="([^"]+)"/i);
+    assert.ok(altMatch && altMatch[1].trim(), `img tag must have non-empty alt: ${tag}`);
   }
 });
 
-test("GFM URL checks inspect destinations, not ordinary JavaScript language text", () => {
+test("GFM and sanitized HTML guard allows safe GitHub markup and rejects unsafe tags, attributes and URLs", () => {
   assert.equal(validateReadmeMarkdown("JavaScript: 1"), "JavaScript: 1");
+  assert.equal(validateReadmeMarkdown("PWA offline-first (< 15 kB) y (<15 kB)"), "PWA offline-first (< 15 kB) y (<15 kB)");
   assert.equal(
     validateReadmeMarkdown("[Perfil](https://github.com/DiegoRomanP) · ![Marca](public/assets/favicon.svg)"),
     "[Perfil](https://github.com/DiegoRomanP) · ![Marca](public/assets/favicon.svg)",
@@ -108,7 +220,22 @@ test("GFM URL checks inspect destinations, not ordinary JavaScript language text
     "[Perfil](<https://github.com/DiegoRomanP>)",
   );
 
-  const unsafeDestinations = [
+  const validGfmHtml = [
+    '<div align="center">',
+    '  <picture>',
+    '    <source media="(prefers-color-scheme: dark)" srcset="public/assets/profile-hero-dark.svg" />',
+    '    <source media="(prefers-color-scheme: light)" srcset="public/assets/profile-hero-light.svg" />',
+    '    <img src="public/assets/profile-hero-light.svg" alt="Hero" width="920" height="280" />',
+    '  </picture>',
+    '  <p><a href="https://diegoromanp.github.io/DiegoRomanP/"><img src="https://img.shields.io/badge/Portafolio-Web-0F766E?style=for-the-badge&amp;logo=astro&amp;logoColor=white" alt="Portafolio" /></a></p>',
+    '</div>',
+    '<table><thead><tr><th colspan="2">Proyectos</th></tr></thead><tbody><tr><td width="50%" valign="top"><strong>LexiTrace</strong><br /><em>RAG</em> · <code>Qdrant</code> · <sup>1</sup><sub>a</sub></td><td width="50%" valign="top">OK</td></tr></tbody></table>',
+    '<hr />',
+    '<details><summary>Detalle</summary><p>Contenido</p></details>',
+  ].join("\n");
+  assert.equal(validateReadmeMarkdown(validGfmHtml), validGfmHtml);
+
+  const unsafeInputs = [
     "[x](javascript:alert(1))",
     "![x](javascript:alert(1))",
     "[x](<JaVaScRiPt:alert(1)>)",
@@ -118,19 +245,39 @@ test("GFM URL checks inspect destinations, not ordinary JavaScript language text
     "[x](javascript%3Aalert(1))",
     "[x][bad]\n\n[bad]: javascript:alert(1)",
     "![x](public/assets/../private.svg)",
-  ];
-  for (const markdown of unsafeDestinations) {
-    assert.throws(() => validateReadmeMarkdown(markdown), undefined, markdown);
-  }
-
-  for (const rawHtml of [
     '<a href="javascript:alert(1)">x</a>',
-    '<img src="javascript:alert(1)">',
+    '<a href="javascript&#58;alert(1)">x</a>',
+    '<a href="vbscript:msgbox(1)">x</a>',
+    '<a href="http://example.com">x</a>',
+    '<a href="https://user:pass@example.com">x</a>',
+    '<img src="javascript:alert(1)" alt="x" />',
+    '<img src="data:image/svg+xml,<svg/>" alt="x" />',
+    '<img src="public/assets/../secret.svg" alt="x" />',
+    '<img src="public/assets/profile-hero-light.svg" />',
+    '<img src="public/assets/profile-hero-light.svg" alt="   " />',
+    '<source srcset="javascript:alert(1)" />',
+    '<source srcset="data:image/svg+xml,abc" />',
+    '<source srcset="public/assets/../secret.svg" />',
     "<script>alert(1)</script>",
     "<style>body{display:none}</style>",
     '<iframe src="https://example.com"></iframe>',
-  ]) {
-    assert.throws(() => validateReadmeMarkdown(rawHtml), /HTML/);
+    "<svg></svg>",
+    "<object></object>",
+    "<embed />",
+    "<form></form>",
+    "<input />",
+    '<link href="https://example.com" />',
+    "<meta />",
+    "<span>unknown</span>",
+    "<!-- secret comment -->",
+    '<div onclick="alert(1)">x</div>',
+    '<div style="color:red">x</div>',
+    '<div class="evil">x</div>',
+    "<div>unclosed",
+    "<div><p>mismatched</div></p>",
+  ];
+  for (const unsafe of unsafeInputs) {
+    assert.throws(() => validateReadmeMarkdown(unsafe), undefined, unsafe);
   }
 });
 
@@ -238,7 +385,10 @@ test("Pages and weekly stats automation use scoped permissions and pinned action
   assert.match(workflow, /pages:\s*write/);
   assert.match(workflow, /id-token:\s*write/);
   assert.match(workflow, /GITHUB_TOKEN:\s*\$\{\{ secrets\.GITHUB_TOKEN \}\}/);
-  assert.match(workflow, /git add -- README\.md data\/github-stats\.json public\/assets\/github-languages\.svg/);
+  assert.match(
+    workflow,
+    /git add -- README\.md data\/github-stats\.json public\/assets\/github-languages\.svg public\/assets\/github-telemetry-dark\.svg public\/assets\/github-telemetry-light\.svg/,
+  );
   assert.match(workflow, /ref:\s*\$\{\{ github\.event_name == 'push' && github\.sha \|\| 'main' \}\}/);
   assert.match(workflow, /ref:\s*\$\{\{ needs\.prepare\.outputs\.revision \}\}/);
   assert.doesNotMatch(workflow, /git add\s+(?:\.\s|--all|-A)/);

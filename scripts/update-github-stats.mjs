@@ -1,7 +1,7 @@
 import { readFile, rename, rm, writeFile } from "node:fs/promises";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { dirname, resolve } from "node:path";
-import { collectGitHubStats, renderLanguageChart } from "./github-stats.mjs";
+import { collectGitHubStats, renderLanguageChart, renderTelemetryCard } from "./github-stats.mjs";
 import { renderReadme } from "./render-readme.mjs";
 import { validateProfileData } from "./check-profile-data.mjs";
 
@@ -15,6 +15,8 @@ async function writeGeneratedFiles(rootDir, snapshot, profile) {
   const outputs = new Map([
     ["data/github-stats.json", `${JSON.stringify(snapshot, null, 2)}\n`],
     ["public/assets/github-languages.svg", renderLanguageChart(snapshot)],
+    ["public/assets/github-telemetry-dark.svg", renderTelemetryCard(snapshot, "dark")],
+    ["public/assets/github-telemetry-light.svg", renderTelemetryCard(snapshot, "light")],
     ["README.md", renderReadme(profile, snapshot)],
   ]);
   const staged = [];

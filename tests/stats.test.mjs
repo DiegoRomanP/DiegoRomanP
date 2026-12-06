@@ -4,15 +4,17 @@ import os from "node:os";
 import path from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
-import {
+import * as githubStats from "../scripts/github-stats.mjs";
+import { updateProfileArtifacts } from "../scripts/update-github-stats.mjs";
+import { renderReadme } from "../scripts/render-readme.mjs";
+
+const {
   collectGitHubStats,
   PROFILE_API_URL,
   REPOSITORIES_API_URL,
   renderLanguageChart,
   validateSnapshot,
-} from "../scripts/github-stats.mjs";
-import { updateProfileArtifacts } from "../scripts/update-github-stats.mjs";
-import { renderReadme } from "../scripts/render-readme.mjs";
+} = githubStats;
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const USERNAME = "DiegoRomanP";
@@ -228,6 +230,44 @@ test("validates snapshots and escapes language labels before rendering SVG", () 
   );
 });
 
+test("renders dark and light GitHub telemetry cards with explicit bounds and XML escaping", () => {
+  assert.equal(typeof githubStats.renderTelemetryCard, "function");
+  const snapshot = minimalSnapshot(
+    [
+      { name: "alpha", language: "Python", stars: 2 },
+      { name: "beta", language: "TypeScript", stars: 1 },
+      { name: "gamma", language: "<script>alert(1)</script>", stars: 0 },
+    ],
+    7,
+  );
+
+  const darkSvg = githubStats.renderTelemetryCard(snapshot, "dark");
+  const lightSvg = githubStats.renderTelemetryCard(snapshot, "light");
+  for (const svg of [darkSvg, lightSvg]) {
+    assert.match(svg, /width="920"\s+height="248"\s+viewBox="0 0 920 248"/);
+    assert.match(svg, /PULSO PÚBLICO EN GITHUB/);
+    assert.match(svg, /LENGUAJES PRINCIPALES POR REPOSITORIO/);
+    assert.match(svg, /Actualizado: 2026-10-02 12:30 UTC/);
+    assert.match(svg, /Fuente verificable: GitHub REST API/);
+    assert.match(svg, /&lt;script&gt;alert\(1\)&lt;\/script&gt;/);
+    assert.doesNotMatch(svg, /<script/);
+    assert.doesNotMatch(svg, /NaN|undefined/);
+
+    for (const [, xValue] of svg.matchAll(/<text\b[^>]*\bx="(\d+(?:\.\d+)?)"/g)) {
+      const x = Number(xValue);
+      assert.ok(x >= 20 && x <= 884, `Telemetry SVG text x=${x} outside safe bounds [20, 884]`);
+    }
+  }
+  assert.notEqual(darkSvg, lightSvg);
+  assert.match(darkSvg, /#0B0F17/i);
+  assert.match(lightSvg, /#F8FAFC/i);
+
+  const emptySvg = githubStats.renderTelemetryCard(minimalSnapshot([], 0), "dark");
+  assert.match(emptySvg, /Sin datos de lenguaje/);
+  assert.doesNotMatch(emptySvg, /NaN/);
+  assert.throws(() => githubStats.renderTelemetryCard(snapshot, "neon"), /tema/i);
+});
+
 test("README generation accepts JavaScript as a repository language and emits its count", async () => {
   const profile = JSON.parse(await readFile(path.join(ROOT, "data/profile.json"), "utf8"));
   const snapshot = minimalSnapshot([
@@ -246,6 +286,8 @@ test("API failure leaves the last generated snapshot, SVG and README unchanged",
     const previousFiles = new Map([
       ["data/github-stats.json", "previous snapshot\n"],
       ["public/assets/github-languages.svg", "previous chart\n"],
+      ["public/assets/github-telemetry-dark.svg", "previous dark telemetry\n"],
+      ["public/assets/github-telemetry-light.svg", "previous light telemetry\n"],
       ["README.md", "previous README\n"],
     ]);
     for (const [relativePath, content] of previousFiles) {
@@ -290,12 +332,18 @@ test("writes one validated snapshot and matching README/SVG outputs", async () =
 
     const storedSnapshot = JSON.parse(await readFile(path.join(temporaryRoot, "data/github-stats.json"), "utf8"));
     const svg = await readFile(path.join(temporaryRoot, "public/assets/github-languages.svg"), "utf8");
+    const telemetryDark = await readFile(path.join(temporaryRoot, "public/assets/github-telemetry-dark.svg"), "utf8");
+    const telemetryLight = await readFile(path.join(temporaryRoot, "public/assets/github-telemetry-light.svg"), "utf8");
     const readme = await readFile(path.join(temporaryRoot, "README.md"), "utf8");
     assert.deepEqual(storedSnapshot, snapshot);
     assert.match(svg, />Python</);
     assert.match(svg, />TypeScript</);
-    assert.match(readme, /Repositorios propios públicos \(sin forks\) \| 2/);
-    assert.match(readme, /Estrellas en esos repositorios \| 5/);
+    assert.match(telemetryDark, /width="920"\s+height="248"\s+viewBox="0 0 920 248"/);
+    assert.match(telemetryLight, /width="920"\s+height="248"\s+viewBox="0 0 920 248"/);
+    assert.match(telemetryDark, /Python/);
+    assert.match(telemetryLight, /TypeScript/);
+    assert.match(readme, /\*\*2\*\* repositorios propios públicos \(sin forks\)/);
+    assert.match(readme, /\*\*5\*\* estrellas/);
     assert.match(readme, /2026-10-02 12:30 UTC/);
   } finally {
     await rm(temporaryRoot, { recursive: true, force: true });

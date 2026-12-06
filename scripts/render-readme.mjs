@@ -5,6 +5,7 @@ import {
   formatCount,
   formatUtcTimestamp,
   renderLanguageChart,
+  renderTelemetryCard,
   validateSnapshot,
 } from "./github-stats.mjs";
 import { validateProfileData } from "./check-profile-data.mjs";
@@ -12,135 +13,265 @@ import { validateReadmeMarkdown } from "./markdown-safety.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 
-function requireText(value, label) {
-  if (typeof value !== "string" || !value.trim()) {
-    throw new Error(`${label} debe ser texto no vacío.`);
-  }
-  return value;
+function escapeHtml(value) {
+  return String(value)
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;");
 }
 
-function validateProfile(profile) {
-  requireText(profile?.name, "profile.name");
-  requireText(profile?.username, "profile.username");
-  requireText(profile?.intro, "profile.intro");
-  if (!Array.isArray(profile.projects) || profile.projects.length !== 4) {
-    throw new Error("El perfil debe contener los cuatro proyectos aprobados.");
+function resolveHeroBadgeUrl(badge, stats) {
+  if (badge.dynamicRepoCount) {
+    const count = stats.metrics.publicOwnedRepositories;
+    return `https://img.shields.io/badge/Repositorios-${count}_p%C3%BAblicos-1E293B?style=for-the-badge&logo=github&logoColor=white`;
   }
-  if (!Array.isArray(profile.technologyGroups) || !profile.education) {
-    throw new Error("El perfil debe incluir tecnologías y formación.");
-  }
-  for (const project of profile.projects) {
-    requireText(project.name, "project.name");
-    requireText(project.url, `project.url de ${project.name}`);
-    requireText(project.summary, `project.summary de ${project.name}`);
-    if (!Array.isArray(project.stack) || project.stack.length === 0) {
-      throw new Error(`El stack de ${project.name} debe ser una lista no vacía.`);
-    }
-  }
-  return profile;
+  return badge.badgeUrl;
 }
 
-function projectMarkdown(project) {
+function renderHeroSection(showcase, stats) {
+  const hero = showcase.hero;
+  const badgesHtml = hero.badges
+    .map((badge) => {
+      const badgeSrc = resolveHeroBadgeUrl(badge, stats);
+      return `    <a href="${escapeHtml(badge.url)}"><img src="${escapeHtml(badgeSrc)}" alt="${escapeHtml(badge.alt)}" /></a>`;
+    })
+    .join("\n");
+
+  return [
+    '<div align="center">',
+    "  <picture>",
+    `    <source media="(prefers-color-scheme: dark)" srcset="${escapeHtml(hero.darkAsset)}" />`,
+    `    <source media="(prefers-color-scheme: light)" srcset="${escapeHtml(hero.lightAsset)}" />`,
+    `    <img src="${escapeHtml(hero.lightAsset)}" alt="${escapeHtml(hero.alt)}" width="${hero.width}" />`,
+    "  </picture>",
+    "  <p>",
+    badgesHtml,
+    "  </p>",
+    "</div>",
+  ].join("\n");
+}
+
+function renderPillarsSection(pillars) {
+  const widths = ["33%", "33%", "34%"];
+  const cells = pillars
+    .map((pillar, index) =>
+      [
+        `      <td width="${widths[index]}" valign="top">`,
+        `        <strong>${escapeHtml(pillar.number)} · ${escapeHtml(pillar.title)}</strong><br /><br />`,
+        `        ${escapeHtml(pillar.summary)}`,
+        "      </td>",
+      ].join("\n"),
+    )
+    .join("\n");
+
+  return ["<table>", "  <tbody>", "    <tr>", cells, "    </tr>", "  </tbody>", "</table>"].join("\n");
+}
+
+function renderFeaturedProjectCell(project) {
+  const stackCodes = project.stack.map((tech) => `<code>${escapeHtml(tech)}</code>`).join(" · ");
   const lines = [
-    `### [${project.name} — ${project.descriptor}](${project.url})`,
-    "",
-    project.summary,
-    "",
-    `- **Propósito:** ${project.purpose}`,
-    `- **Alcance:** ${project.scope}`,
-    `- **Stack:** ${project.stack.join(" · ")}.`,
+    '      <td width="50%" valign="top">',
+    `        <strong><a href="${escapeHtml(project.url)}">${escapeHtml(project.name)}</a></strong> · <sub>${escapeHtml(project.period)} · ${escapeHtml(project.category)}</sub><br />`,
+    `        <em>${escapeHtml(project.subtitle)}</em><br /><br />`,
+    `        ${escapeHtml(project.summary)}<br /><br />`,
+    `        <strong>Clave:</strong> ${escapeHtml(project.highlight)}<br />`,
+    `        <strong>Stack:</strong> ${stackCodes}`,
   ];
-
-  if (project.release) {
-    lines.push(`- **Release:** [${project.release.label}](${project.release.url}).`);
-  }
-
-  if (project.id === "lexitrace") {
-    lines.splice(
-      3,
-      0,
-      "",
-      "![Esquema funcional de LexiTrace: un PDF seleccionado, una consulta y una respuesta con citas al documento, página y fragmento](public/assets/lexitrace-flow-mobile.svg)",
+  if (project.liveUrl) {
+    lines[lines.length - 1] += "<br />";
+    lines.push(
+      `        <strong>Demo:</strong> <a href="${escapeHtml(project.liveUrl)}">${escapeHtml(project.liveLabel)}</a>`,
     );
   }
-
+  lines.push("      </td>");
   return lines.join("\n");
 }
 
-export function renderReadme(profileSource, statsSource) {
-  const profile = validateProfile(profileSource);
-  const stats = validateSnapshot(statsSource);
-  validateProfileData(profile, stats);
-  const education = profile.education;
-  const academicCourses = education.courses.map((course) => `- ${course}`).join("\n");
-  const complementary = education.complementary
-    .map(({ name, institution, period }) => {
-      const periodText = period ? ` · ${period}` : "";
-      return `- **${name}** — ${institution}${periodText}.`;
+function renderFeaturedProjectsGrid(projects) {
+  const rows = [];
+  for (let index = 0; index < projects.length; index += 2) {
+    const pair = projects.slice(index, index + 2);
+    const cells = pair.map(renderFeaturedProjectCell).join("\n");
+    rows.push(["    <tr>", cells, "    </tr>"].join("\n"));
+  }
+  return ["<table>", "  <tbody>", ...rows, "  </tbody>", "</table>"].join("\n");
+}
+
+function renderVisualTraceDetails(trace) {
+  return [
+    "<details>",
+    `  <summary><strong>${escapeHtml(trace.summary)}</strong></summary>`,
+    '  <div align="center">',
+    `    <p><img src="${escapeHtml(trace.asset)}" alt="${escapeHtml(trace.alt)}" width="320" /></p>`,
+    `    <p><sub>${escapeHtml(trace.caption)}</sub></p>`,
+    "  </div>",
+    "</details>",
+  ].join("\n");
+}
+
+function renderEcosystemTable(projects) {
+  const rows = projects
+    .map((project) => {
+      const stackCodes = project.stack.map((tech) => `<code>${escapeHtml(tech)}</code>`).join(" · ");
+      const releasePart = project.release
+        ? ` · <a href="${escapeHtml(project.release.url)}">${escapeHtml(project.release.label)}</a>`
+        : "";
+      return [
+        "    <tr>",
+        `      <td width="28%" valign="top"><strong><a href="${escapeHtml(project.url)}">${escapeHtml(project.name)}</a></strong><br /><sub>${escapeHtml(project.category)}</sub></td>`,
+        `      <td width="48%" valign="top">${escapeHtml(project.summary)}${releasePart}</td>`,
+        `      <td width="24%" valign="top">${stackCodes}</td>`,
+        "    </tr>",
+      ].join("\n");
     })
     .join("\n");
-  const languages = education.languages
-    .map(({ name, level, note }) => `${name} ${level}${note ? `, ${note}` : ""}`)
-    .join(" · ");
-  const technologyGroups = profile.technologyGroups
-    .map(({ label, technologies }) => `- **${label}:** ${technologies.join(" · ")}.`)
-    .join("\n");
-  const projects = profile.projects.map(projectMarkdown).join("\n\n");
+
+  return [
+    "<table>",
+    "  <thead>",
+    "    <tr>",
+    '      <th align="left">Proyecto</th>',
+    '      <th align="left">Alcance verificable</th>',
+    '      <th align="left">Stack</th>',
+    "    </tr>",
+    "  </thead>",
+    "  <tbody>",
+    rows,
+    "  </tbody>",
+    "</table>",
+  ].join("\n");
+}
+
+function renderTelemetrySection(stats) {
+  const repoCount = stats.metrics.publicOwnedRepositories;
+  const stars = stats.metrics.stars;
+  const followers = stats.metrics.followers;
+  const starWord = stars === 1 ? "estrella" : "estrellas";
+  const followerWord = followers === 1 ? "seguidor" : "seguidores";
   const languageCounts = stats.metrics.languages.length
     ? `**Conteos por repositorio:** ${stats.metrics.languages.map(({ name, count }) => `${name}: ${formatCount(count)}`).join(" · ")}.`
     : "El endpoint no informa lenguajes principales para los repositorios incluidos.";
-  const languagesInStats = [
+
+  return [
+    '<div align="center">',
+    "  <picture>",
+    '    <source media="(prefers-color-scheme: dark)" srcset="public/assets/github-telemetry-dark.svg" />',
+    '    <source media="(prefers-color-scheme: light)" srcset="public/assets/github-telemetry-light.svg" />',
+    '    <img src="public/assets/github-telemetry-light.svg" alt="Telemetría pública de GitHub de Diego Román: repositorios propios sin forks, seguidores, estrellas y distribución de lenguajes principales" width="920" />',
+    "  </picture>",
+    "</div>",
+    "",
+    `Actualizado: **${formatUtcTimestamp(stats.generatedAt)}**. Snapshot verificable desde el [perfil público](${stats.sources.profile}) y los [repositorios propios](${stats.sources.repositories}) en la API de GitHub: **${formatCount(repoCount)}** repositorios propios públicos (sin forks) · **${formatCount(stars)}** ${starWord} · **${formatCount(followers)}** ${followerWord}.`,
+    "",
     "El lenguaje principal declarado se cuenta una vez por repositorio; los que no informan lenguaje quedan fuera del denominador. No representa bytes de código ni nivel de dominio.",
+    "",
     languageCounts,
-    "![Conteo de lenguajes principales por repositorio público propio](public/assets/github-languages.svg)",
-  ].join("\n\n");
+  ].join("\n");
+}
+
+function renderStackBadgesTable(groups) {
+  const rows = groups
+    .map((group) => {
+      const badges = group.badges
+        .map(
+          (badge) =>
+            `<img src="${escapeHtml(badge.badgeUrl)}" alt="${escapeHtml(badge.alt)}" />`,
+        )
+        .join(" ");
+      return [
+        "    <tr>",
+        `      <td width="26%" valign="middle"><strong>${escapeHtml(group.label)}</strong></td>`,
+        `      <td width="74%" valign="middle">${badges}</td>`,
+        "    </tr>",
+      ].join("\n");
+    })
+    .join("\n");
+
+  return ["<table>", "  <tbody>", rows, "  </tbody>", "</table>"].join("\n");
+}
+
+function renderEducationBento(education) {
+  const courses = education.courses.map((course) => `<code>${escapeHtml(course)}</code>`).join(" · ");
+  const languages = education.languages
+    .map(({ name, level, note }) => `${escapeHtml(name)} ${escapeHtml(level)}${note ? `, ${escapeHtml(note)}` : ""}`)
+    .join(" · ");
+  const complementaryItems = education.complementary
+    .map(({ name, institution, period }) => {
+      const periodText = period ? ` · ${escapeHtml(period)}` : "";
+      return `<strong>${escapeHtml(name)}</strong> — ${escapeHtml(institution)}${periodText}`;
+    })
+    .join("<br />");
+
+  return [
+    "<table>",
+    "  <tbody>",
+    "    <tr>",
+    '      <td width="50%" valign="top">',
+    "        <strong>Formación Universitaria</strong><br /><br />",
+    `        <strong>${escapeHtml(education.degree)}</strong> — ${escapeHtml(education.institution)}<br />`,
+    `        <sub>${escapeHtml(education.status)} · ${escapeHtml(education.period)}</sub><br /><br />`,
+    `        <strong>Cursos clave:</strong> ${courses}<br /><br />`,
+    `        <strong>Idiomas:</strong> ${languages}.`,
+    "      </td>",
+    '      <td width="50%" valign="top">',
+    "        <strong>Certificaciones &amp; Formación Complementaria</strong><br /><br />",
+    `        ${complementaryItems}`,
+    "      </td>",
+    "    </tr>",
+    "  </tbody>",
+    "</table>",
+  ].join("\n");
+}
+
+function renderFooterLinks(links) {
+  return [
+    "<hr />",
+    '<div align="center">',
+    `  <p><a href="${escapeHtml(links.portfolio)}"><strong>Portafolio web</strong></a> · <a href="${escapeHtml(links.github)}"><strong>GitHub</strong></a> · <a href="${escapeHtml(links.repositories)}"><strong>Repositorios públicos</strong></a> · <a href="${escapeHtml(links.linkedin)}"><strong>LinkedIn</strong></a></p>`,
+    "</div>",
+  ].join("\n");
+}
+
+export function renderReadme(profileSource, statsSource) {
+  const stats = validateSnapshot(statsSource);
+  validateProfileData(profileSource, stats);
+  const showcase = profileSource.readmeShowcase;
 
   const markdown = [
-    `# Hola, soy ${profile.name} 👋`,
+    renderHeroSection(showcase, stats),
     "",
-    profile.intro,
+    `# ${profileSource.name} — Ciencia de la Computación (UNI)`,
     "",
-    `[Ver mi portafolio](${profile.links.portfolio}) · [Explorar repositorios públicos](${profile.links.repositories})`,
+    showcase.hero.lead,
     "",
-    "## Enfoque",
+    "## Pilares de Ingeniería",
     "",
-    "Me interesa que, cuando una herramienta responde sobre documentos, el recorrido hasta la fuente pueda revisarse. En LexiTrace eso se concreta en citas al documento, la página y el fragmento; en otros proyectos exploro planificación de estudio, acciones de IA para notas y experimentos de machine learning.",
+    renderPillarsSection(showcase.pillars),
     "",
-    "## Proyectos destacados",
+    "## Proyectos Destacados",
     "",
-    projects,
+    renderFeaturedProjectsGrid(showcase.featuredProjects),
     "",
-    "## GitHub en cifras",
+    renderVisualTraceDetails(showcase.visualTrace),
     "",
-    `Actualizado: **${formatUtcTimestamp(stats.generatedAt)}**. Datos públicos del [perfil de GitHub](${stats.sources.profile}) y de sus [repositorios](${stats.sources.repositories}).`,
+    "## Ecosistema, Plugins & Machine Learning",
     "",
-    "| Métrica pública | Valor |",
-    "|:--|--:|",
-    `| Repositorios propios públicos (sin forks) | ${formatCount(stats.metrics.publicOwnedRepositories)} |`,
-    `| Estrellas en esos repositorios | ${formatCount(stats.metrics.stars)} |`,
-    `| Seguidores de la cuenta | ${formatCount(stats.metrics.followers)} |`,
+    renderEcosystemTable(showcase.ecosystemProjects),
     "",
-    languagesInStats,
+    "## Telemetría Pública en GitHub",
     "",
-    "## Tecnologías por área",
+    renderTelemetrySection(stats),
     "",
-    technologyGroups,
+    "## Stack Tecnológico",
     "",
-    "## Formación e idiomas",
+    renderStackBadgesTable(showcase.stackBadgeGroups),
     "",
-    `**${education.degree} — ${education.institution}** · ${education.status} · ${education.period}.`,
+    "## Formación, Certificaciones e Idiomas",
     "",
-    "Cursos relacionados:",
-    academicCourses,
+    renderEducationBento(profileSource.education),
     "",
-    "Formación complementaria:",
-    complementary,
-    "",
-    `**Idiomas:** ${languages}.`,
-    "",
-    "## Enlaces",
-    "",
-    `[GitHub](${profile.links.github}) · [LinkedIn](${profile.links.linkedin}) · [Portafolio web](${profile.links.portfolio})`,
+    renderFooterLinks(profileSource.links),
     "",
   ].join("\n");
 
@@ -168,30 +299,52 @@ export async function renderLanguageChartFromFiles(root = ROOT) {
   return renderLanguageChart(stats);
 }
 
+export async function renderTelemetryCardsFromFiles(root = ROOT) {
+  const { stats } = await readSources(root);
+  return {
+    dark: renderTelemetryCard(stats, "dark"),
+    light: renderTelemetryCard(stats, "light"),
+  };
+}
+
 async function main() {
   try {
-    const [content, chart] = await Promise.all([
+    const [content, chart, telemetry] = await Promise.all([
       renderReadmeFromFiles(),
       renderLanguageChartFromFiles(),
+      renderTelemetryCardsFromFiles(),
     ]);
     const readmePath = resolve(ROOT, "README.md");
     const chartPath = resolve(ROOT, "public/assets/github-languages.svg");
+    const telemetryDarkPath = resolve(ROOT, "public/assets/github-telemetry-dark.svg");
+    const telemetryLightPath = resolve(ROOT, "public/assets/github-telemetry-light.svg");
+
     if (process.argv.includes("--check")) {
-      const [currentReadme, currentChart] = await Promise.all([
+      const [currentReadme, currentChart, currentDark, currentLight] = await Promise.all([
         readFile(readmePath, "utf8"),
         readFile(chartPath, "utf8"),
+        readFile(telemetryDarkPath, "utf8"),
+        readFile(telemetryLightPath, "utf8"),
       ]);
-      if (currentReadme !== content || currentChart !== chart) {
-        throw new Error("README.md o el SVG de estadísticas están desactualizados; ejecuta npm run readme:generate.");
+      if (
+        currentReadme !== content ||
+        currentChart !== chart ||
+        currentDark !== telemetry.dark ||
+        currentLight !== telemetry.light
+      ) {
+        throw new Error("README.md o los SVG de estadísticas están desactualizados; ejecuta npm run readme:generate.");
       }
-      console.log("README.md y el SVG de estadísticas coinciden con las fuentes de datos.");
+      console.log("README.md y los SVG de estadísticas coinciden con las fuentes de datos.");
       return;
     }
+
     await Promise.all([
       writeFile(readmePath, content, "utf8"),
       writeFile(chartPath, chart, "utf8"),
+      writeFile(telemetryDarkPath, telemetry.dark, "utf8"),
+      writeFile(telemetryLightPath, telemetry.light, "utf8"),
     ]);
-    console.log("README.md y el SVG de estadísticas generados desde las fuentes de datos.");
+    console.log("README.md y los SVG de estadísticas generados desde las fuentes de datos.");
   } catch (error) {
     console.error(error instanceof Error ? error.message : "No se pudo generar README.md.");
     process.exitCode = 1;

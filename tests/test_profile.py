@@ -1,5 +1,6 @@
 from html.parser import HTMLParser
 from html import unescape
+import html
 import json
 from pathlib import Path
 import re
@@ -111,7 +112,11 @@ class ProfileReadmeTests(unittest.TestCase):
             r"(?<!!)\[([^\]]+)\]\((https?://[^)]+)\)", cls.readme
         )
         cls.markdown_links = [href for _, href in cls.markdown_link_pairs]
+        cls.html_links = re.findall(r'<a\b[^>]*\bhref="([^"]+)"', cls.readme)
+        cls.all_readme_links = cls.markdown_links + cls.html_links
         cls.markdown_images = re.findall(r"!\[([^\]]*)\]\(([^)]+)\)", cls.readme)
+        cls.html_images = re.findall(r"<img\b[^>]*>", cls.readme)
+        cls.html_sources = re.findall(r'<source\b[^>]*\bsrcset="([^"]+)"', cls.readme)
         cls.site_file = next(
             (
                 candidate
@@ -128,12 +133,20 @@ class ProfileReadmeTests(unittest.TestCase):
             cls.page.feed(cls.html)
 
     def test_profile_and_project_facts_match_the_shared_source(self):
-        self.assertIn(self.profile["intro"], self.readme)
-        for project in self.profile["projects"]:
+        showcase = self.profile.get("readmeShowcase")
+        self.assertIsInstance(showcase, dict)
+        rendered_readme = html.unescape(self.readme)
+        self.assertIn(showcase["hero"]["lead"], rendered_readme)
+        for project in showcase["featuredProjects"]:
             with self.subTest(project=project["id"]):
-                self.assertIn(project["name"], self.readme)
-                self.assertIn(project["summary"], self.readme)
-                self.assertEqual(self.markdown_links.count(project["url"]), 1)
+                self.assertIn(project["name"], rendered_readme)
+                self.assertIn(f'href="{project["url"]}"', self.readme)
+        for project in showcase["ecosystemProjects"]:
+            with self.subTest(project=project["id"]):
+                self.assertIn(project["name"], rendered_readme)
+                self.assertIn(f'href="{project["url"]}"', self.readme)
+        self.assertIn("https://safe-a-life-frontend.vercel.app", self.readme)
+        self.assertIn("https://github.com/DiegoRomanP/context-ia-obsidian/releases/tag/v0.1.0", self.readme)
         for item in self.profile["education"]["complementary"]:
             self.assertIn(item["name"], self.readme)
             self.assertIn(item["institution"], self.readme)
@@ -148,8 +161,8 @@ class ProfileReadmeTests(unittest.TestCase):
     def test_readme_is_gfm_with_one_h1_local_accessible_assets_and_public_links(self):
         headings = re.findall(r"(?m)^#\s+", self.readme)
         self.assertEqual(len(headings), 1)
-        self.assertIn("# Hola, soy Diego Román 👋", self.readme)
-        self.assertIn("GitHub en cifras", self.readme)
+        self.assertIn("Diego Román", self.readme)
+        self.assertIn("Telemetría Pública en GitHub", self.readme)
         self.assertIn(self.stats["generatedAt"][:10], self.readme)
         self.assertIn(str(self.stats["metrics"]["publicOwnedRepositories"]), self.readme)
         self.assertIn(str(self.stats["metrics"]["stars"]), self.readme)
@@ -157,18 +170,43 @@ class ProfileReadmeTests(unittest.TestCase):
         self.assertIn("no representa bytes de código ni nivel de dominio", self.readme.lower())
         for language in self.stats["metrics"]["languages"]:
             self.assertIn(f"{language['name']}: {language['count']}", self.readme)
-        self.assertFalse(re.search(r"(?i)<\s*/?\s*(?:style|script|iframe)\b", self.readme))
-        self.assertNotRegex(self.readme, r"<\s*/?\s*[A-Za-z][A-Za-z0-9-]*(?=\s|/?>)[^>]*>")
+        self.assertFalse(re.search(r"(?i)<\s*/?\s*(?:style|script|iframe|object|embed|svg|form|input)\b", self.readme))
+        self.assertFalse(re.search(r"(?i)<[A-Za-z][^>]*\s(?:style|class|on[a-z]+)\s*=", self.readme))
+        self.assertNotIn("<!--", self.readme)
         self.assertFalse(
             re.search(r"(?i)\b(?:placeholder|TODO|FIXME|your name|main_fullstack_ia|GITHUB_TOKEN)\b", self.readme)
         )
 
-        self.assertEqual(len(self.markdown_images), 2)
-        for alt, target in self.markdown_images:
-            with self.subTest(image=target):
-                self.assertTrue(alt.strip())
-                self.assertFalse(re.match(r"https?://", target))
-                self.assertTrue((ROOT / target).is_file())
+        cells = re.findall(r"(?is)<t[dh]\b[^>]*>(.*?)</t[dh]>", self.readme)
+        self.assertGreaterEqual(len(cells), 9)
+        for cell in cells:
+            self.assertNotRegex(cell, r"\*\*[^*\n]+\*\*")
+            self.assertNotRegex(cell, r"!?\[[^\]]+\]\([^)]+\)")
+
+        self.assertGreaterEqual(len(self.html_images), 8)
+        local_targets = set(self.html_sources)
+        for img_tag in self.html_images:
+            alt_match = re.search(r'\balt="([^"]+)"', img_tag)
+            src_match = re.search(r'\bsrc="([^"]+)"', img_tag)
+            self.assertIsNotNone(alt_match, img_tag)
+            self.assertIsNotNone(src_match, img_tag)
+            assert alt_match is not None and src_match is not None
+            self.assertTrue(alt_match.group(1).strip(), img_tag)
+            src = src_match.group(1)
+            if src.startswith("public/assets/"):
+                local_targets.add(src)
+            else:
+                self.assertTrue(src.startswith("https://img.shields.io/badge/"), src)
+
+        for required_asset in (
+            "public/assets/profile-hero-dark.svg",
+            "public/assets/profile-hero-light.svg",
+            "public/assets/github-telemetry-dark.svg",
+            "public/assets/github-telemetry-light.svg",
+            "public/assets/lexitrace-flow-mobile.svg",
+        ):
+            self.assertIn(required_asset, local_targets)
+            self.assertTrue((ROOT / required_asset).is_file(), required_asset)
 
         expected_links = {
             self.profile["links"]["github"],
@@ -176,9 +214,51 @@ class ProfileReadmeTests(unittest.TestCase):
             self.profile["links"]["portfolio"],
             self.stats["sources"]["profile"],
             self.stats["sources"]["repositories"],
+            "https://github.com/DiegoRomanP/Jaqaru-Education-System",
+            "https://github.com/DiegoRomanP/StudyAI",
+            "https://github.com/DiegoRomanP/Safe-a-Life",
+            "https://safe-a-life-frontend.vercel.app",
+            "https://github.com/DiegoRomanP/lexitrace-legal-evidence-rag",
+            "https://github.com/DiegoRomanP/Difusion-Y-SDEdit",
+            "https://github.com/DiegoRomanP/Game-Jam-3Personas-hacen-un-Tigre",
+            "https://github.com/DiegoRomanP/legalhub-pe",
+            "https://github.com/DiegoRomanP/context-ia-obsidian",
+            "https://github.com/DiegoRomanP/context-ia-obsidian/releases/tag/v0.1.0",
+            "https://github.com/DiegoRomanP/Give-me-some-Credit",
         }
-        self.assertTrue(expected_links.issubset(set(self.markdown_links)))
-        self.assertFalse(any(not href.startswith("https://") for href in self.markdown_links))
+        self.assertTrue(expected_links.issubset(set(self.all_readme_links)))
+        self.assertFalse(any(not href.startswith("https://") for href in self.all_readme_links))
+
+    def test_hero_and_telemetry_svgs_have_valid_dimensions_and_conservative_text_bounds(self):
+        svg_ns = "{http://www.w3.org/2000/svg}"
+        expected_specs = {
+            "public/assets/profile-hero-dark.svg": (920, 280, 920),
+            "public/assets/profile-hero-light.svg": (920, 280, 920),
+            "public/assets/github-telemetry-dark.svg": (920, 248, 884),
+            "public/assets/github-telemetry-light.svg": (920, 248, 884),
+        }
+        for relative_path, (exp_w, exp_h, max_x) in expected_specs.items():
+            asset = ROOT / relative_path
+            with self.subTest(asset=relative_path):
+                self.assertTrue(asset.is_file(), f"Missing SVG {relative_path}")
+                root = ElementTree.parse(asset).getroot()
+                self.assertEqual(root.attrib.get("width"), str(exp_w))
+                self.assertEqual(root.attrib.get("height"), str(exp_h))
+                self.assertEqual(root.attrib.get("viewBox"), f"0 0 {exp_w} {exp_h}")
+                for text_el in root.iter(f"{svg_ns}text"):
+                    tspans = text_el.findall(f"{svg_ns}tspan")
+                    nodes = tspans if tspans else [text_el]
+                    for node in nodes:
+                        content = "".join(node.itertext()).strip()
+                        self.assertLessEqual(len(content), 76, f"Line too long ({len(content)}): {content}")
+                        x_attr = node.attrib.get("x") or text_el.attrib.get("x")
+                        y_attr = node.attrib.get("y") or text_el.attrib.get("y")
+                        if x_attr is not None:
+                            self.assertGreaterEqual(float(x_attr), 0)
+                            self.assertLessEqual(float(x_attr), max_x)
+                        if y_attr is not None:
+                            self.assertGreater(float(y_attr), 0)
+                            self.assertLess(float(y_attr), exp_h)
 
     def test_stats_snapshot_contains_only_public_data_and_correct_aggregates(self):
         self.assertEqual(self.stats["schemaVersion"], 1)

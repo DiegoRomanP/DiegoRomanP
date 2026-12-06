@@ -1,0 +1,8 @@
+{
+  "model_profiles": {
+    "reviewer": {
+      "model": "google/gemini-4-neon",
+      "effort": "high"
+    }
+  }
+}
