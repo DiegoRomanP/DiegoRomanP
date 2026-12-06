@@ -1,0 +1,103 @@
+---
+import type { Profile, StatsSnapshot } from "../types";
+
+interface Props {
+  profile: Profile;
+  stats: StatsSnapshot;
+  baseUrl: string;
+}
+
+const { profile, stats, baseUrl } = Astro.props;
+const featuredCount = profile.readmeShowcase.featuredProjects.length;
+const pluginCount = profile.readmeShowcase.ecosystemProjects.filter((item) =>
+  item.category.toLowerCase().includes("plugin"),
+).length;
+const repoCount = stats.metrics.publicOwnedRepositories;
+---
+
+<header class="exhibition-opening" id="inicio">
+  <div class="monolith-stage">
+    <img
+      class="monolith-plate"
+      src={`${baseUrl}assets/plates/monolith-mesh.png`}
+      alt="Escultura computacional de malla GLSL, trazas RAG y difusión en tonos ultramar, turquesa mineral y ocre sobre obsidiana"
+      width="1552"
+      height="1148"
+      fetchpriority="high"
+      decoding="async"
+    />
+
+    <a class="monolith-masthead" href="#inicio" aria-label={`${profile.name}, inicio`}>
+      <span class="masthead-name">{profile.name.toUpperCase()}</span>
+      <span class="masthead-handle">@{profile.username}</span>
+    </a>
+
+    <div class="theme-control" data-theme-controls role="group" aria-label="Tema de color">
+      <span class="theme-label">TEMA</span>
+      <span class="theme-bracket" aria-hidden="true">[</span>
+      <button type="button" class="theme-btn" data-theme-choice="system" aria-pressed="true">SISTEMA</button>
+      <span class="theme-sep" aria-hidden="true">/</span>
+      <button type="button" class="theme-btn" data-theme-choice="light" aria-pressed="false">CLARO</button>
+      <span class="theme-sep" aria-hidden="true">/</span>
+      <button type="button" class="theme-btn" data-theme-choice="dark" aria-pressed="false">OSCURO</button>
+      <span class="theme-bracket" aria-hidden="true">]</span>
+    </div>
+
+    <div class="monolith-copy">
+      <p class="hero-kicker">PORTAFOLIO DE INGENIERÍA · UNI LIMA</p>
+      <h1 class="hero-title">Sistemas Verificables,<br />IA y Gráficos</h1>
+      <p class="hero-subtitle">
+        Full Stack bajo restricciones reales, RAG con citas trazables, difusión PyTorch y shaders OpenGL 3.3.
+      </p>
+      <div class="hero-actions">
+        <a class="btn-exhibition btn-primary" href="#proyectos">
+          <span>EXPLORAR OBRA</span>
+          <span aria-hidden="true">→</span>
+        </a>
+        <a class="btn-exhibition btn-ghost" href={profile.links.github}>
+          <span>GITHUB</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="telemetry-band" aria-label="Resumen institucional y telemetría pública">
+    <div class="band-cell">
+      <span class="band-period-value">2022 —<br />PRESENTE</span>
+    </div>
+    <div class="band-cell">
+      <span class="band-uni-title">UNI · LIMA, PERÚ</span>
+      <span class="band-uni-sub">CIENCIA DE LA COMPUTACIÓN</span>
+    </div>
+    <div class="band-cell">
+      <span class="band-meta-label">TELEMETRÍA PÚBLICA</span>
+      <span class="band-meta-value">{repoCount} REPOS · {featuredCount} PROYECTOS · {pluginCount} PLUGINS</span>
+    </div>
+    <div class="band-cell band-cell-action">
+      <a class="btn-band" href={profile.links.linkedin}>
+        <span>VER LINKEDIN</span>
+        <span aria-hidden="true">→</span>
+      </a>
+    </div>
+  </div>
+
+  <nav class="room-nav-strip" aria-label="Salas principales del portafolio">
+    <a class="room-tile room-tile-01" href="#proyectos">
+      <span>01 PROYECTOS</span>
+      <span class="room-arrow" aria-hidden="true">→</span>
+    </a>
+    <a class="room-tile room-tile-02" href="#plugins">
+      <span>02 PLUGINS IA</span>
+      <span class="room-arrow" aria-hidden="true">→</span>
+    </a>
+    <a class="room-tile room-tile-03" href="#github-stats">
+      <span>03 TELEMETRÍA</span>
+      <span class="room-arrow" aria-hidden="true">→</span>
+    </a>
+    <a class="room-tile room-tile-04" href="#formacion">
+      <span>04 FORMACIÓN</span>
+      <span class="room-arrow" aria-hidden="true">→</span>
+    </a>
+  </nav>
+</header>
