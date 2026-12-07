@@ -141,7 +141,7 @@ Estudiante de Ciencia de la Computación en la Universidad Nacional de Ingenier�
   </picture>
 </div>
 
-Actualizado: **2026-12-06 21:19 UTC**. Snapshot verificable desde el [perfil público](https://api.github.com/users/DiegoRomanP) y los [repositorios propios](https://api.github.com/users/DiegoRomanP/repos?type=owner&per_page=100) en la API de GitHub: **27** repositorios propios públicos (sin forks) · **1** estrella · **7** seguidores.
+Actualizado: **2026-12-07 21:58 UTC**. Snapshot verificable desde el [perfil público](https://api.github.com/users/DiegoRomanP) y los [repositorios propios](https://api.github.com/users/DiegoRomanP/repos?type=owner&per_page=100) en la API de GitHub: **27** repositorios propios públicos (sin forks) · **1** estrella · **7** seguidores.
 
 El lenguaje principal declarado se cuenta una vez por repositorio; los que no informan lenguaje quedan fuera del denominador. No representa bytes de código ni nivel de dominio.
 
