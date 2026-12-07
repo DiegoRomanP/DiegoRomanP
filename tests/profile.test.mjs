@@ -373,7 +373,7 @@ test("Astro uses one shared profile, static Pages base, system theme and reduced
   assert.match(css, /prefers-color-scheme:\s*dark/);
   assert.match(css, /prefers-reduced-motion:\s*reduce/);
   assert.match(css, /:focus-visible/);
-  assert.match(css, /content-visibility:\s*auto/);
+  assert.match(css, /contain:\s*layout style/);
   assert.match(css, /@media \(max-width: 920px\)/);
   assert.match(css, /@media \(max-width: 700px\)/);
   assert.match(css, /@media \(max-width: 380px\)/);
@@ -409,6 +409,8 @@ test("sampled body, metadata, link and SVG text colors meet WCAG AA contrast", a
       ["metadata text on surface", theme.quiet, theme.surface],
       ["metadata text on secondary surface", theme.quiet, theme["surface-alt"]],
       ["link text", theme["accent-strong"], theme.page],
+      ["ochre accent on page", theme["accent-ochre"], theme.page],
+      ["ochre accent on surface", theme["accent-ochre"], theme.surface],
       ["primary button text", theme.page, theme["accent-strong"]],
     ];
     if (themeIndex === 1) pairs.push(["dark hover link", theme.page, theme.accent]);

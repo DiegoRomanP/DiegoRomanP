@@ -506,7 +506,7 @@ class ProfileReadmeTests(unittest.TestCase):
         self.assertIn("@media (prefers-color-scheme: dark)", self.css)
         self.assertIn("@media (prefers-reduced-motion: reduce)", self.css)
         self.assertIn(":focus-visible", self.css)
-        self.assertIn("content-visibility: auto", self.css)
+        self.assertIn("contain: layout style", self.css)
         theme_button = re.search(r"\.theme-btn\s*\{([^}]+)\}", self.css)
         self.assertIsNotNone(theme_button)
         assert theme_button is not None

@@ -1,5 +1,6 @@
 ---
 import type { Profile } from "../types";
+import ArrowIcon from "./ArrowIcon.astro";
 
 interface Props {
   profile: Profile;
@@ -20,16 +21,16 @@ const { profile, buildRevision } = Astro.props;
       </div>
       <a class="btn-exhibition btn-primary" href={profile.links.repositories}>
         <span>Explorar repositorios</span>
-        <span aria-hidden="true">↗</span>
+        <ArrowIcon direction="up-right" />
       </a>
     </div>
 
     <div class="footer-bottom">
       <p class="footer-identity">{profile.name} · @{profile.username}</p>
       <nav class="footer-links" aria-label="Enlaces profesionales">
-        <a href={profile.links.github}>GitHub <span aria-hidden="true">↗</span></a>
-        <a href={profile.links.linkedin}>LinkedIn <span aria-hidden="true">↗</span></a>
-        <a href={profile.links.repositories}>Repositorios <span aria-hidden="true">↗</span></a>
+        <a href={profile.links.github}>GitHub <ArrowIcon direction="up-right" /></a>
+        <a href={profile.links.linkedin}>LinkedIn <ArrowIcon direction="up-right" /></a>
+        <a href={profile.links.repositories}>Repositorios <ArrowIcon direction="up-right" /></a>
       </nav>
       <p class="build-revision">Build estático Astro · revisión <code>{buildRevision}</code></p>
     </div>

@@ -119,7 +119,7 @@
   --rule: #c8c0b2;
   --accent: #0e5756;
   --accent-strong: #0a4645;
-  --accent-ochre: #8c6426;
+  --accent-ochre: #7c561d;
   --focus-ring: #b2863b;
 
   --container: 1280px;
@@ -174,6 +174,25 @@ html {
   font-family: var(--font-body);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+  scrollbar-color: var(--rule) var(--page);
+  scrollbar-width: thin;
+}
+
+.ui-arrow {
+  display: inline-block;
+  flex-shrink: 0;
+  transition: transform 0.25s var(--ease-out-expo);
+}
+
+.room-tile:hover .ui-arrow,
+.btn-exhibition:hover .ui-arrow,
+.btn-band:hover .ui-arrow {
+  transform: translateX(3px);
+}
+
+.plate-link:hover .ui-arrow,
+.footer-links a:hover .ui-arrow {
+  transform: translate(2px, -2px);
 }
 
 body {
@@ -667,8 +686,7 @@ body {
 .telemetry-room,
 .stack-room,
 .credentials-room {
-  content-visibility: auto;
-  contain-intrinsic-size: auto 640px;
+  contain: layout style;
 }
 
 .plugins-room,

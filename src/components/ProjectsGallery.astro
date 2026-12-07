@@ -1,5 +1,6 @@
 ---
 import type { FeaturedProject, ReadmeShowcase } from "../types";
+import ArrowIcon from "./ArrowIcon.astro";
 
 interface Props {
   projects: FeaturedProject[];
@@ -76,7 +77,7 @@ const DOMAIN_BY_PROJECT_ID: Record<string, string> = {
                 href={project.url}
                 aria-label={`Ver repositorio de ${project.name}`}
               >
-                Ver repositorio <span aria-hidden="true">↗</span>
+                Ver repositorio <ArrowIcon direction="up-right" />
               </a>
               {liveUrl && (
                 <a
@@ -84,7 +85,7 @@ const DOMAIN_BY_PROJECT_ID: Record<string, string> = {
                   href={liveUrl}
                   aria-label={`${liveLabel} de ${project.name}`}
                 >
-                  {liveLabel} <span aria-hidden="true">↗</span>
+                  {liveLabel} <ArrowIcon direction="up-right" />
                 </a>
               )}
             </div>

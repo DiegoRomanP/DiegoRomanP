@@ -1,5 +1,6 @@
 ---
 import type { Profile, StatsSnapshot } from "../types";
+import ArrowIcon from "./ArrowIcon.astro";
 
 interface Props {
   profile: Profile;
@@ -32,7 +33,7 @@ const repoCount = stats.metrics.publicOwnedRepositories;
       <span class="masthead-handle">@{profile.username}</span>
     </a>
 
-    <div class="theme-control" data-theme-controls role="group" aria-label="Tema de color">
+    <div class="theme-control" data-theme-controls hidden role="group" aria-label="Tema de color">
       <span class="theme-label">TEMA</span>
       <span class="theme-bracket" aria-hidden="true">[</span>
       <button type="button" class="theme-btn" data-theme-choice="system" aria-pressed="true">SISTEMA</button>
@@ -52,11 +53,11 @@ const repoCount = stats.metrics.publicOwnedRepositories;
       <div class="hero-actions">
         <a class="btn-exhibition btn-primary" href="#proyectos">
           <span>EXPLORAR OBRA</span>
-          <span aria-hidden="true">→</span>
+          <ArrowIcon direction="right" />
         </a>
         <a class="btn-exhibition btn-ghost" href={profile.links.github}>
           <span>GITHUB</span>
-          <span aria-hidden="true">↗</span>
+          <ArrowIcon direction="up-right" />
         </a>
       </div>
     </div>
@@ -77,7 +78,7 @@ const repoCount = stats.metrics.publicOwnedRepositories;
     <div class="band-cell band-cell-action">
       <a class="btn-band" href={profile.links.linkedin}>
         <span>VER LINKEDIN</span>
-        <span aria-hidden="true">→</span>
+        <ArrowIcon direction="right" />
       </a>
     </div>
   </div>
@@ -85,19 +86,19 @@ const repoCount = stats.metrics.publicOwnedRepositories;
   <nav class="room-nav-strip" aria-label="Salas principales del portafolio">
     <a class="room-tile room-tile-01" href="#proyectos">
       <span>01 PROYECTOS</span>
-      <span class="room-arrow" aria-hidden="true">→</span>
+      <ArrowIcon direction="right" />
     </a>
     <a class="room-tile room-tile-02" href="#plugins">
       <span>02 PLUGINS IA</span>
-      <span class="room-arrow" aria-hidden="true">→</span>
+      <ArrowIcon direction="right" />
     </a>
     <a class="room-tile room-tile-03" href="#github-stats">
       <span>03 TELEMETRÍA</span>
-      <span class="room-arrow" aria-hidden="true">→</span>
+      <ArrowIcon direction="right" />
     </a>
     <a class="room-tile room-tile-04" href="#formacion">
       <span>04 FORMACIÓN</span>
-      <span class="room-arrow" aria-hidden="true">→</span>
+      <ArrowIcon direction="right" />
     </a>
   </nav>
 </header>

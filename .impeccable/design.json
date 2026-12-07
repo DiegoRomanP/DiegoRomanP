@@ -1,0 +1,834 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-06T23:49:03.307Z",
+  "title": "Design System: Diego Román — Exhibition Portfolio",
+  "extensions": {
+    "colorMeta": {
+      "ochre": {
+        "role": "primary",
+        "displayName": "Exhibition Ochre",
+        "canonical": "oklch(64.8% 0.1065 78.2)",
+        "tonalRamp": [
+          "oklch(16.0% 0.0486 78.2)",
+          "oklch(27.0% 0.0758 78.2)",
+          "oklch(39.0% 0.0971 78.2)",
+          "oklch(51.0% 0.1063 78.2)",
+          "oklch(63.0% 0.1016 78.2)",
+          "oklch(75.0% 0.0841 78.2)",
+          "oklch(86.0% 0.0591 78.2)",
+          "oklch(95.0% 0.0350 78.2)"
+        ]
+      },
+      "ochre-cta": {
+        "role": "primary",
+        "displayName": "Calibrated Ochre CTA",
+        "canonical": "oklch(63.7% 0.1026 84.8)",
+        "tonalRamp": [
+          "oklch(16.0% 0.0469 84.8)",
+          "oklch(27.0% 0.0730 84.8)",
+          "oklch(39.0% 0.0936 84.8)",
+          "oklch(51.0% 0.1024 84.8)",
+          "oklch(63.0% 0.0980 84.8)",
+          "oklch(75.0% 0.0810 84.8)",
+          "oklch(86.0% 0.0570 84.8)",
+          "oklch(95.0% 0.0337 84.8)"
+        ]
+      },
+      "ochre-cta-hover": {
+        "role": "primary",
+        "displayName": "Ochre CTA Hover",
+        "canonical": "oklch(69.8% 0.1103 85.1)",
+        "tonalRamp": [
+          "oklch(16.0% 0.0504 85.1)",
+          "oklch(27.0% 0.0785 85.1)",
+          "oklch(39.0% 0.1006 85.1)",
+          "oklch(51.0% 0.1100 85.1)",
+          "oklch(63.0% 0.1053 85.1)",
+          "oklch(75.0% 0.0870 85.1)",
+          "oklch(86.0% 0.0612 85.1)",
+          "oklch(95.0% 0.0362 85.1)"
+        ]
+      },
+      "ochre-deep": {
+        "role": "primary",
+        "displayName": "Deep Architectural Ochre",
+        "canonical": "oklch(56.0% 0.0968 74.0)",
+        "tonalRamp": [
+          "oklch(16.0% 0.0442 74.0)",
+          "oklch(27.0% 0.0689 74.0)",
+          "oklch(39.0% 0.0883 74.0)",
+          "oklch(51.0% 0.0966 74.0)",
+          "oklch(63.0% 0.0924 74.0)",
+          "oklch(75.0% 0.0764 74.0)",
+          "oklch(86.0% 0.0537 74.0)",
+          "oklch(95.0% 0.0318 74.0)"
+        ]
+      },
+      "ochre-bright": {
+        "role": "primary",
+        "displayName": "Bright Ochre",
+        "canonical": "oklch(75.2% 0.1111 79.3)",
+        "tonalRamp": [
+          "oklch(16.0% 0.0508 79.3)",
+          "oklch(27.0% 0.0791 79.3)",
+          "oklch(39.0% 0.1014 79.3)",
+          "oklch(51.0% 0.1109 79.3)",
+          "oklch(63.0% 0.1061 79.3)",
+          "oklch(75.0% 0.0877 79.3)",
+          "oklch(86.0% 0.0617 79.3)",
+          "oklch(95.0% 0.0365 79.3)"
+        ]
+      },
+      "ochre-ink": {
+        "role": "primary",
+        "displayName": "Archival Ochre Ink",
+        "canonical": "oklch(48.3% 0.0875 73.5)",
+        "tonalRamp": [
+          "oklch(16.0% 0.0400 73.5)",
+          "oklch(27.0% 0.0623 73.5)",
+          "oklch(39.0% 0.0799 73.5)",
+          "oklch(51.0% 0.0874 73.5)",
+          "oklch(63.0% 0.0836 73.5)",
+          "oklch(75.0% 0.0691 73.5)",
+          "oklch(86.0% 0.0486 73.5)",
+          "oklch(95.0% 0.0287 73.5)"
+        ]
+      },
+      "teal": {
+        "role": "secondary",
+        "displayName": "Mineral Teal",
+        "canonical": "oklch(41.5% 0.0664 193.5)",
+        "tonalRamp": [
+          "oklch(16.0% 0.0303 193.5)",
+          "oklch(27.0% 0.0473 193.5)",
+          "oklch(39.0% 0.0606 193.5)",
+          "oklch(51.0% 0.0663 193.5)",
+          "oklch(63.0% 0.0634 193.5)",
+          "oklch(75.0% 0.0525 193.5)",
+          "oklch(86.0% 0.0369 193.5)",
+          "oklch(95.0% 0.0218 193.5)"
+        ]
+      },
+      "teal-deep": {
+        "role": "secondary",
+        "displayName": "Deep Mineral Teal",
+        "canonical": "oklch(35.9% 0.0571 193.2)",
+        "tonalRamp": [
+          "oklch(16.0% 0.0261 193.2)",
+          "oklch(27.0% 0.0406 193.2)",
+          "oklch(39.0% 0.0521 193.2)",
+          "oklch(51.0% 0.0570 193.2)",
+          "oklch(63.0% 0.0545 193.2)",
+          "oklch(75.0% 0.0451 193.2)",
+          "oklch(86.0% 0.0317 193.2)",
+          "oklch(95.0% 0.0187 193.2)"
+        ]
+      },
+      "teal-bright": {
+        "role": "secondary",
+        "displayName": "Bright Mineral Teal",
+        "canonical": "oklch(57.8% 0.0871 190.0)",
+        "tonalRamp": [
+          "oklch(16.0% 0.0398 190.0)",
+          "oklch(27.0% 0.0620 190.0)",
+          "oklch(39.0% 0.0795 190.0)",
+          "oklch(51.0% 0.0870 190.0)",
+          "oklch(63.0% 0.0832 190.0)",
+          "oklch(75.0% 0.0688 190.0)",
+          "oklch(86.0% 0.0484 190.0)",
+          "oklch(95.0% 0.0286 190.0)"
+        ]
+      },
+      "teal-dark-accent": {
+        "role": "secondary",
+        "displayName": "Luminous Slate Teal",
+        "canonical": "oklch(66.8% 0.0992 189.9)",
+        "tonalRamp": [
+          "oklch(16.0% 0.0453 189.9)",
+          "oklch(27.0% 0.0706 189.9)",
+          "oklch(39.0% 0.0905 189.9)",
+          "oklch(51.0% 0.0990 189.9)",
+          "oklch(63.0% 0.0947 189.9)",
+          "oklch(75.0% 0.0783 189.9)",
+          "oklch(86.0% 0.0551 189.9)",
+          "oklch(95.0% 0.0326 189.9)"
+        ]
+      },
+      "teal-dark-strong": {
+        "role": "secondary",
+        "displayName": "Pale Mineral Cyan",
+        "canonical": "oklch(80.5% 0.0946 190.3)",
+        "tonalRamp": [
+          "oklch(16.0% 0.0432 190.3)",
+          "oklch(27.0% 0.0673 190.3)",
+          "oklch(39.0% 0.0863 190.3)",
+          "oklch(51.0% 0.0944 190.3)",
+          "oklch(63.0% 0.0903 190.3)",
+          "oklch(75.0% 0.0747 190.3)",
+          "oklch(86.0% 0.0525 190.3)",
+          "oklch(95.0% 0.0311 190.3)"
+        ]
+      },
+      "ink-room": {
+        "role": "tertiary",
+        "displayName": "Gallery Ink Room",
+        "canonical": "oklch(21.3% 0.0067 258.4)",
+        "tonalRamp": [
+          "oklch(16.0% 0.0030 258.4)",
+          "oklch(27.0% 0.0047 258.4)",
+          "oklch(39.0% 0.0061 258.4)",
+          "oklch(51.0% 0.0067 258.4)",
+          "oklch(63.0% 0.0064 258.4)",
+          "oklch(75.0% 0.0053 258.4)",
+          "oklch(86.0% 0.0037 258.4)",
+          "oklch(95.0% 0.0022 258.4)"
+        ]
+      },
+      "slate-room": {
+        "role": "tertiary",
+        "displayName": "Architectural Slate Room",
+        "canonical": "oklch(44.4% 0.0346 245.5)",
+        "tonalRamp": [
+          "oklch(16.0% 0.0158 245.5)",
+          "oklch(27.0% 0.0246 245.5)",
+          "oklch(39.0% 0.0316 245.5)",
+          "oklch(51.0% 0.0345 245.5)",
+          "oklch(63.0% 0.0330 245.5)",
+          "oklch(75.0% 0.0273 245.5)",
+          "oklch(86.0% 0.0192 245.5)",
+          "oklch(95.0% 0.0114 245.5)"
+        ]
+      },
+      "obsidian": {
+        "role": "neutral",
+        "displayName": "Matte Obsidian",
+        "canonical": "oklch(17.5% 0.0089 240.5)",
+        "tonalRamp": [
+          "oklch(16.0% 0.0041 240.5)",
+          "oklch(27.0% 0.0063 240.5)",
+          "oklch(39.0% 0.0081 240.5)",
+          "oklch(51.0% 0.0089 240.5)",
+          "oklch(63.0% 0.0085 240.5)",
+          "oklch(75.0% 0.0070 240.5)",
+          "oklch(86.0% 0.0049 240.5)",
+          "oklch(95.0% 0.0029 240.5)"
+        ]
+      },
+      "obsidian-elevated": {
+        "role": "neutral",
+        "displayName": "Elevated Obsidian",
+        "canonical": "oklch(21.8% 0.0158 244.5)",
+        "tonalRamp": [
+          "oklch(16.0% 0.0072 244.5)",
+          "oklch(27.0% 0.0112 244.5)",
+          "oklch(39.0% 0.0144 244.5)",
+          "oklch(51.0% 0.0157 244.5)",
+          "oklch(63.0% 0.0150 244.5)",
+          "oklch(75.0% 0.0124 244.5)",
+          "oklch(86.0% 0.0087 244.5)",
+          "oklch(95.0% 0.0052 244.5)"
+        ]
+      },
+      "hero-ink": {
+        "role": "neutral",
+        "displayName": "Hero Warm Ink",
+        "canonical": "oklch(91.4% 0.0174 84.6)",
+        "tonalRamp": [
+          "oklch(16.0% 0.0079 84.6)",
+          "oklch(27.0% 0.0124 84.6)",
+          "oklch(39.0% 0.0158 84.6)",
+          "oklch(51.0% 0.0173 84.6)",
+          "oklch(63.0% 0.0166 84.6)",
+          "oklch(75.0% 0.0137 84.6)",
+          "oklch(86.0% 0.0096 84.6)",
+          "oklch(95.0% 0.0057 84.6)"
+        ]
+      },
+      "hero-muted": {
+        "role": "neutral",
+        "displayName": "Hero Muted",
+        "canonical": "oklch(80.2% 0.0133 86.8)",
+        "tonalRamp": [
+          "oklch(16.0% 0.0061 86.8)",
+          "oklch(27.0% 0.0094 86.8)",
+          "oklch(39.0% 0.0121 86.8)",
+          "oklch(51.0% 0.0132 86.8)",
+          "oklch(63.0% 0.0127 86.8)",
+          "oklch(75.0% 0.0105 86.8)",
+          "oklch(86.0% 0.0074 86.8)",
+          "oklch(95.0% 0.0044 86.8)"
+        ]
+      },
+      "hero-hairline": {
+        "role": "neutral",
+        "displayName": "Hero Hairline",
+        "canonical": "oklch(47.8% 0.0119 238.7)",
+        "tonalRamp": [
+          "oklch(16.0% 0.0054 238.7)",
+          "oklch(27.0% 0.0085 238.7)",
+          "oklch(39.0% 0.0109 238.7)",
+          "oklch(51.0% 0.0119 238.7)",
+          "oklch(63.0% 0.0114 238.7)",
+          "oklch(75.0% 0.0094 238.7)",
+          "oklch(86.0% 0.0066 238.7)",
+          "oklch(95.0% 0.0039 238.7)"
+        ]
+      },
+      "hero-ghost-border": {
+        "role": "neutral",
+        "displayName": "Hero Ghost Border",
+        "canonical": "oklch(65.0% 0.0084 241.7)",
+        "tonalRamp": [
+          "oklch(16.0% 0.0038 241.7)",
+          "oklch(27.0% 0.0059 241.7)",
+          "oklch(39.0% 0.0076 241.7)",
+          "oklch(51.0% 0.0083 241.7)",
+          "oklch(63.0% 0.0080 241.7)",
+          "oklch(75.0% 0.0066 241.7)",
+          "oklch(86.0% 0.0046 241.7)",
+          "oklch(95.0% 0.0027 241.7)"
+        ]
+      },
+      "footer-rule": {
+        "role": "neutral",
+        "displayName": "Footer Rule",
+        "canonical": "oklch(30.7% 0.0221 243.2)",
+        "tonalRamp": [
+          "oklch(16.0% 0.0101 243.2)",
+          "oklch(27.0% 0.0158 243.2)",
+          "oklch(39.0% 0.0202 243.2)",
+          "oklch(51.0% 0.0221 243.2)",
+          "oklch(63.0% 0.0211 243.2)",
+          "oklch(75.0% 0.0175 243.2)",
+          "oklch(86.0% 0.0123 243.2)",
+          "oklch(95.0% 0.0073 243.2)"
+        ]
+      },
+      "parchment": {
+        "role": "neutral",
+        "displayName": "Mineral Parchment",
+        "canonical": "oklch(91.1% 0.0162 82.8)",
+        "tonalRamp": [
+          "oklch(16.0% 0.0074 82.8)",
+          "oklch(27.0% 0.0115 82.8)",
+          "oklch(39.0% 0.0147 82.8)",
+          "oklch(51.0% 0.0161 82.8)",
+          "oklch(63.0% 0.0154 82.8)",
+          "oklch(75.0% 0.0128 82.8)",
+          "oklch(86.0% 0.0090 82.8)",
+          "oklch(95.0% 0.0053 82.8)"
+        ]
+      },
+      "parchment-muted": {
+        "role": "neutral",
+        "displayName": "Parchment Muted",
+        "canonical": "oklch(26.4% 0.0057 91.6)",
+        "tonalRamp": [
+          "oklch(16.0% 0.0026 91.6)",
+          "oklch(27.0% 0.0040 91.6)",
+          "oklch(39.0% 0.0052 91.6)",
+          "oklch(51.0% 0.0057 91.6)",
+          "oklch(63.0% 0.0054 91.6)",
+          "oklch(75.0% 0.0045 91.6)",
+          "oklch(86.0% 0.0031 91.6)",
+          "oklch(95.0% 0.0019 91.6)"
+        ]
+      },
+      "parchment-rule": {
+        "role": "neutral",
+        "displayName": "Parchment Rule",
+        "canonical": "oklch(68.2% 0.0191 81.3)",
+        "tonalRamp": [
+          "oklch(16.0% 0.0087 81.3)",
+          "oklch(27.0% 0.0136 81.3)",
+          "oklch(39.0% 0.0174 81.3)",
+          "oklch(51.0% 0.0191 81.3)",
+          "oklch(63.0% 0.0182 81.3)",
+          "oklch(75.0% 0.0151 81.3)",
+          "oklch(86.0% 0.0106 81.3)",
+          "oklch(95.0% 0.0063 81.3)"
+        ]
+      },
+      "parchment-border": {
+        "role": "neutral",
+        "displayName": "Parchment Border",
+        "canonical": "oklch(34.9% 0.0089 88.7)",
+        "tonalRamp": [
+          "oklch(16.0% 0.0041 88.7)",
+          "oklch(27.0% 0.0064 88.7)",
+          "oklch(39.0% 0.0081 88.7)",
+          "oklch(51.0% 0.0089 88.7)",
+          "oklch(63.0% 0.0085 88.7)",
+          "oklch(75.0% 0.0071 88.7)",
+          "oklch(86.0% 0.0050 88.7)",
+          "oklch(95.0% 0.0029 88.7)"
+        ]
+      },
+      "light-page": {
+        "role": "neutral",
+        "displayName": "Warm Paper",
+        "canonical": "oklch(96.2% 0.0098 87.5)",
+        "tonalRamp": [
+          "oklch(16.0% 0.0045 87.5)",
+          "oklch(27.0% 0.0070 87.5)",
+          "oklch(39.0% 0.0090 87.5)",
+          "oklch(51.0% 0.0098 87.5)",
+          "oklch(63.0% 0.0094 87.5)",
+          "oklch(75.0% 0.0078 87.5)",
+          "oklch(86.0% 0.0055 87.5)",
+          "oklch(95.0% 0.0032 87.5)"
+        ]
+      },
+      "light-surface": {
+        "role": "neutral",
+        "displayName": "Archival Stone",
+        "canonical": "oklch(92.9% 0.0144 84.6)",
+        "tonalRamp": [
+          "oklch(16.0% 0.0066 84.6)",
+          "oklch(27.0% 0.0103 84.6)",
+          "oklch(39.0% 0.0132 84.6)",
+          "oklch(51.0% 0.0144 84.6)",
+          "oklch(63.0% 0.0138 84.6)",
+          "oklch(75.0% 0.0114 84.6)",
+          "oklch(86.0% 0.0080 84.6)",
+          "oklch(95.0% 0.0047 84.6)"
+        ]
+      },
+      "light-surface-alt": {
+        "role": "neutral",
+        "displayName": "Warm Sand Alt",
+        "canonical": "oklch(89.9% 0.0174 84.6)",
+        "tonalRamp": [
+          "oklch(16.0% 0.0080 84.6)",
+          "oklch(27.0% 0.0124 84.6)",
+          "oklch(39.0% 0.0159 84.6)",
+          "oklch(51.0% 0.0174 84.6)",
+          "oklch(63.0% 0.0166 84.6)",
+          "oklch(75.0% 0.0138 84.6)",
+          "oklch(86.0% 0.0097 84.6)",
+          "oklch(95.0% 0.0057 84.6)"
+        ]
+      },
+      "light-ink": {
+        "role": "neutral",
+        "displayName": "Charcoal Ink",
+        "canonical": "oklch(18.9% 0.0103 248.4)",
+        "tonalRamp": [
+          "oklch(16.0% 0.0047 248.4)",
+          "oklch(27.0% 0.0073 248.4)",
+          "oklch(39.0% 0.0094 248.4)",
+          "oklch(51.0% 0.0103 248.4)",
+          "oklch(63.0% 0.0098 248.4)",
+          "oklch(75.0% 0.0081 248.4)",
+          "oklch(86.0% 0.0057 248.4)",
+          "oklch(95.0% 0.0034 248.4)"
+        ]
+      },
+      "light-muted": {
+        "role": "neutral",
+        "displayName": "Graphite Muted",
+        "canonical": "oklch(38.3% 0.0151 248.2)",
+        "tonalRamp": [
+          "oklch(16.0% 0.0069 248.2)",
+          "oklch(27.0% 0.0108 248.2)",
+          "oklch(39.0% 0.0138 248.2)",
+          "oklch(51.0% 0.0151 248.2)",
+          "oklch(63.0% 0.0144 248.2)",
+          "oklch(75.0% 0.0119 248.2)",
+          "oklch(86.0% 0.0084 248.2)",
+          "oklch(95.0% 0.0050 248.2)"
+        ]
+      },
+      "light-quiet": {
+        "role": "neutral",
+        "displayName": "Slate Quiet",
+        "canonical": "oklch(46.0% 0.0144 248.1)",
+        "tonalRamp": [
+          "oklch(16.0% 0.0066 248.1)",
+          "oklch(27.0% 0.0103 248.1)",
+          "oklch(39.0% 0.0132 248.1)",
+          "oklch(51.0% 0.0144 248.1)",
+          "oklch(63.0% 0.0138 248.1)",
+          "oklch(75.0% 0.0114 248.1)",
+          "oklch(86.0% 0.0080 248.1)",
+          "oklch(95.0% 0.0047 248.1)"
+        ]
+      },
+      "light-rule": {
+        "role": "neutral",
+        "displayName": "Stone Hairline",
+        "canonical": "oklch(81.0% 0.0213 81.8)",
+        "tonalRamp": [
+          "oklch(16.0% 0.0097 81.8)",
+          "oklch(27.0% 0.0151 81.8)",
+          "oklch(39.0% 0.0194 81.8)",
+          "oklch(51.0% 0.0212 81.8)",
+          "oklch(63.0% 0.0203 81.8)",
+          "oklch(75.0% 0.0168 81.8)",
+          "oklch(86.0% 0.0118 81.8)",
+          "oklch(95.0% 0.0070 81.8)"
+        ]
+      },
+      "diagram-paper": {
+        "role": "neutral",
+        "displayName": "Archival Diagram Paper",
+        "canonical": "oklch(98.2% 0.0041 91.4)",
+        "tonalRamp": [
+          "oklch(16.0% 0.0019 91.4)",
+          "oklch(27.0% 0.0029 91.4)",
+          "oklch(39.0% 0.0037 91.4)",
+          "oklch(51.0% 0.0041 91.4)",
+          "oklch(63.0% 0.0039 91.4)",
+          "oklch(75.0% 0.0032 91.4)",
+          "oklch(86.0% 0.0023 91.4)",
+          "oklch(95.0% 0.0013 91.4)"
+        ]
+      },
+      "dark-surface": {
+        "role": "neutral",
+        "displayName": "Deep Slate Surface",
+        "canonical": "oklch(21.4% 0.0158 244.5)",
+        "tonalRamp": [
+          "oklch(16.0% 0.0072 244.5)",
+          "oklch(27.0% 0.0113 244.5)",
+          "oklch(39.0% 0.0144 244.5)",
+          "oklch(51.0% 0.0158 244.5)",
+          "oklch(63.0% 0.0151 244.5)",
+          "oklch(75.0% 0.0125 244.5)",
+          "oklch(86.0% 0.0088 244.5)",
+          "oklch(95.0% 0.0052 244.5)"
+        ]
+      },
+      "dark-surface-alt": {
+        "role": "neutral",
+        "displayName": "Slate Surface Alt",
+        "canonical": "oklch(25.0% 0.0208 242.8)",
+        "tonalRamp": [
+          "oklch(16.0% 0.0095 242.8)",
+          "oklch(27.0% 0.0148 242.8)",
+          "oklch(39.0% 0.0190 242.8)",
+          "oklch(51.0% 0.0208 242.8)",
+          "oklch(63.0% 0.0199 242.8)",
+          "oklch(75.0% 0.0164 242.8)",
+          "oklch(86.0% 0.0116 242.8)",
+          "oklch(95.0% 0.0068 242.8)"
+        ]
+      },
+      "dark-ink": {
+        "role": "neutral",
+        "displayName": "Warm Chalk Ink",
+        "canonical": "oklch(93.5% 0.0144 84.6)",
+        "tonalRamp": [
+          "oklch(16.0% 0.0066 84.6)",
+          "oklch(27.0% 0.0103 84.6)",
+          "oklch(39.0% 0.0131 84.6)",
+          "oklch(51.0% 0.0144 84.6)",
+          "oklch(63.0% 0.0138 84.6)",
+          "oklch(75.0% 0.0114 84.6)",
+          "oklch(86.0% 0.0080 84.6)",
+          "oklch(95.0% 0.0047 84.6)"
+        ]
+      },
+      "dark-muted": {
+        "role": "neutral",
+        "displayName": "Silver Muted",
+        "canonical": "oklch(80.4% 0.0115 243.7)",
+        "tonalRamp": [
+          "oklch(16.0% 0.0052 243.7)",
+          "oklch(27.0% 0.0082 243.7)",
+          "oklch(39.0% 0.0105 243.7)",
+          "oklch(51.0% 0.0115 243.7)",
+          "oklch(63.0% 0.0110 243.7)",
+          "oklch(75.0% 0.0091 243.7)",
+          "oklch(86.0% 0.0064 243.7)",
+          "oklch(95.0% 0.0038 243.7)"
+        ]
+      },
+      "dark-quiet": {
+        "role": "neutral",
+        "displayName": "Mist Quiet",
+        "canonical": "oklch(70.0% 0.0164 241.9)",
+        "tonalRamp": [
+          "oklch(16.0% 0.0075 241.9)",
+          "oklch(27.0% 0.0117 241.9)",
+          "oklch(39.0% 0.0149 241.9)",
+          "oklch(51.0% 0.0163 241.9)",
+          "oklch(63.0% 0.0156 241.9)",
+          "oklch(75.0% 0.0129 241.9)",
+          "oklch(86.0% 0.0091 241.9)",
+          "oklch(95.0% 0.0054 241.9)"
+        ]
+      },
+      "dark-rule": {
+        "role": "neutral",
+        "displayName": "Steel Hairline",
+        "canonical": "oklch(31.8% 0.0241 243.8)",
+        "tonalRamp": [
+          "oklch(16.0% 0.0110 243.8)",
+          "oklch(27.0% 0.0172 243.8)",
+          "oklch(39.0% 0.0220 243.8)",
+          "oklch(51.0% 0.0241 243.8)",
+          "oklch(63.0% 0.0231 243.8)",
+          "oklch(75.0% 0.0191 243.8)",
+          "oklch(86.0% 0.0134 243.8)",
+          "oklch(95.0% 0.0079 243.8)"
+        ]
+      },
+      "tile-ink": {
+        "role": "neutral",
+        "displayName": "Tile Pure White",
+        "canonical": "oklch(100.0% 0.0000 0.0)",
+        "tonalRamp": [
+          "oklch(16.0% 0.0000 0.0)",
+          "oklch(27.0% 0.0000 0.0)",
+          "oklch(39.0% 0.0000 0.0)",
+          "oklch(51.0% 0.0000 0.0)",
+          "oklch(63.0% 0.0000 0.0)",
+          "oklch(75.0% 0.0000 0.0)",
+          "oklch(86.0% 0.0000 0.0)",
+          "oklch(95.0% 0.0000 0.0)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Single hero <h1> title on the obsidian monolith stage (Inria Serif 400)."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Numbered exhibition room <h2> titles, footer CTA title, and tabular telemetry KPI numerals."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Project and plugin plate <h3> headings, credential panels, pillar headings, and stack group titles."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Gallery prose, project summaries, and subtitles constrained to 45ch–68ch measure in Gothic A1."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Uppercase wayfinding buttons, filter controls, institutional band labels, and plate action links."
+      },
+      "mono": {
+        "displayName": "Mono",
+        "purpose": "Tabular indices (00–04), dates, stack badges, language repo counts, and build revision codes in JetBrains Mono."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "ease-out-expo",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Universal easing curve for interactive controls, polarity shifts, tile hover arrows, and view-timeline reveals."
+      },
+      {
+        "name": "duration-fast",
+        "value": "0.2s",
+        "purpose": "State transitions on exhibition buttons, band CTA, filter chips, plate links, theme buttons, footer links, and skip-link."
+      },
+      {
+        "name": "duration-medium",
+        "value": "0.25s",
+        "purpose": "Background polarity transitions on rooms, plate surface hover stepping, inline SVG arrow nudges (translateX 3px on buttons/tiles, translate 2px/-2px on plate/footer links), and disclosure markers."
+      },
+      {
+        "name": "scroll-progress",
+        "value": "exhibition-scroll-progress auto linear (animation-timeline: scroll(root block), scaleX(0) -> scaleX(1))",
+        "purpose": "Drives the fixed 3px ochre progress bar at the top of the viewport under prefers-reduced-motion: no-preference."
+      },
+      {
+        "name": "plate-reveal-css",
+        "value": "exhibition-plate-reveal auto cubic-bezier(0.16, 1, 0.3, 1) both (animation-timeline: view(block); animation-range: entry 0% entry 24%; opacity 0.15->1, translateY 22px->0)",
+        "purpose": "Zero-JS scroll-driven entrance for [data-reveal] room headers, plates, and panels in browsers supporting view timelines."
+      },
+      {
+        "name": "plate-reveal-fallback",
+        "value": "motion/mini animate(el, { opacity: [0, 1], transform: ['translateY(18px)', 'translateY(0px)'] }, { duration: 0.48, ease: 'easeOut' }) via IntersectionObserver (rootMargin: -24px 0px)",
+        "purpose": "Progressive JS fallback in src/scripts/site.ts when CSS view() timelines are unsupported and reduced motion is off."
+      },
+      {
+        "name": "filter-view-transition",
+        "value": "document.startViewTransition(() => applyFilter(nextFilter))",
+        "purpose": "Smooth domain filtering transitions on the Projects Gallery when supported and motion is permitted."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "html { scroll-behavior: auto } + * { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important }",
+        "purpose": "Respects prefers-reduced-motion: reduce across CSS and disconnects JS observer / clears inline styles on runtime change."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "container-max",
+        "value": "1280px"
+      },
+      {
+        "name": "lg",
+        "value": "1120px"
+      },
+      {
+        "name": "md",
+        "value": "920px"
+      },
+      {
+        "name": "sm",
+        "value": "700px"
+      },
+      {
+        "name": "diagram-swap",
+        "value": "641px"
+      },
+      {
+        "name": "xs",
+        "value": "420px"
+      },
+      {
+        "name": "xxs",
+        "value": "380px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Exhibition Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Primary ochre call-to-action on dark obsidian surfaces (hero opening and footer CTA).",
+      "html": "<div class=\"ds-obsidian-stage\"><a class=\"ds-btn-exhibition ds-btn-primary\" href=\"#proyectos\"><span>EXPLORAR OBRA</span><svg class=\"ds-ui-arrow\" width=\"15\" height=\"15\" viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M2.5 8H13.5M9.5 4L13.5 8L9.5 12\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"square\" stroke-linejoin=\"miter\" /></svg></a></div>",
+      "css": ".ds-obsidian-stage { background: var(--obsidian, #0d1114); padding: 1.25rem; display: inline-flex; } .ds-btn-exhibition { display: inline-flex; align-items: center; justify-content: space-between; gap: 1.05rem; min-height: 48px; height: 48px; font-family: var(--font-body, 'Gothic A1', sans-serif); font-size: 0.9rem; font-weight: 400; text-transform: uppercase; text-decoration: none; border-radius: 3px; transition: transform 0.2s var(--ease-out-expo, cubic-bezier(0.16, 1, 0.3, 1)), background-color 0.2s var(--ease-out-expo, cubic-bezier(0.16, 1, 0.3, 1)), border-color 0.2s var(--ease-out-expo, cubic-bezier(0.16, 1, 0.3, 1)), color 0.2s var(--ease-out-expo, cubic-bezier(0.16, 1, 0.3, 1)); } .ds-btn-exhibition:active { transform: translateY(1px); } .ds-btn-exhibition:focus-visible { outline: 2px solid var(--focus-ring, #d4a657); outline-offset: 3px; } .ds-btn-primary { background-color: #a8863a; color: #0d1114; border: 1px solid #a8863a; letter-spacing: 0.135em; padding: 0 22px 0 28px; min-width: 220px; } .ds-btn-primary:hover { background-color: #bd9845; border-color: #bd9845; } .ds-ui-arrow { display: inline-block; flex-shrink: 0; transition: transform 0.25s var(--ease-out-expo, cubic-bezier(0.16, 1, 0.3, 1)); } .ds-btn-exhibition:hover .ds-ui-arrow { transform: translateX(3px); }"
+    },
+    {
+      "name": "Ghost Exhibition Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Secondary outlined external link button paired beside the primary ochre CTA on obsidian.",
+      "html": "<div class=\"ds-obsidian-stage\"><a class=\"ds-btn-ghost\" href=\"https://github.com/DiegoRomanP\"><span>GITHUB</span><svg class=\"ds-ui-arrow\" width=\"14\" height=\"14\" viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M4.5 11.5L11.5 4.5M6 4.5H11.5V10\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"square\" stroke-linejoin=\"miter\" /></svg></a></div>",
+      "css": ".ds-obsidian-stage { background: var(--obsidian, #0d1114); padding: 1.25rem; display: inline-flex; } .ds-btn-ghost { display: inline-flex; align-items: center; justify-content: space-between; gap: 1.05rem; min-height: 48px; height: 48px; min-width: 146px; padding: 0 1.5rem; background-color: transparent; color: var(--hero-ink, #e8e2d6); border: 1px solid #8b9094; border-radius: 3px; font-family: var(--font-body, 'Gothic A1', sans-serif); font-size: 0.9rem; font-weight: 400; letter-spacing: 0.12em; text-transform: uppercase; text-decoration: none; transition: transform 0.2s var(--ease-out-expo, cubic-bezier(0.16, 1, 0.3, 1)), background-color 0.2s var(--ease-out-expo, cubic-bezier(0.16, 1, 0.3, 1)), border-color 0.2s var(--ease-out-expo, cubic-bezier(0.16, 1, 0.3, 1)); } .ds-btn-ghost:hover { border-color: var(--hero-ink, #e8e2d6); background-color: rgba(232, 226, 214, 0.08); } .ds-btn-ghost:active { transform: translateY(1px); } .ds-btn-ghost:focus-visible { outline: 2px solid var(--focus-ring, #d4a657); outline-offset: 3px; } .ds-ui-arrow { display: inline-block; flex-shrink: 0; transition: transform 0.25s var(--ease-out-expo, cubic-bezier(0.16, 1, 0.3, 1)); } .ds-btn-ghost:hover .ds-ui-arrow { transform: translateX(3px); }"
+    },
+    {
+      "name": "Parchment Band Action Button",
+      "kind": "button",
+      "refersTo": "button-band",
+      "description": "Inverting bordered action button set inside the warm mineral parchment venue-telemetry band.",
+      "html": "<div class=\"ds-parchment-stage\"><a class=\"ds-btn-band\" href=\"#linkedin\"><span>VER LINKEDIN</span><svg class=\"ds-ui-arrow\" width=\"15\" height=\"15\" viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M2.5 8H13.5M9.5 4L13.5 8L9.5 12\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"square\" stroke-linejoin=\"miter\" /></svg></a></div>",
+      "css": ".ds-parchment-stage { background: var(--parchment, #e7e1d6); padding: 1.25rem; display: inline-flex; } .ds-btn-band { display: inline-flex; align-items: center; justify-content: space-between; gap: 1.15rem; min-height: 56px; min-width: 204px; padding: 0 1.4rem; border: 1px solid #3c3a35; border-radius: 2px; background-color: transparent; color: var(--parchment-ink, #0d1114); font-family: var(--font-body, 'Gothic A1', sans-serif); font-size: 0.92rem; font-weight: 700; letter-spacing: 0.11em; text-transform: uppercase; text-decoration: none; transition: background-color 0.2s var(--ease-out-expo, cubic-bezier(0.16, 1, 0.3, 1)), color 0.2s var(--ease-out-expo, cubic-bezier(0.16, 1, 0.3, 1)), border-color 0.2s var(--ease-out-expo, cubic-bezier(0.16, 1, 0.3, 1)); } .ds-btn-band:hover { background-color: var(--parchment-ink, #0d1114); color: var(--parchment, #e7e1d6); border-color: var(--parchment-ink, #0d1114); } .ds-btn-band:focus-visible { outline: 2px solid var(--focus-ring, #b2863b); outline-offset: 3px; } .ds-ui-arrow { display: inline-block; flex-shrink: 0; transition: transform 0.25s var(--ease-out-expo, cubic-bezier(0.16, 1, 0.3, 1)); } .ds-btn-band:hover .ds-ui-arrow { transform: translateX(3px); }"
+    },
+    {
+      "name": "Domain Filter Chip",
+      "kind": "chip",
+      "refersTo": "filter-chip",
+      "description": "44px-tall hairline toggle chip group used to filter featured engineering projects by domain.",
+      "html": "<div class=\"ds-filter-bar\" role=\"group\" aria-label=\"Filtrar proyectos\"><button type=\"button\" class=\"ds-filter-btn\" aria-pressed=\"true\">Todos</button><button type=\"button\" class=\"ds-filter-btn\" aria-pressed=\"false\">IA &amp; RAG</button><button type=\"button\" class=\"ds-filter-btn\" aria-pressed=\"false\">Full Stack</button></div>",
+      "css": ".ds-filter-bar { display: flex; flex-wrap: wrap; gap: 0.5rem; } .ds-filter-btn { appearance: none; min-height: 44px; min-width: 44px; padding: 0 1rem; border: 1px solid var(--rule, #c8c0b2); background-color: transparent; color: var(--muted, #3d444b); font-family: var(--font-body, 'Gothic A1', sans-serif); font-size: 0.84rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; cursor: pointer; border-radius: 2px; transition: background-color 0.2s var(--ease-out-expo, cubic-bezier(0.16, 1, 0.3, 1)), color 0.2s var(--ease-out-expo, cubic-bezier(0.16, 1, 0.3, 1)), border-color 0.2s var(--ease-out-expo, cubic-bezier(0.16, 1, 0.3, 1)); } .ds-filter-btn:hover { border-color: var(--ink, #101418); color: var(--ink, #101418); } .ds-filter-btn[aria-pressed=\"true\"] { background-color: var(--ink, #101418); border-color: var(--ink, #101418); color: var(--page, #f5f2eb); } .ds-filter-btn:focus-visible { outline: 2px solid var(--focus-ring, #b2863b); outline-offset: 3px; }"
+    },
+    {
+      "name": "Stack Domain Badge",
+      "kind": "chip",
+      "refersTo": "stack-badge",
+      "description": "Square monospace technology badge with a 7px domain-coded dot for the local Stack Matrix.",
+      "html": "<ul class=\"ds-badge-list\"><li class=\"ds-local-badge\"><span class=\"ds-badge-dot ds-dot-teal\" aria-hidden=\"true\"></span><span>PyTorch</span></li><li class=\"ds-local-badge\"><span class=\"ds-badge-dot ds-dot-ochre\" aria-hidden=\"true\"></span><span>OpenGL 3.3</span></li><li class=\"ds-local-badge\"><span class=\"ds-badge-dot ds-dot-slate\" aria-hidden=\"true\"></span><span>Docker</span></li></ul>",
+      "css": ".ds-badge-list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.55rem; } .ds-local-badge { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.42rem 0.85rem; border: 1px solid var(--rule, #c8c0b2); background-color: var(--page, #f5f2eb); font-family: var(--font-mono, 'JetBrains Mono', monospace); font-size: 0.82rem; color: var(--ink, #101418); } .ds-badge-dot { width: 7px; height: 7px; border-radius: 50%; } .ds-dot-teal { background-color: var(--teal, #0e5756); } .ds-dot-ochre { background-color: var(--ochre-deep, #966b2b); } .ds-dot-slate { background-color: var(--slate-room, #445666); }"
+    },
+    {
+      "name": "Exhibition Project Plate",
+      "kind": "card",
+      "refersTo": "project-plate",
+      "description": "Zero-radius, hairline-framed museum placard displaying project index, serif title, engineering highlight, stack tags, and repository actions.",
+      "html": "<article class=\"ds-project-plate\"><div class=\"ds-plate-meta\"><span class=\"ds-plate-index\">04</span><span>2025</span><span class=\"ds-plate-category\">IA &amp; RAG</span></div><h3 class=\"ds-project-name\">LexiTrace</h3><p class=\"ds-project-descriptor\">RAG documental con citas verificables y abstención explícita</p><p class=\"ds-project-highlight\"><strong>Clave:</strong> Trazabilidad hasta documento, página y fragmento sin alucinaciones.</p><ul class=\"ds-stack-tags\"><li class=\"ds-stack-tag\">Python</li><li class=\"ds-stack-tag\">FastAPI</li><li class=\"ds-stack-tag\">RAG</li></ul><div class=\"ds-plate-actions\"><a class=\"ds-plate-link\" href=\"#repo\">Ver repositorio <svg class=\"ds-ui-arrow\" width=\"14\" height=\"14\" viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M4.5 11.5L11.5 4.5M6 4.5H11.5V10\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"square\" stroke-linejoin=\"miter\" /></svg></a></div></article>",
+      "css": ".ds-project-plate { border: 1px solid var(--rule, #c8c0b2); padding: 1.75rem; display: flex; flex-direction: column; gap: 0.85rem; background-color: var(--page, #f5f2eb); color: var(--ink, #101418); max-width: 480px; transition: background-color 0.25s var(--ease-out-expo, cubic-bezier(0.16, 1, 0.3, 1)); } .ds-project-plate:hover { background-color: var(--surface, #ece7dd); } .ds-plate-meta { display: flex; flex-wrap: wrap; gap: 0.55rem 0.9rem; font-family: var(--font-mono, 'JetBrains Mono', monospace); font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--quiet, #525960); font-variant-numeric: tabular-nums; } .ds-plate-index { color: var(--accent-ochre, #7c561d); font-weight: 700; } .ds-plate-category { color: var(--accent-strong, #0a4645); font-weight: 600; } .ds-project-name { margin: 0; font-family: var(--font-display, 'Inria Serif', Georgia, serif); font-weight: 400; font-size: 1.7rem; line-height: 1.15; color: var(--ink, #101418); } .ds-project-descriptor { margin: 0; font-family: var(--font-body, 'Gothic A1', sans-serif); font-size: 0.98rem; font-weight: 700; line-height: 1.4; } .ds-project-highlight { margin: 0; padding: 0.75rem 0.95rem; border: 1px solid var(--rule, #c8c0b2); background-color: var(--surface, #ece7dd); font-family: var(--font-body, 'Gothic A1', sans-serif); font-size: 0.86rem; line-height: 1.5; } .ds-project-highlight strong { font-family: var(--font-mono, 'JetBrains Mono', monospace); font-size: 0.76rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent-ochre, #7c561d); margin-right: 0.35rem; } .ds-stack-tags { list-style: none; margin: 0.25rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.45rem; } .ds-stack-tag { padding: 0.26rem 0.62rem; border: 1px solid var(--rule, #c8c0b2); font-family: var(--font-mono, 'JetBrains Mono', monospace); font-size: 0.76rem; color: var(--ink, #101418); } .ds-plate-actions { padding-top: 1rem; border-top: 1px solid var(--rule, #c8c0b2); display: flex; gap: 1.15rem; } .ds-plate-link { display: inline-flex; align-items: center; gap: 0.45rem; min-height: 44px; font-family: var(--font-body, 'Gothic A1', sans-serif); font-size: 0.84rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; color: var(--ink, #101418); border-bottom: 1px solid var(--rule, #c8c0b2); transition: color 0.2s var(--ease-out-expo, cubic-bezier(0.16, 1, 0.3, 1)), border-color 0.2s var(--ease-out-expo, cubic-bezier(0.16, 1, 0.3, 1)); } .ds-plate-link:hover { color: var(--accent-strong, #0a4645); border-color: var(--accent-strong, #0a4645); } .ds-plate-link:focus-visible { outline: 2px solid var(--focus-ring, #b2863b); outline-offset: 3px; } .ds-ui-arrow { display: inline-block; flex-shrink: 0; transition: transform 0.25s var(--ease-out-expo, cubic-bezier(0.16, 1, 0.3, 1)); } .ds-plate-link:hover .ds-ui-arrow { transform: translate(2px, -2px); }"
+    },
+    {
+      "name": "Theme Polarity Control",
+      "kind": "nav",
+      "refersTo": "theme-control",
+      "description": "Bracketed obsidian polarity switcher with 44x44px hit targets and bright ochre active underline.",
+      "html": "<div class=\"ds-theme-stage\"><div class=\"ds-theme-control\" role=\"group\" aria-label=\"Tema de color\"><span class=\"ds-theme-label\">TEMA</span><span aria-hidden=\"true\">[</span><button type=\"button\" class=\"ds-theme-btn\" aria-pressed=\"true\">SISTEMA</button><span class=\"ds-theme-sep\" aria-hidden=\"true\">/</span><button type=\"button\" class=\"ds-theme-btn\" aria-pressed=\"false\">CLARO</button><span class=\"ds-theme-sep\" aria-hidden=\"true\">/</span><button type=\"button\" class=\"ds-theme-btn\" aria-pressed=\"false\">OSCURO</button><span aria-hidden=\"true\">]</span></div></div>",
+      "css": ".ds-theme-stage { background: var(--obsidian, #0d1114); padding: 0.75rem 1.25rem; display: inline-flex; } .ds-theme-control { display: inline-flex; align-items: center; gap: 0.08rem; font-family: var(--font-body, 'Gothic A1', sans-serif); font-size: 0.9rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--hero-muted, #c2beb5); } .ds-theme-label { margin-right: 0.25rem; } .ds-theme-sep { color: var(--hero-hairline, #575e63); } .ds-theme-btn { appearance: none; border: 0; background: transparent; color: var(--hero-muted, #c2beb5); font: inherit; letter-spacing: inherit; text-transform: inherit; cursor: pointer; min-width: 44px; min-height: 44px; padding: 0 0.35rem; display: inline-flex; align-items: center; justify-content: center; transition: color 0.2s var(--ease-out-expo, cubic-bezier(0.16, 1, 0.3, 1)); } .ds-theme-btn:hover { color: var(--hero-ink, #e8e2d6); } .ds-theme-btn[aria-pressed=\"true\"] { color: var(--hero-ink, #e8e2d6); text-decoration: underline; text-underline-offset: 0.35em; text-decoration-color: var(--ochre-bright, #d4a657); text-decoration-thickness: 1.5px; } .ds-theme-btn:focus-visible { outline: 2px solid var(--focus-ring, #d4a657); outline-offset: 3px; }"
+    },
+    {
+      "name": "Chromatic Room Navigation Strip",
+      "kind": "nav",
+      "refersTo": "room-tile-01",
+      "description": "Four-column chromatic gallery directory anchoring the bottom band of the exhibition opening.",
+      "html": "<nav class=\"ds-room-nav-strip\" aria-label=\"Salas principales\"><a class=\"ds-room-tile ds-room-01\" href=\"#proyectos\"><span>01 PROYECTOS</span><svg class=\"ds-ui-arrow\" width=\"15\" height=\"15\" viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M2.5 8H13.5M9.5 4L13.5 8L9.5 12\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"square\" stroke-linejoin=\"miter\" /></svg></a><a class=\"ds-room-tile ds-room-02\" href=\"#plugins\"><span>02 PLUGINS IA</span><svg class=\"ds-ui-arrow\" width=\"15\" height=\"15\" viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M2.5 8H13.5M9.5 4L13.5 8L9.5 12\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"square\" stroke-linejoin=\"miter\" /></svg></a><a class=\"ds-room-tile ds-room-03\" href=\"#github-stats\"><span>03 TELEMETRÍA</span><svg class=\"ds-ui-arrow\" width=\"15\" height=\"15\" viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M2.5 8H13.5M9.5 4L13.5 8L9.5 12\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"square\" stroke-linejoin=\"miter\" /></svg></a><a class=\"ds-room-tile ds-room-04\" href=\"#formacion\"><span>04 FORMACIÓN</span><svg class=\"ds-ui-arrow\" width=\"15\" height=\"15\" viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M2.5 8H13.5M9.5 4L13.5 8L9.5 12\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"square\" stroke-linejoin=\"miter\" /></svg></a></nav>",
+      "css": ".ds-room-nav-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); width: 100%; } .ds-room-tile { display: flex; align-items: center; justify-content: space-between; min-height: 64px; padding: 0 1.4rem; text-decoration: none; font-family: var(--font-body, 'Gothic A1', sans-serif); font-size: 0.92rem; font-weight: 400; letter-spacing: 0.11em; text-transform: uppercase; color: #ffffff; transition: filter 0.2s var(--ease-out-expo, cubic-bezier(0.16, 1, 0.3, 1)); } .ds-room-tile:hover { filter: brightness(1.12); } .ds-room-tile:focus-visible { outline: 2px solid var(--focus-ring, #d4a657); outline-offset: -3px; } .ds-room-01 { background-color: var(--ink-room, #17191c); } .ds-room-02 { background-color: var(--slate-room, #445666); } .ds-room-03 { background-color: var(--teal, #0e5756); } .ds-room-04 { background-color: var(--ochre-deep, #966b2b); } .ds-ui-arrow { display: inline-block; flex-shrink: 0; transition: transform 0.25s var(--ease-out-expo, cubic-bezier(0.16, 1, 0.3, 1)); } .ds-room-tile:hover .ds-ui-arrow { transform: translateX(3px); }"
+    },
+    {
+      "name": "Traceability Disclosure Panel",
+      "kind": "custom",
+      "refersTo": "trace-disclosure",
+      "description": "Native HTML disclosure panel with monospace ochre toggle indicator revealing a light paper-mounted technical diagram.",
+      "html": "<details class=\"ds-trace-disclosure\"><summary>Ver esquema visual de trazabilidad de LexiTrace</summary><div class=\"ds-trace-body\">Diagrama vectorial montado sobre papel neutro #faf9f6 para preservar contraste en tema claro y oscuro.</div></details>",
+      "css": ".ds-trace-disclosure { border: 1px solid var(--rule, #c8c0b2); background-color: var(--surface, #ece7dd); color: var(--ink, #101418); } .ds-trace-disclosure summary { cursor: pointer; list-style: none; min-height: 54px; padding: 1rem 1.4rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; font-family: var(--font-body, 'Gothic A1', sans-serif); font-size: 0.95rem; font-weight: 700; color: var(--ink, #101418); } .ds-trace-disclosure summary::-webkit-details-marker { display: none; } .ds-trace-disclosure summary::after { content: \"+\"; font-family: var(--font-mono, 'JetBrains Mono', monospace); font-size: 1.15rem; color: var(--accent-ochre, #7c561d); } .ds-trace-disclosure[open] summary::after { content: \"−\"; } .ds-trace-disclosure summary:focus-visible { outline: 2px solid var(--focus-ring, #b2863b); outline-offset: 3px; } .ds-trace-body { padding: 1.5rem; border-top: 1px solid var(--rule, #c8c0b2); background-color: #faf9f6; color: #3d444b; font-family: var(--font-body, 'Gothic A1', sans-serif); font-size: 0.88rem; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Architectural Monolith Gallery",
+    "overview": "This design system stages a technical engineering portfolio as a contemporary architectural and computational museum exhibition. Rather than floating bento cards, synthetic glow effects, or casual blog layouts, the visual world anchors on a full-bleed matte obsidian opening monolith paired with a warm mineral parchment institutional band and a four-room chromatic navigation strip. Below the fold, the exhibition unfolds across crisp, hairline-ruled rooms where verified engineering artifacts—code repositories, RAG traceability diagrams, reproducible ML metrics, and live GitHub telemetry—are presented as curated exhibition plates.\n\nThe system balances monumentality with technical restraint. High-contrast serif display typography (`Inria Serif`) gives every room and project title editorial gravitas, while clean neo-grotesque prose (`Gothic A1`) and tabular monospace indices (`JetBrains Mono`) enforce scannable precision. All assets are self-hosted locally with zero third-party network requests, full `system` / `light` / `dark` polarity coherence without flash of unstyled content, and progressive scroll choreography that honors `prefers-reduced-motion: reduce`.",
+    "keyCharacteristics": [
+      "Polarity-invariant matte obsidian opening monolith and closing footer framing dual-polarity exhibition rooms",
+      "Zero drop shadows across the entire surface language; hierarchy relies exclusively on tonal surfaces and continuous 1px architectural rules",
+      "Four chromatic room anchors (Deep Ink, Slate Room, Mineral Teal, Ochre Deep) linking the opening strip to numbered gallery rooms (`00` through `04`)",
+      "Editorial serif headlines paired with neo-grotesque body copy and tabular monospace indices and telemetry counts",
+      "Self-hosted WOFF2 typography, local SVG diagrams and telemetry charts, and progressive CSS scroll-driven motion with a `motion/mini` fallback"
+    ],
+    "rules": [
+      {
+        "name": "The Polarity-Invariant Frame Rule",
+        "body": "The opening monolith (`#0d1114`), warm mineral parchment band (`#e7e1d6`), four chromatic room tiles, and closing obsidian footer keep their fixed tones in both light and dark modes; only the exhibition rooms between them switch polarity via `[data-theme]` and `prefers-color-scheme`.",
+        "section": "colors"
+      },
+      {
+        "name": "The Dual-Calibration Accent Rule",
+        "body": "Ochre and teal accents never reuse a single hex across polarities: light paper pairs with darkened Archival Ochre Ink (`#7c561d`) and Deep Mineral Teal (`#0a4645`), while dark slate swaps to Bright Ochre (`#d4a657`) and Pale Mineral Cyan (`#6fd3cd`) so every label clears WCAG AA (`>= 4.5:1`).",
+        "section": "colors"
+      },
+      {
+        "name": "The Paper-Mounted Diagram Rule",
+        "body": "Light-background vector diagrams (LexiTrace architecture flow and GitHub languages bar chart) sit inside a fixed Archival Diagram Paper (`#faf9f6`) mount bordered by `--rule`, while dual-theme telemetry SVG cards swap between `-light.svg` and `-dark.svg` via CSS polarity rules.",
+        "section": "colors"
+      },
+      {
+        "name": "The Unbolded Serif Rule",
+        "body": "`Inria Serif` headings always render at `font-weight: 400` with tight negative tracking (`-0.015em` to `-0.02em`); bold weight (`700`) is reserved for `Gothic A1` descriptors, controls, and uppercase wayfinding labels, plus `JetBrains Mono` plate indices.",
+        "section": "typography"
+      },
+      {
+        "name": "The Tabular Telemetry Rule",
+        "body": "Every numeric counter, date range, repository count, and room/plate index applies `font-variant-numeric: tabular-nums` so columns and metadata baselines never jitter across data snapshots.",
+        "section": "typography"
+      },
+      {
+        "name": "The Self-Hosted Zero-External-Font Rule",
+        "body": "All three typefaces preload and load exclusively from local `/DiegoRomanP/assets/fonts/*.woff2` files with `font-display: swap`; never load Google Fonts or third-party CDNs.",
+        "section": "typography"
+      },
+      {
+        "name": "The Zero-Shadow Architectural Rule",
+        "body": "Never add `box-shadow`, glassmorphism (`backdrop-filter`), or floating card elevation to rooms, plates, badges, or buttons; convey depth strictly through polarity contrast, tonal surface alternation (`--page` / `--surface` / `--surface-alt`), and `1px solid var(--rule)` hairlines.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Collapsed Hairline Grid Rule",
+        "body": "Multi-column exhibition plates must never float with outer gaps; apply `border-top` and `border-left` to the parent grid and `border-right` and `border-bottom` to each plate so every interior and perimeter seam measures exactly `1px`.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do keep every exhibition room flat with `1px solid var(--rule)` collapsed grid seams and alternate `--page` and `--surface` room grounds to pace long-form technical scanning.",
+      "Do preserve the polarity-invariant dark obsidian opening monolith (`#0d1114`), warm mineral parchment band (`#e7e1d6`), four chromatic room tiles, and obsidian footer across `system`, `light`, and `dark` themes.",
+      "Do pair `Inria Serif` (`font-weight: 400`) exclusively for headings and KPI numerals with `Gothic A1` for prose/labels and `JetBrains Mono` (`tabular-nums`) for indices, dates, stack badges, and telemetry counts.",
+      "Do enforce `>= 44×44px` interactive targets, `2px solid var(--focus-ring)` `:focus-visible` outlines with `3px` offset, WCAG AA contrast (`>= 4.5:1`) in both polarities, and `prefers-reduced-motion: reduce` fallbacks on every new control or animation.",
+      "Do self-host every font, diagram, and image asset under `/DiegoRomanP/assets/` and mount light-ground technical SVGs on `#faf9f6` so they remain legible in dark mode."
+    ],
+    "donts": [
+      "Don't introduce `box-shadow`, neon glows, blur glassmorphism, or card gaps with heavy corner rounding (`> 3px`); reserve `50%` radius strictly for the `7px` stack domain dots.",
+      "Don't apply `font-weight: 700` to `Inria Serif` display or room titles, or mix external CDN fonts, remote `shields.io` badges, or third-party trackers into rendered pages.",
+      "Don't reuse a single ochre or teal hex across both polarities when rendering text or indices; use `#7c561d` / `#0a4645` on light paper and `#d4a657` / `#6fd3cd` on dark slate.",
+      "Don't hide content behind JavaScript-only scroll reveals or animate without a `prefers-reduced-motion: reduce` kill switch and non-JS visibility guarantee.",
+      "Don't add unrequested floating eyebrows/kickers above display headlines or fabricate metrics outside `data/profile.json` and `data/github-stats.json`."
+    ]
+  }
+}
