@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-07T21:58:01.961Z",
+  "generatedAt": "2026-12-15T05:18:55.725Z",
   "sources": {
     "profile": "https://api.github.com/users/DiegoRomanP",
     "repositories": "https://api.github.com/users/DiegoRomanP/repos?type=owner&per_page=100"
   },
   "profile": {
     "url": "https://github.com/DiegoRomanP",
-    "followers": 7
+    "followers": 8
   },
   "repositories": [
     {
@@ -176,7 +176,7 @@
   "metrics": {
     "publicOwnedRepositories": 27,
     "stars": 1,
-    "followers": 7,
+    "followers": 8,
     "languages": [
       {
         "name": "Jupyter Notebook",
