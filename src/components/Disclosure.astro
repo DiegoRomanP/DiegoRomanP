@@ -1,0 +1,15 @@
+---
+import "../styles/disclosure.css";
+
+interface Props {
+  label: string;
+  context?: string;
+}
+
+const { label, context } = Astro.props;
+---
+
+<details class="disclosure">
+  <summary>{label}{context && <span class="visually-hidden">: {context}</span>}</summary>
+  <div class="disclosure-content"><slot /></div>
+</details>
