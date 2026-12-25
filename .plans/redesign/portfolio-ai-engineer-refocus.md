@@ -236,12 +236,13 @@ type WebContent = {
 
 **Archivos:** modificar `src/pages/index.astro`, `src/pages/proyectos/[slug].astro`, `src/scripts/site.ts`, `src/styles/base.css`, `tests/profile.test.mjs`, `tests/test_profile.py`; eliminar `ExhibitionHero`, `PillarsBand`, `ProjectsGallery`, `PluginsShowcase`, `TelemetryRoom`, `StackMatrix`, `CredentialsRoom`, `SiteFooter` y `src/styles/exhibition.css`.
 
-- [ ] Fusionar las tres pistas y montar la portada y las demostraciones con `client:visible`.
-- [ ] Añadir las transiciones entre páginas dentro de `@media (prefers-reduced-motion: no-preference)`; duración de 250 a 400 ms.
-- [ ] Antes de eliminar cada componente, comprobar con `grep` que ni `landing-preview.astro` ni `README.md` lo usan. Los SVG del README se conservan.
-- [ ] Adaptar las pruebas antiguas: nuevos anclajes, carpeta `proyectos` en `dist`, `mailto:` permitido solo para el correo de contacto. Mantener las garantías de privacidad, recursos locales, contraste y ausencia de rastreadores.
-- [ ] Las cuatro verificaciones en 0.
-- [ ] Commits: `feat: assemble refocused home and page transitions` y `refactor: remove superseded exhibition components`.
+- [x] Fusionar las tres pistas y montar la portada y las demostraciones con `client:visible`.
+- [x] Añadir las transiciones entre páginas dentro de `@media (prefers-reduced-motion: no-preference)`; duración de 250 a 400 ms.
+- [x] Antes de eliminar cada componente, comprobar con `grep` que ni `landing-preview.astro` ni `README.md` lo usan. Los SVG del README se conservan.
+- [x] Adaptar las pruebas antiguas: nuevos anclajes, carpeta `proyectos` en `dist`, `mailto:` permitido solo para el correo de contacto. Mantener las garantías de privacidad, recursos locales, contraste y ausencia de rastreadores.
+- [x] Las cuatro verificaciones en 0.
+- [x] Commits: `feat: assemble refocused home and page transitions` y `refactor: remove superseded exhibition components`.
+- [x] Añadido en la integración: `src/styles/site.css` carga la base en `@layer base`, porque la compilación enlaza la hoja del caso antes que la base y esta anulaba sus estilos.
 
 ## Fase 5 — Verificación y documentación (bloqueante)
 
