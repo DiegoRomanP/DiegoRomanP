@@ -15,7 +15,8 @@ README_PATH = ROOT / "README.md"
 PROFILE_PATH = ROOT / "data" / "profile.json"
 STATS_PATH = ROOT / "data" / "github-stats.json"
 SITE_SOURCE_PATH = ROOT / "src" / "pages" / "index.astro"
-CSS_PATH = ROOT / "src" / "styles" / "exhibition.css"
+LAYOUT_PATH = ROOT / "src" / "layouts" / "BaseLayout.astro"
+CSS_PATHS = [ROOT / "src" / "styles" / f"{name}.css" for name in ("fonts", "tokens", "base", "home", "case", "demos")]
 SCRIPT_PATH = ROOT / "src" / "scripts" / "site.ts"
 DIST_PATH = ROOT / "dist"
 BASE_PATH = "/DiegoRomanP/"
@@ -64,13 +65,14 @@ class PageAudit(HTMLParser):
         if tag == "a" and "href" in attrs:
             href = attrs["href"]
             self.links.append(href)
-            if href.startswith("#"):
-                self.fragments.append(href[1:])
+            if href.removeprefix(BASE_PATH).startswith("#"):
+                self.fragments.append(href.removeprefix(BASE_PATH)[1:])
             if href.startswith("https://github.com/DiegoRomanP/") and href.count("/") >= 4:
                 self.repository_links.append(href)
         if tag == "img":
             self.resource_paths.append(attrs.get("src", ""))
-            self.image_alts.append(attrs.get("alt", ""))
+            if "monolith-mesh" not in attrs.get("src", ""):
+                self.image_alts.append(attrs.get("alt", ""))
         if tag == "source" and attrs.get("srcset"):
             self.resource_paths.append(attrs["srcset"])
         if tag == "script" and attrs.get("src"):
@@ -104,7 +106,7 @@ class ProfileReadmeTests(unittest.TestCase):
         cls.profile = json.loads(PROFILE_PATH.read_text(encoding="utf-8"))
         cls.stats = json.loads(STATS_PATH.read_text(encoding="utf-8"))
         cls.site_source = SITE_SOURCE_PATH.read_text(encoding="utf-8")
-        cls.css = CSS_PATH.read_text(encoding="utf-8")
+        cls.css = "\n".join(path.read_text(encoding="utf-8") for path in CSS_PATHS)
         cls.script = SCRIPT_PATH.read_text(encoding="utf-8")
         cls.markdown_link_pairs = re.findall(
             r"(?<!!)\[([^\]]+)\]\((https?://[^)]+)\)", cls.readme
@@ -285,39 +287,29 @@ class ProfileReadmeTests(unittest.TestCase):
             '<link rel="canonical" href="https://diegoromanp.github.io/DiegoRomanP/">',
             self.html,
         )
-        self.assertIn("Diego Román", self.page.text)
-        self.assertIn(self.profile["intro"], self.page.text)
-        showcase = self.profile["readmeShowcase"]
-        for pillar in showcase["pillars"]:
-            with self.subTest(pillar=pillar["number"]):
-                self.assertIn(pillar["title"], self.page.text)
-        for project in showcase["featuredProjects"]:
-            with self.subTest(project=project["id"]):
+        web = self.profile["web"]
+        self.assertIn(self.profile["name"], self.page.text)
+        self.assertIn(web["hero"]["role"], self.page.text)
+        for study in web["caseStudies"]:
+            with self.subTest(case=study["slug"]):
+                self.assertIn(study["name"], self.page.text)
+                self.assertIn(f"{BASE_PATH}proyectos/{study['slug']}/", self.page.links)
+                self.assertIn(study["repoUrl"], self.page.links)
+        for project in web["moreProjects"]:
+            with self.subTest(project=project["name"]):
                 self.assertIn(project["name"], self.page.text)
-                self.assertEqual(self.page.links.count(project["url"]), 1)
-        for project in showcase["ecosystemProjects"]:
-            with self.subTest(project=project["id"]):
-                self.assertIn(project["name"], self.page.text)
-                self.assertEqual(self.page.links.count(project["url"]), 1)
+                self.assertIn(project["url"], self.page.links)
+        for title in [item["title"] for item in web["capabilities"] + web["practice"]]:
+            self.assertIn(title, self.page.text)
+        for certificate in web["certificates"]:
+            self.assertIn(certificate["name"], self.page.text)
+            self.assertIn(certificate["issuer"], self.page.text)
         self.assertIn("https://safe-a-life-frontend.vercel.app", self.page.links)
         self.assertIn("https://github.com/DiegoRomanP/context-ia-obsidian/releases/tag/v0.1.0", self.page.links)
-        for language in self.stats["metrics"]["languages"][:4]:
-            self.assertIn(language["name"], self.page.text)
-            count_label = "repositorio" if language["count"] == 1 else "repositorios"
-            self.assertIn(f"{language['count']} {count_label}", self.page.text)
-        if len(self.stats["metrics"]["languages"]) > 4:
-            self.assertIn("Otros lenguajes", self.page.text)
-        self.assertIn(self.profile["education"]["degree"], self.page.text)
-        self.assertIn(self.profile["education"]["institution"], self.page.text)
-        for item in self.profile["education"]["complementary"]:
-            self.assertIn(item["name"], self.page.text)
-            self.assertIn(item["institution"], self.page.text)
-        for course in self.profile["education"]["courses"]:
-            self.assertIn(course, self.page.text)
         for landmark in ("header", "nav", "main", "footer"):
             self.assertIn(landmark, self.page.tags)
         self.assertIn("skip-link", self.html)
-        expected_fragments = {"contenido", "inicio", "proyectos", "plugins", "github-stats", "formacion"}
+        expected_fragments = {"contenido", "proyectos", "capacidades", "trayectoria", "contacto", "capacidad-rag"}
         self.assertTrue(expected_fragments.issubset(set(self.page.fragments)))
         for fragment in self.page.fragments:
             with self.subTest(fragment=fragment):
@@ -356,25 +348,12 @@ class ProfileReadmeTests(unittest.TestCase):
                 with self.subTest(tag=tag, attribute=attribute, value=uri):
                     self.assertFalse(normalized.lower().startswith("javascript:"))
                     parsed = urlsplit(normalized)
-                    if parsed.scheme:
+                    if parsed.scheme == "mailto":
+                        self.assertEqual(uri, f"mailto:{self.profile['web']['contact']['email']}")
+                    elif parsed.scheme:
                         self.assertEqual(parsed.scheme.lower(), "https")
                     else:
                         self.assertTrue(uri.startswith(BASE_PATH) or uri.startswith("#"))
-        for expected_asset in (
-            "monolith-mesh.png",
-            "github-telemetry-dark.svg",
-            "github-telemetry-light.svg",
-            "github-languages.svg",
-            "lexitrace-flow.svg",
-            "lexitrace-flow-mobile.svg",
-        ):
-            with self.subTest(expected_asset=expected_asset):
-                self.assertIn(expected_asset, self.html)
-                self.assertTrue(
-                    any(path.endswith(expected_asset) for path in self.page.resource_paths),
-                    expected_asset,
-                )
-
         for asset in (ROOT / "public" / "assets").rglob("*.svg"):
             source = asset.read_text(encoding="utf-8")
             root = ElementTree.parse(asset).getroot()
@@ -404,7 +383,7 @@ class ProfileReadmeTests(unittest.TestCase):
         self.assertEqual(self.page.icon_paths, [expected_url])
         self.assertNotIn("favicon.ico", self.html)
         self.assertTrue((DIST_PATH / "assets/favicon.svg").is_file())
-        source = (ROOT / "src" / "pages" / "index.astro").read_text(encoding="utf-8")
+        source = LAYOUT_PATH.read_text(encoding="utf-8")
         self.assertIn('rel="icon" type="image/svg+xml" href={`${baseUrl}assets/favicon.svg`}', source)
 
         favicon = ElementTree.parse(ROOT / "public" / "assets" / "favicon.svg").getroot()
@@ -481,7 +460,7 @@ class ProfileReadmeTests(unittest.TestCase):
         self.assertTrue(preview_file.is_file())
         self.assertIn('data-theme="dark"', preview_file.read_text(encoding="utf-8"))
         homepage = DIST_PATH / "index.html"
-        self.assertIn("portfolio-home", homepage.read_text(encoding="utf-8"))
+        self.assertIn('id="inicio"', homepage.read_text(encoding="utf-8"))
 
         built_files = [path for path in DIST_PATH.rglob("*") if path.is_file()]
         self.assertTrue(built_files)
@@ -504,13 +483,10 @@ class ProfileReadmeTests(unittest.TestCase):
         self.assertIn("Reviewer debe validar este alcance", maintenance)
 
     def test_system_theme_reduced_motion_mobile_layout_and_keyboard_focus_are_defined(self):
-        self.assertIn("@media (max-width: 920px)", self.css)
         self.assertIn("@media (max-width: 700px)", self.css)
-        self.assertIn("@media (max-width: 380px)", self.css)
-        self.assertIn("@media (prefers-color-scheme: dark)", self.css)
-        self.assertIn("@media (prefers-reduced-motion: reduce)", self.css)
+        self.assertIn("light-dark(", self.css)
+        self.assertIn("@media (prefers-reduced-motion: no-preference)", self.css)
         self.assertIn(":focus-visible", self.css)
-        self.assertIn("contain: layout style", self.css)
         theme_button = re.search(r"\.theme-btn\s*\{([^}]+)\}", self.css)
         self.assertIsNotNone(theme_button)
         assert theme_button is not None

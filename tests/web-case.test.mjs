@@ -93,3 +93,22 @@ test("an unused demo slot leaves nothing behind", () => {
     assert.doesNotMatch(html, /<div class="case-demo"[^>]*>\s+<\/div>/, slug);
   }
 });
+
+test("LexiTrace and Difusión mount their demo and StudyAI ships no island", () => {
+  assert.match(pages.get("lexitrace"), /<astro-island\b.*Simulación con datos de ejemplo/s);
+  assert.match(pages.get("difusion"), /<astro-island\b.*Del ruido a un rostro/s);
+  assert.doesNotMatch(pages.get("studyai"), /<astro-island\b/);
+});
+
+test("the home image and the case header share one view transition name", async () => {
+  const home = await readFile(join(outDir, "index.html"), "utf8");
+  for (const { slug } of web.caseStudies) {
+    for (const html of [home, pages.get(slug)]) {
+      assert.equal(html.split(`view-transition-name: case-${slug}`).length, 2, slug);
+    }
+  }
+});
+
+test("Diego speaks in first person when inviting contact", () => {
+  for (const html of pages.values()) assert.match(textOf(html), /Escríbeme/);
+});

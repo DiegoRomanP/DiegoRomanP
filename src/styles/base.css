@@ -401,6 +401,21 @@ a:hover > .ui-arrow {
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation-duration: 320ms;
+    animation-timing-function: var(--ease-out);
+  }
+
+  .site-header {
+    view-transition-name: site-header;
+  }
+
   html {
     scroll-behavior: smooth;
   }

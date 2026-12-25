@@ -1,88 +1,27 @@
 ---
 import profile from "../../data/profile.json";
-import stats from "../../data/github-stats.json";
-import CredentialsRoom from "../components/CredentialsRoom.astro";
-import ExhibitionHero from "../components/ExhibitionHero.astro";
-import PillarsBand from "../components/PillarsBand.astro";
-import PluginsShowcase from "../components/PluginsShowcase.astro";
-import ProjectsGallery from "../components/ProjectsGallery.astro";
-import SiteFooter from "../components/SiteFooter.astro";
-import StackMatrix from "../components/StackMatrix.astro";
-import TelemetryRoom from "../components/TelemetryRoom.astro";
-import "../styles/exhibition.css";
+import HomeHero from "../components/HomeHero.astro";
+import Capabilities from "../components/home/Capabilities.astro";
+import CaseStudies from "../components/home/CaseStudies.astro";
+import Contact from "../components/home/Contact.astro";
+import MoreProjects from "../components/home/MoreProjects.astro";
+import Trajectory from "../components/home/Trajectory.astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import type { WebContent } from "../types";
 
+const web = profile.web as WebContent;
 const baseUrl = import.meta.env.BASE_URL;
-const buildRevision = import.meta.env.PUBLIC_BUILD_REVISION?.trim() || "local";
-const canonicalUrl = new URL(
-  baseUrl.replace(/^\/+/, ""),
-  Astro.site ?? new URL("https://diegoromanp.github.io"),
-).toString();
-const { readmeShowcase } = profile;
 ---
 
-<!doctype html>
-<html lang="es" data-theme="system" class="portfolio-home">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="color-scheme" content="light dark" />
-    <script is:inline>
-      try {
-        const saved = localStorage.getItem("diego-profile-theme");
-        if (saved === "light" || saved === "dark") {
-          document.documentElement.dataset.theme = saved;
-          const meta = document.querySelector('meta[name="color-scheme"]');
-          if (meta) meta.setAttribute("content", saved);
-        }
-      } catch {}
-    </script>
-    <meta
-      name="description"
-      content="Portafolio de Diego Román (@DiegoRomanP), estudiante de Ciencia de la Computación en la UNI: sistemas full stack, IA aplicada con RAG trazable, difusión PyTorch, OpenGL/GLSL y plugins."
-    />
-    <meta name="theme-color" content="#0d1114" />
-    <meta name="build-revision" content={buildRevision} />
-    <link rel="icon" type="image/svg+xml" href={`${baseUrl}assets/favicon.svg`} />
-    <link
-      rel="preload"
-      href={`${baseUrl}assets/fonts/inria-serif-400-latin.woff2`}
-      as="font"
-      type="font/woff2"
-      crossorigin
-    />
-    <link
-      rel="preload"
-      href={`${baseUrl}assets/fonts/gothic-a1-400-latin.woff2`}
-      as="font"
-      type="font/woff2"
-      crossorigin
-    />
-    <link rel="canonical" href={canonicalUrl} />
-    <title>{profile.name} — Ciencia de la Computación</title>
-  </head>
-  <body>
-    <a class="skip-link" href="#contenido">Saltar al contenido</a>
-    <div class="scroll-progress-bar" aria-hidden="true"></div>
-
-    <ExhibitionHero profile={profile} stats={stats} baseUrl={baseUrl} />
-
-    <main id="contenido">
-      <PillarsBand pillars={readmeShowcase.pillars} intro={profile.intro} />
-      <ProjectsGallery
-        projects={readmeShowcase.featuredProjects}
-        visualTrace={readmeShowcase.visualTrace}
-        baseUrl={baseUrl}
-      />
-      <PluginsShowcase projects={readmeShowcase.ecosystemProjects} />
-      <TelemetryRoom stats={stats} baseUrl={baseUrl} />
-      <StackMatrix groups={readmeShowcase.stackBadgeGroups} />
-      <CredentialsRoom education={profile.education} />
-    </main>
-
-    <SiteFooter profile={profile} buildRevision={buildRevision} />
-
-    <script>
-      import "../scripts/site.ts";
-    </script>
-  </body>
-</html>
+<BaseLayout
+  title={`${profile.name} · AI Engineering y Software Engineering`}
+  description={`${web.hero.role}. ${web.hero.pitch} Proyectos de RAG, deep learning, automatización y software full stack.`}
+  path=""
+>
+  <HomeHero name={profile.name} web={web} baseUrl={baseUrl} />
+  <CaseStudies web={web} baseUrl={baseUrl} />
+  <MoreProjects web={web} baseUrl={baseUrl} />
+  <Capabilities web={web} baseUrl={baseUrl} />
+  <Trajectory web={web} baseUrl={baseUrl} />
+  <Contact web={web} baseUrl={baseUrl} />
+</BaseLayout>

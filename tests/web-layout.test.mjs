@@ -73,3 +73,10 @@ test("the hero image stays under 150 kB", async () => {
   const { size } = await stat(new URL("../public/assets/plates/monolith-mesh.webp", import.meta.url));
   assert.ok(size <= 150 * 1024, `${size} B`);
 });
+
+test("page transitions last 250 to 400 ms", () => {
+  const motion = base.split("@media (prefers-reduced-motion: no-preference)")[1];
+  assert.match(motion, /@view-transition\s*\{\s*navigation:\s*auto;/);
+  const duration = Number(motion.match(/::view-transition-group\(\*\)[^{]*\{[^}]*animation-duration:\s*(\d+)ms/)?.[1]);
+  assert.ok(duration >= 250 && duration <= 400, `${duration} ms`);
+});

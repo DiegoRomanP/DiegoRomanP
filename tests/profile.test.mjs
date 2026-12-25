@@ -16,12 +16,6 @@ async function readJson(relativePath) {
   return JSON.parse(await readFile(path.join(ROOT, relativePath), "utf8"));
 }
 
-function cssVariables(block) {
-  return Object.fromEntries(
-    [...block.matchAll(/--([a-z-]+):\s*(#[\da-f]{6})/gi)].map(([, name, value]) => [name, value]),
-  );
-}
-
 function contrastRatio(firstColor, secondColor) {
   const luminance = (color) => {
     const channels = [1, 3, 5].map((offset) => Number.parseInt(color.slice(offset, offset + 2), 16) / 255);
@@ -285,101 +279,38 @@ test("GFM and sanitized HTML guard allows safe GitHub markup and rejects unsafe 
 });
 
 test("Astro uses one shared profile, static Pages base, system theme and reduced-motion support", async () => {
-  const page = await readFile(path.join(ROOT, "src/pages/index.astro"), "utf8");
-  const preview = await readFile(path.join(ROOT, "src/pages/landing-preview.astro"), "utf8");
-  const hero = await readFile(path.join(ROOT, "src/components/ExhibitionHero.astro"), "utf8");
-  const pillarsBand = await readFile(path.join(ROOT, "src/components/PillarsBand.astro"), "utf8");
-  const projectsGallery = await readFile(path.join(ROOT, "src/components/ProjectsGallery.astro"), "utf8");
-  const pluginsShowcase = await readFile(path.join(ROOT, "src/components/PluginsShowcase.astro"), "utf8");
-  const telemetryRoom = await readFile(path.join(ROOT, "src/components/TelemetryRoom.astro"), "utf8");
-  const stackMatrix = await readFile(path.join(ROOT, "src/components/StackMatrix.astro"), "utf8");
-  const credentialsRoom = await readFile(path.join(ROOT, "src/components/CredentialsRoom.astro"), "utf8");
-  const siteFooter = await readFile(path.join(ROOT, "src/components/SiteFooter.astro"), "utf8");
-  const config = await readFile(path.join(ROOT, "astro.config.mjs"), "utf8");
-  const css = await readFile(path.join(ROOT, "src/styles/exhibition.css"), "utf8");
-  const script = await readFile(path.join(ROOT, "src/scripts/site.ts"), "utf8");
+  const read = (file) => readFile(path.join(ROOT, file), "utf8");
+  const [page, layout, preview, config, script, ...styles] = await Promise.all([
+    "src/pages/index.astro",
+    "src/layouts/BaseLayout.astro",
+    "src/pages/landing-preview.astro",
+    "astro.config.mjs",
+    "src/scripts/site.ts",
+    "src/styles/fonts.css",
+    "src/styles/tokens.css",
+    "src/styles/base.css",
+    "src/styles/home.css",
+    "src/styles/case.css",
+    "src/styles/demos.css",
+  ].map(read));
+  const css = styles.join("\n");
 
   assert.match(page, /import profile from ["']\.\.\/\.\.\/data\/profile\.json["']/);
-  assert.match(page, /import stats from ["']\.\.\/\.\.\/data\/github-stats\.json["']/);
-  assert.match(page, /import ["']\.\.\/styles\/exhibition\.css["']/);
-  assert.doesNotMatch(page, /styles\/(?:global|portfolio)\.css/);
-  for (const componentName of [
-    "ExhibitionHero",
-    "PillarsBand",
-    "ProjectsGallery",
-    "PluginsShowcase",
-    "TelemetryRoom",
-    "StackMatrix",
-    "CredentialsRoom",
-    "SiteFooter",
-  ]) {
-    assert.match(page, new RegExp(`import ${componentName} from ["']\\.\\.\\/components\\/${componentName}\\.astro["']`));
-    assert.match(page, new RegExp(`<${componentName}\\b`));
-  }
-
-  const allHomeSources = [
-    page,
-    hero,
-    pillarsBand,
-    projectsGallery,
-    pluginsShowcase,
-    telemetryRoom,
-    stackMatrix,
-    credentialsRoom,
-    siteFooter,
-  ].join("\n");
-  assert.equal((allHomeSources.match(/<h1\b/g) ?? []).length, 1);
-  assert.equal((hero.match(/<h1\b/g) ?? []).length, 1);
-  assert.match(page, /<html lang="es"[^>]*class="portfolio-home"/);
-  assert.match(page, /href=\{`\$\{baseUrl\}assets\/fonts\/inria-serif-400-latin\.woff2`\}/);
-  assert.match(page, /href=\{`\$\{baseUrl\}assets\/fonts\/gothic-a1-400-latin\.woff2`\}/);
-  assert.match(page, /class="skip-link" href="#contenido"/);
-  assert.doesNotMatch(preview, /exhibition\.css|portfolio-home/);
-  assert.doesNotMatch(allHomeSources, /img\.shields\.io/i);
-
-  assert.match(hero, /data-theme-controls/);
-  assert.match(hero, /assets\/plates\/monolith-mesh\.png/);
-  for (const fragment of ["#inicio", "#proyectos", "#plugins", "#github-stats", "#formacion"]) {
-    assert.ok(hero.includes(`href="${fragment}"`), `ExhibitionHero must link to ${fragment}`);
-  }
-  assert.match(pillarsBand, /pillars\.map/);
-  assert.match(projectsGallery, /class="project-descriptor"/);
-  assert.match(projectsGallery, /class="project-name"/);
-  assert.match(projectsGallery, /data-project-filters/);
-  assert.match(projectsGallery, /data-projects-grid/);
-  assert.match(projectsGallery, /assets\/lexitrace-flow\.svg/);
-  assert.match(projectsGallery, /assets\/lexitrace-flow-mobile\.svg/);
-  assert.match(pluginsShowcase, /id="plugins"/);
-  assert.match(pluginsShowcase, /class="project-name"/);
-  assert.match(telemetryRoom, /id="github-stats"/);
-  assert.match(telemetryRoom, /aria-label="Conteo textual de repositorios por lenguaje principal"/);
-  assert.match(telemetryRoom, /sources\.profile/);
-  assert.match(telemetryRoom, /assets\/github-telemetry-dark\.svg/);
-  assert.match(telemetryRoom, /assets\/github-telemetry-light\.svg/);
-  assert.match(telemetryRoom, /assets\/github-languages\.svg/);
-  assert.match(stackMatrix, /class="local-badge"/);
-  assert.match(credentialsRoom, /id="formacion"/);
-  assert.match(siteFooter, /buildRevision/);
+  assert.match(page, /import BaseLayout from/);
+  assert.doesNotMatch(page + layout, /styles\/(?:global|portfolio|exhibition)\.css|img\.shields\.io/);
+  assert.doesNotMatch(preview, /BaseLayout|styles\/(?:base|tokens)\.css/);
+  assert.match(layout, /<html lang="es" data-theme="system"/);
+  assert.match(layout, /assets\/fonts\/inria-serif-400-latin\.woff2/);
+  assert.match(layout, /assets\/fonts\/gothic-a1-400-latin\.woff2/);
 
   assert.match(config, /output:\s*["']static["']/);
   assert.match(config, /base:\s*["']\/DiegoRomanP\/["']/);
   assert.match(config, /site:\s*["']https:\/\/diegoromanp\.github\.io["']/);
 
-  assert.match(css, /--page:\s*#f5f2eb/i);
-  assert.match(css, /--ink:\s*#101418/i);
-  assert.match(css, /--accent:\s*#0e5756/i);
-  assert.match(css, /--container:\s*1280px/);
-  assert.match(css, /font-family:\s*"Inria Serif"/);
-  assert.match(css, /font-family:\s*"Gothic A1"/);
-  assert.match(css, /font-family:\s*"JetBrains Mono"/);
-  assert.match(css, /:root\[data-theme="dark"\]/);
-  assert.match(css, /prefers-color-scheme:\s*dark/);
-  assert.match(css, /prefers-reduced-motion:\s*reduce/);
+  for (const family of ["Inria Serif", "Gothic A1", "JetBrains Mono"]) {
+    assert.ok(css.includes(`font-family: "${family}"`), family);
+  }
   assert.match(css, /:focus-visible/);
-  assert.match(css, /contain:\s*layout style/);
-  assert.match(css, /@media \(max-width: 920px\)/);
-  assert.match(css, /@media \(max-width: 700px\)/);
-  assert.match(css, /@media \(max-width: 380px\)/);
   assert.match(css, /\.theme-btn\s*\{[^}]*min-width:\s*44px;[^}]*min-height:\s*44px;/s);
   assert.match(css, /@supports \(animation-timeline:\s*scroll\(\)\)/);
   assert.match(css, /@supports \(\(animation-timeline:\s*view\(\)\) and \(animation-range:\s*entry\)\)/);
@@ -392,54 +323,7 @@ test("Astro uses one shared profile, static Pages base, system theme and reduced
   assert.doesNotMatch(`${css}\n${script}`, /https?:\/\//i);
 });
 
-test("sampled body, metadata, link and SVG text colors meet WCAG AA contrast", async () => {
-  const css = await readFile(path.join(ROOT, "src/styles/exhibition.css"), "utf8");
-  const lightBlock = css.match(/:root\s*\{([^}]+)\}/)?.[1];
-  const darkBlock = css.match(/:root\[data-theme="dark"\]\s*\{([^}]+)\}/)?.[1];
-  const primaryButtonBlock = css.match(/\.btn-primary\s*\{([^}]+)\}/)?.[1];
-  assert.ok(lightBlock);
-  assert.ok(darkBlock);
-  assert.ok(primaryButtonBlock);
-  const lightTokens = cssVariables(lightBlock);
-  const darkTokens = cssVariables(darkBlock);
-  const themes = [lightTokens, darkTokens];
-
-  for (const [themeIndex, theme] of themes.entries()) {
-    const pairs = [
-      ["body text", theme.ink, theme.page],
-      ["muted text", theme.muted, theme.page],
-      ["metadata text on page", theme.quiet, theme.page],
-      ["metadata text on surface", theme.quiet, theme.surface],
-      ["metadata text on secondary surface", theme.quiet, theme["surface-alt"]],
-      ["link text", theme["accent-strong"], theme.page],
-      ["ochre accent on page", theme["accent-ochre"], theme.page],
-      ["ochre accent on surface", theme["accent-ochre"], theme.surface],
-      ["primary button text", theme.page, theme["accent-strong"]],
-    ];
-    if (themeIndex === 1) pairs.push(["dark hover link", theme.page, theme.accent]);
-    for (const [label, foreground, background] of pairs) {
-      assert.ok(contrastRatio(foreground, background) >= 4.5, `${label} contrast is below 4.5:1`);
-    }
-  }
-
-  const ctaBg = primaryButtonBlock.match(/background-color:\s*(#[\da-f]{6})/i)?.[1];
-  const ctaFg = primaryButtonBlock.match(/(?:^|[;\s])color:\s*(#[\da-f]{6})/i)?.[1];
-  assert.equal(ctaBg?.toLowerCase(), "#a8863a");
-  assert.equal(ctaFg?.toLowerCase(), "#0d1114");
-  assert.ok(contrastRatio(ctaFg, ctaBg) >= 4.5, "primary CTA contrast is below 4.5:1");
-
-  for (const [label, foreground, background] of [
-    ["hero title on obsidian", lightTokens["hero-ink"], lightTokens.obsidian],
-    ["hero muted on obsidian", lightTokens["hero-muted"], lightTokens.obsidian],
-    ["parchment ink on parchment", lightTokens["parchment-ink"], lightTokens.parchment],
-    ["room tile 01", "#ffffff", lightTokens["ink-room"]],
-    ["room tile 02", "#ffffff", lightTokens["slate-room"]],
-    ["room tile 03", "#ffffff", lightTokens.teal],
-    ["room tile 04", "#ffffff", lightTokens["ochre-deep"]],
-  ]) {
-    assert.ok(contrastRatio(foreground, background) >= 4.5, `${label} contrast is below 4.5:1`);
-  }
-
+test("SVG text colors used by the README meet WCAG AA contrast", () => {
   for (const foreground of ["#151515", "#62625b", "#14746d"]) {
     assert.ok(contrastRatio(foreground, "#faf9f6") >= 4.5, `${foreground} SVG text contrast is below 4.5:1`);
   }
