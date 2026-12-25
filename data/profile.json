@@ -467,7 +467,7 @@
         "tagline": "Convierte tus apuntes en un plan de estudio que se adapta a tus resultados",
         "problem": "Tener los apuntes no dice qué estudiar primero, cuándo repasarlo ni qué se está olvidando.",
         "solution": "Desarrollé una aplicación full stack que analiza documentos PDF o Markdown, prioriza los temas, los reparte en sesiones y genera material, tarjetas y preguntas con IA.",
-        "result": "El recorrido completo funciona sin claves en modo demo y, al conectar un proveedor, usa inferencia real y RAG semántico sin cambiar el código.",
+        "result": "El recorrido completo funciona sin claves en modo demo y, al instalar los extras y conectar un proveedor, usa inferencia real y RAG semántico sin cambiar el código.",
         "decisions": [
           {
             "title": "Pocas llamadas al modelo",
