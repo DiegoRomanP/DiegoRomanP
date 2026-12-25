@@ -74,42 +74,6 @@ function setupSiteMenu(): void {
   });
 }
 
-function setupProjectFilters(): void {
-  const filterGroup = document.querySelector<HTMLElement>("[data-project-filters]");
-  const grid = document.querySelector<HTMLElement>("[data-projects-grid]");
-  if (!filterGroup || !grid) return;
-
-  const buttons = Array.from(filterGroup.querySelectorAll<HTMLButtonElement>("[data-filter]"));
-  const cards = Array.from(grid.querySelectorAll<HTMLElement>("[data-domain]"));
-  if (buttons.length === 0 || cards.length === 0) return;
-
-  const reducedMotion = window.matchMedia(REDUCED_MOTION_QUERY);
-
-  const applyFilter = (selected: string): void => {
-    for (const button of buttons) {
-      button.setAttribute("aria-pressed", String(button.dataset.filter === selected));
-    }
-    for (const card of cards) {
-      const visible = selected === "all" || card.dataset.domain === selected;
-      card.hidden = !visible;
-    }
-  };
-
-  for (const button of buttons) {
-    button.addEventListener("click", () => {
-      const nextFilter = button.dataset.filter ?? "all";
-      const docWithTransition = document as Document & {
-        startViewTransition?: (update: () => void) => void;
-      };
-      if (!reducedMotion.matches && typeof docWithTransition.startViewTransition === "function") {
-        docWithTransition.startViewTransition(() => applyFilter(nextFilter));
-      } else {
-        applyFilter(nextFilter);
-      }
-    });
-  }
-}
-
 function setupMotion(): void {
   const reducedMotion = window.matchMedia(REDUCED_MOTION_QUERY);
   const supportsViewTimeline =
@@ -176,5 +140,4 @@ function setupMotion(): void {
 
 setupThemeControls();
 setupSiteMenu();
-setupProjectFilters();
 setupMotion();
