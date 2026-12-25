@@ -21,6 +21,7 @@ CSS_PATHS = [ROOT / "src" / "styles" / f"{name}.css" for name in ("fonts", "toke
 SCRIPT_PATH = ROOT / "src" / "scripts" / "site.ts"
 DIST_PATH = ROOT / "dist"
 BASE_PATH = "/DiegoRomanP/"
+PHONE_PATTERN = r"(?<!\d)9\d{2}[\s-]?\d{3}[\s-]?\d{3}(?!\d)"
 PUBLIC_CV = "assets/cv-diego-roman.pdf"
 PROJECT_IDS = ("lexitrace", "studyai", "contextia", "give-me-some-credit")
 HTML_URI_ATTRIBUTES = {"href", "src", "srcset", "action", "formaction", "poster", "xlink:href"}
@@ -52,9 +53,15 @@ class PageAudit(HTMLParser):
         self.headings = []
         self.text_parts = []
         self._heading = None
+        self._hidden_tag = None
+        self._hidden_depth = 0
 
     def handle_starttag(self, tag, attrs):
         attrs = {name: value or "" for name, value in attrs}
+        if tag == self._hidden_tag:
+            self._hidden_depth += 1
+        elif tag == "div" and not self._hidden_tag and attrs.get("aria-hidden") == "true":
+            self._hidden_tag, self._hidden_depth = tag, 1
         self.tags.append(tag)
         self.attributes.extend(attrs)
         self.url_attributes.extend(
@@ -73,7 +80,7 @@ class PageAudit(HTMLParser):
                 self.repository_links.append(href)
         if tag == "img":
             self.resource_paths.append(attrs.get("src", ""))
-            if "monolith-mesh" not in attrs.get("src", ""):
+            if not self._hidden_tag:
                 self.image_alts.append(attrs.get("alt", ""))
         if tag == "source" and attrs.get("srcset"):
             self.resource_paths.append(attrs["srcset"])
@@ -87,6 +94,10 @@ class PageAudit(HTMLParser):
             self._heading = [tag, []]
 
     def handle_endtag(self, tag):
+        if tag == self._hidden_tag:
+            self._hidden_depth -= 1
+            if not self._hidden_depth:
+                self._hidden_tag = None
         if self._heading and tag == self._heading[0]:
             self.headings.append((self._heading[0], "".join(self._heading[1]).strip()))
             self._heading = None
@@ -133,6 +144,13 @@ class ProfileReadmeTests(unittest.TestCase):
             cls.html = cls.site_file.read_text(encoding="utf-8")
             cls.page = PageAudit()
             cls.page.feed(cls.html)
+        cls.built_pages = {}
+        for file in [DIST_PATH / "index.html", *sorted((DIST_PATH / "proyectos").glob("*/index.html"))]:
+            if file.is_file():
+                source = file.read_text(encoding="utf-8")
+                audit = PageAudit()
+                audit.feed(source)
+                cls.built_pages[file.relative_to(DIST_PATH).as_posix()] = (source, audit)
 
     def test_profile_and_project_facts_match_the_shared_source(self):
         showcase = self.profile.get("readmeShowcase")
@@ -322,40 +340,18 @@ class ProfileReadmeTests(unittest.TestCase):
         if self.page is None:
             self.fail("Ejecuta npm run build antes de comprobar los recursos compilados.")
 
-        for resource in self.page.resource_paths:
-            with self.subTest(resource=resource):
-                self.assertTrue(resource.startswith(BASE_PATH), resource)
-                relative_path = resource.removeprefix(BASE_PATH)
-                self.assertTrue((DIST_PATH / relative_path).is_file(), resource)
-                self.assertFalse(resource.startswith("//"))
+        self.assertEqual(len(self.built_pages), 1 + len(self.profile["web"]["caseStudies"]))
+        for name, (source, page) in self.built_pages.items():
+            with self.subTest(page=name):
+                self._assert_page_is_private_and_local(source, page)
 
-        preloaded_fonts = [path for path in self.page.resource_paths if path.endswith(".woff2")]
-        self.assertGreaterEqual(len(preloaded_fonts), 2)
         css_font_urls = re.findall(r'url\("(/DiegoRomanP/assets/fonts/[^"]+\.woff2)"\)', self.css)
         self.assertGreaterEqual(len(css_font_urls), 6)
         for font_url in css_font_urls:
             with self.subTest(font=font_url):
                 self.assertTrue((DIST_PATH / font_url.removeprefix(BASE_PATH)).is_file(), font_url)
-
-        self.assertTrue(all(alt.strip() for alt in self.page.image_alts))
-        self.assertFalse(any(attribute.lower().startswith("on") for attribute in self.page.attributes))
-        self.assertNotRegex(self.html, r"(?i)google-analytics|googletagmanager|plausible\.io|hotjar")
-        self.assertNotRegex(self.html, r"(?i)img\.shields\.io")
         self.assertNotRegex(self.css, r"(?i)img\.shields\.io")
-        for tag, attribute, raw_value in self.page.url_attributes:
-            values = raw_value.split(",") if attribute == "srcset" else [raw_value]
-            for value in values:
-                uri = value.strip().split()[0]
-                normalized = normalize_uri_for_scheme_check(uri)
-                with self.subTest(tag=tag, attribute=attribute, value=uri):
-                    self.assertFalse(normalized.lower().startswith("javascript:"))
-                    parsed = urlsplit(normalized)
-                    if parsed.scheme == "mailto":
-                        self.assertEqual(uri, f"mailto:{self.profile['web']['contact']['email']}")
-                    elif parsed.scheme:
-                        self.assertEqual(parsed.scheme.lower(), "https")
-                    else:
-                        self.assertTrue(uri.startswith(BASE_PATH) or uri.startswith("#"))
+
         for asset in (ROOT / "public" / "assets").rglob("*.svg"):
             source = asset.read_text(encoding="utf-8")
             root = ElementTree.parse(asset).getroot()
@@ -376,6 +372,28 @@ class ProfileReadmeTests(unittest.TestCase):
         )
         self.assertNotRegex(built_scripts, r"(?i)fetch\s*\(\s*[\"']https://api\.github\.com")
         self.assertNotRegex(built_scripts, r"(?i)google-analytics|googletagmanager|plausible\.io|hotjar")
+
+    def _assert_page_is_private_and_local(self, source, page):
+        email = self.profile["web"]["contact"]["email"]
+        for resource in page.resource_paths:
+            self.assertTrue(resource.startswith(BASE_PATH), resource)
+            self.assertTrue((DIST_PATH / resource.removeprefix(BASE_PATH)).is_file(), resource)
+        self.assertGreaterEqual(sum(path.endswith(".woff2") for path in page.resource_paths), 2)
+        self.assertTrue(all(alt.strip() for alt in page.image_alts))
+        self.assertFalse(any(attribute.lower().startswith("on") for attribute in page.attributes))
+        self.assertNotRegex(source, r"(?i)google-analytics|googletagmanager|plausible\.io|hotjar|img\.shields\.io")
+        self.assertNotRegex(page.text, PHONE_PATTERN)
+        self.assertLessEqual(set(re.findall(r"[^\s@]+@[^\s@]+\.\w+", page.text)), {email})
+        for _, attribute, raw_value in page.url_attributes:
+            for value in raw_value.split(",") if attribute == "srcset" else [raw_value]:
+                uri = value.strip().split()[0]
+                parsed = urlsplit(normalize_uri_for_scheme_check(uri))
+                if parsed.scheme == "mailto":
+                    self.assertEqual(uri, f"mailto:{email}")
+                elif parsed.scheme:
+                    self.assertEqual(parsed.scheme.lower(), "https", uri)
+                else:
+                    self.assertTrue(uri.startswith(BASE_PATH) or uri.startswith("#"), uri)
 
     def test_favicon_is_declared_local_exists_and_uses_the_pages_base(self):
         if self.page is None:
@@ -549,7 +567,7 @@ class ProfileReadmeTests(unittest.TestCase):
             for command in (["pdftotext", ROOT / "public" / PUBLIC_CV, "-"], ["pdfinfo", ROOT / "public" / PUBLIC_CV])
         )
         self.assertIn(self.profile["web"]["contact"]["email"], content)
-        self.assertNotRegex(content, r"(?<!\d)9\d{2}[\s-]?\d{3}[\s-]?\d{3}(?!\d)")
+        self.assertNotRegex(content, PHONE_PATTERN)
 
     @staticmethod
     def _is_ignored(path):

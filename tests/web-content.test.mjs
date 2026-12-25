@@ -60,3 +60,10 @@ test("only the approved contact email and public CV path are accepted", () => {
   rejects(({ web }) => { web.contact.email = "sin-arroba"; }, /correo/);
   rejects(({ web }) => { web.contact.cv = "assets/otro.pdf"; }, /CV/);
 });
+
+test("phone numbers and other emails are rejected anywhere in the profile texts", () => {
+  for (const leak of ["Llámame al 900 000 000", "900000000", "+51 900-000-000", "Escribe a otro@example.com"]) {
+    rejects((copy) => { copy.web.caseStudies[0].limits = leak; }, /teléfono|correo/);
+    rejects((copy) => { copy.intro = leak; }, /teléfono|correo/);
+  }
+});

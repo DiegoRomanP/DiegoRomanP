@@ -10,6 +10,8 @@ const CASE_STUDY_SLUGS = ["lexitrace", "studyai", "difusion"];
 const AREAS = ["rag", "dl", "auto", "full"];
 const PUBLIC_CV_PATH = "assets/cv-diego-roman.pdf";
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const ANY_EMAIL_PATTERN = /[^\s@"]+@[^\s@"]+\.[^\s@"]+/;
+const PHONE_PATTERN = /(?<!\d)9\d{2}[\s-]?\d{3}[\s-]?\d{3}(?!\d)|\+\d{6,}/;
 const PLACEHOLDER_PATTERN = /\b(?:placeholder|TODO|FIXME|your name)\b/i;
 
 function fail(message) {
@@ -281,6 +283,9 @@ export function validateProfileData(profile, stats) {
   if (/"(?:email|phone|telephone|dni|token|authorization|secret|private)"\s*:/.test(serialized)) {
     fail("Los datos del perfil contienen un campo sensible no permitido.");
   }
+  const profileText = JSON.stringify(screened);
+  if (PHONE_PATTERN.test(profileText)) fail("El perfil no puede contener un número de teléfono.");
+  if (ANY_EMAIL_PATTERN.test(profileText)) fail("El único correo permitido es web.contact.email.");
   if (serialized.includes("main_fullstack_ia")) {
     fail("No se debe incluir ni enlazar el CV local privado.");
   }
