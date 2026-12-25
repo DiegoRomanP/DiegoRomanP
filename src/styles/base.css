@@ -436,6 +436,31 @@ a:hover > .ui-arrow {
 
   html {
     scroll-behavior: smooth;
+    interpolate-size: allow-keywords;
+  }
+
+  .card-media img {
+    transition: scale 300ms var(--ease-out);
+  }
+
+  .card:is(:hover, :focus-within) .card-media img {
+    scale: 1.03;
+  }
+
+  .disclosure summary::before {
+    transition: rotate 320ms var(--ease-out);
+  }
+
+  .disclosure::details-content {
+    block-size: 0;
+    overflow: clip;
+    opacity: 0;
+    transition: block-size 320ms var(--ease-out), opacity 320ms var(--ease-out), content-visibility 320ms allow-discrete;
+  }
+
+  .disclosure[open]::details-content {
+    block-size: auto;
+    opacity: 1;
   }
 
   .ui-arrow,
@@ -469,9 +494,19 @@ a:hover > .ui-arrow {
 
   @supports ((animation-timeline: view()) and (animation-range: entry)) {
     [data-reveal] {
-      animation: reveal linear both;
+      animation: reveal linear backwards, leave linear forwards;
       animation-timeline: view(block);
-      animation-range: entry 0% entry 30%;
+      animation-range: entry 0% entry 60%, exit 50% exit 100%;
+    }
+
+    [data-reveal]:has(details[open]) {
+      animation-name: reveal, none;
+    }
+
+    .card-media {
+      animation: grow linear backwards;
+      animation-timeline: view(block);
+      animation-range: entry 0% entry 60%;
     }
   }
 
@@ -490,7 +525,20 @@ a:hover > .ui-arrow {
   @keyframes reveal {
     from {
       opacity: 0;
-      transform: translateY(1.75rem);
+      transform: translateY(3rem);
+    }
+  }
+
+  @keyframes leave {
+    to {
+      opacity: 0.25;
+      transform: translateY(-2rem);
+    }
+  }
+
+  @keyframes grow {
+    from {
+      scale: 0.94;
     }
   }
 }

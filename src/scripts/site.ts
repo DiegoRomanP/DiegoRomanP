@@ -111,7 +111,7 @@ function setupMotion(): void {
             element,
             {
               opacity: [0, 1],
-              transform: ["translateY(18px)", "translateY(0px)"],
+              transform: ["translateY(48px)", "translateY(0px)"],
             },
             { duration: 0.48, ease: "easeOut" },
           ),
