@@ -81,6 +81,10 @@ El artefacto actual se genera con `output: "static"` y sin adapter (`astro.confi
 
 Esta conclusión se limita a ese artefacto y a esas evidencias; no declara segura la dependencia en general, no cubre el entorno de build y **no convierte el audit en PASS**. El Reviewer debe validar este alcance antes de aceptar la publicación. Reabrir la evaluación si se incorpora SSR/adapter, backend, imágenes u otros assets remotos, `fetch` server-side, sesiones/cookies o una caché compartida; reevaluar también cuando exista una versión corregida oficial compatible.
 
+## Auditoría del 2026-12-25
+
+Con Astro 7.5.3 y `@astrojs/react` 7.1.11, `npm audit` ya no reporta `http-cache-semantics` ni la alerta crítica de Vite. Quedan los avisos de la cadena `astro → svgo → css-select → css-what / domutils`. Son dependencias de compilación, procesan solo SVG propios y no se incluyen en `dist`. El arreglo que ofrece npm baja Astro a la versión 5, por lo que no se aplica `npm audit fix --force`. Revisar cuando Astro publique una versión con `svgo` corregido.
+
 ## Migración desde `docs/`
 
 El sitio HTML/CSS anterior publicado desde `main /docs` se sustituyó por el build Astro estático. `docs/README.md` se conserva como nota de transición; `docs/index.html`, `docs/styles.css`, los badges/banner antiguos y `.nojekyll` ya no son fuentes activas ni se copian al build. No recrees una segunda web independiente en `docs/`.
