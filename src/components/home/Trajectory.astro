@@ -1,0 +1,62 @@
+---
+import profile from "../../../data/profile.json";
+import type { WebContent } from "../../types";
+import ArrowIcon from "../ArrowIcon.astro";
+import "../../styles/home.css";
+
+interface Props {
+  web: WebContent;
+  baseUrl: string;
+}
+
+const { web } = Astro.props;
+const { education } = profile;
+const mainCertificates = web.certificates.filter(({ tier }) => tier === "main");
+const secondaryCertificates = web.certificates.filter(({ tier }) => tier === "secondary");
+---
+
+<section class="home-section" id="trayectoria">
+  <div class="container">
+    <h2 class="home-title">Trayectoria</h2>
+    <div class="trajectory">
+      <div class="education">
+        <h3 class="label">Formación</h3>
+        <p class="degree">{education.degree}</p>
+        <p>{education.institution}</p>
+        <p class="muted">{education.status} · {education.period}</p>
+      </div>
+      <div>
+        <h3 class="label">Experiencia práctica</h3>
+        <ul>
+          {web.practice.map(({ title, period, summary, href }) => (
+            <li class="practice">
+              <span class="muted">{period}</span>
+              <div>
+                <h4>
+                  <a href={href}>{title}&nbsp;<ArrowIcon direction="up-right" /></a>
+                </h4>
+                <p>{summary}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+    <div class="certificates">
+      <h3 class="label">Certificados</h3>
+      <ul class="certificates-main">
+        {mainCertificates.map(({ name, issuer, period }) => (
+          <li>
+            <strong>{name}</strong>
+            <span class="muted">{issuer} · {period}</span>
+          </li>
+        ))}
+      </ul>
+      <ul class="certificates-secondary muted" aria-label="Otros cursos">
+        {secondaryCertificates.map(({ name, issuer, period }) => (
+          <li>{name}, {issuer}, {period}</li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>
