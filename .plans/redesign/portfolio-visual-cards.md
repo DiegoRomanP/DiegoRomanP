@@ -146,9 +146,9 @@ F0, F1, F3, F4 y F5 son **bloqueantes**. F2A, F2B y F2C son **paralelas**: no co
 
 **Produce:** `WebProject` gana `slug: string`, `tagline: string`, `stack: string[]` e `image: { src: string; alt: string }`; `Capability` gana `stack: string[]`. Los slugs son `what-ai-do`, `save-a-life`, `jaqaru-aprende`, `context-ia-obsidian`, `legalhub-pe`, `give-me-some-credit` y `operacion-tigre`.
 
-- [ ] Pruebas nuevas: las frases y stacks coinciden con la tabla; toda frase tiene ≤ 7 palabras; cada `image.src` existe y pesa ≤ 150 kB; `alt` no está vacío; el validador rechaza un proyecto sin `stack`, `tagline` o `image`.
+- [ ] Pruebas nuevas: las frases y stacks coinciden con la tabla; toda frase tiene ≤ 8 palabras; cada `image.src` existe y pesa ≤ 150 kB; `alt` no está vacío; el validador rechaza un proyecto sin `stack`, `tagline` o `image`.
 - [ ] `node --test tests/web-content.test.mjs`. Esperado: FAIL.
-- [ ] Obtener las imágenes de los repositorios: Save a Life `ui-01-inicio-portada.png`, Jaqaru `learner-tarjeta-escritura.webp`, Give me some Credit `imagen-streamlit-prediction-result-riesgo-Bajo.png`, Operación Tigre `.docs/graphics/after/title.png`.
+- [ ] Obtener las imágenes de los repositorios: Save a Life `ui-01-inicio-portada.png`, Jaqaru `learner-tarjeta-escritura.webp`, Give me some Credit `imagen-streamlit-prediction-result-riesgo-Bajo.png`, Operación Tigre `.docs/graphics/after/hub_unibot.png`.
 - [ ] Capturar What-AI-Do (visor local con datos de demostración en una base temporal), Context IA Obsidian (plugin en una bóveda temporal) y LegalHub PE (skills en una terminal). No usar bases, notas ni claves de Diego. Si una no es viable, parar y consultarle.
 - [ ] Revisar cada imagen a tamaño completo en busca de datos personales. Convertir a WebP de 1200 px de ancho como máximo.
 - [ ] Repartir en `Capability.stack` tecnologías ya usadas por sus proyectos de evidencia: `rag` Qdrant, FastAPI, ChromaDB; `dl` PyTorch, Diffusers, XGBoost; `auto` MCP, TypeScript, Obsidian; `full` React, TypeScript, FastAPI, Docker.
