@@ -45,7 +45,7 @@ test("each capability shows its stack and evidence and folds its summary", () =>
     const markup = areas[index];
     const visible = withoutDetails(markup);
     const details = blocks(markup, "details");
-    assert.match(markup, new RegExp(`<article\\b[^>]*\\bdata-area="${area}"[^>]*\\bdata-reveal\\b`));
+    assert.match(markup, new RegExp(`<article\\b[^>]*\\bdata-area="${area}"[^>]*>\\s*<div data-reveal`));
     assert.match(visible, /<ul class="tech-stack"/);
     for (const text of [title, ...stack, ...evidence.map(({ label }) => label)]) {
       assert.ok(textOf(visible).includes(text), text);
@@ -99,4 +99,8 @@ test("no disclosure starts open", () => {
 test("the hero, capabilities, trajectory and contact read in 140 words or fewer", () => {
   const words = Object.values(html).flatMap(visibleWords);
   assert.ok(words.length <= 140, `${words.length} words`);
+});
+
+test("anchor targets are never the element that moves on scroll", () => {
+  for (const markup of Object.values(html)) assert.doesNotMatch(markup, /<[^>]*(?:\bid="[^>]*data-reveal|data-reveal[^>]*\bid=")/);
 });

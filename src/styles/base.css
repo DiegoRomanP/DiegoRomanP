@@ -7,6 +7,7 @@
 html {
   background: var(--page);
   text-size-adjust: 100%;
+  scroll-padding-top: calc(var(--header-height) + 1rem);
 }
 
 body {
@@ -68,10 +69,6 @@ a {
 :focus-visible {
   outline: 3px solid var(--area-dl);
   outline-offset: 3px;
-}
-
-[id] {
-  scroll-margin-top: calc(var(--header-height) + 1rem);
 }
 
 [data-tone="dark"] {
@@ -412,7 +409,13 @@ a:hover > .ui-arrow {
   }
 }
 
-@media (prefers-reduced-motion: no-preference) {
+@media print {
+  .skip-link {
+    display: none;
+  }
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
   @view-transition {
     navigation: auto;
   }
@@ -492,7 +495,7 @@ a:hover > .ui-arrow {
   @supports ((animation-timeline: view()) and (animation-range: entry)) {
     [data-reveal] {
       animation: reveal 1ms linear backwards, leave 1ms linear forwards;
-      animation-timeline: view(block);
+      animation-timeline: view(block 0px);
       animation-range: entry 0% entry 60%, exit 50% exit 100%;
     }
 
@@ -505,7 +508,7 @@ a:hover > .ui-arrow {
       animation-duration: 1ms;
       animation-timing-function: linear;
       animation-fill-mode: backwards;
-      animation-timeline: view(block);
+      animation-timeline: view(block 0px);
       animation-range: entry 0% entry 60%;
     }
   }

@@ -5,6 +5,7 @@ import test from "node:test";
 const read = (file) => readFile(new URL(`../${file}`, import.meta.url), "utf8");
 const tokens = await read("src/styles/tokens.css");
 const base = await read("src/styles/base.css");
+const MOTION_QUERY = "@media screen and (prefers-reduced-motion: no-preference)";
 
 function pair(name) {
   const match = tokens.match(new RegExp(`--${name}:\\s*light-dark\\((#[0-9a-f]{6}),\\s*(#[0-9a-f]{6})\\)`, "i"));
@@ -43,8 +44,9 @@ test("header, sections and footer share one container", async () => {
   }
 });
 
-test("anchored sections clear the sticky header", () => {
-  assert.match(base, /\[id\]\s*\{[^}]*scroll-margin-top:\s*calc\(var\(--header-height\)/);
+test("anchors and keyboard focus clear the sticky header", () => {
+  assert.match(base, /html\s*\{[^}]*scroll-padding-top:\s*calc\(var\(--header-height\) \+ 1rem\)/);
+  assert.doesNotMatch(base, /scroll-margin-top/);
 });
 
 test("the shared layout provides sharing metadata, skip link and canonical URL", async () => {
@@ -64,8 +66,8 @@ test("the mobile menu opens without JavaScript", async () => {
 });
 
 test("motion is opt-in for people who accept it", () => {
-  assert.match(base, /@media \(prefers-reduced-motion: no-preference\)/);
-  const outside = base.split("@media (prefers-reduced-motion: no-preference)")[0];
+  assert.ok(base.includes(MOTION_QUERY));
+  const outside = base.split(MOTION_QUERY)[0];
   assert.doesNotMatch(outside, /animation(?:-timeline|-name)?:|@view-transition|transition:[^;]*\btransform\b/);
 });
 
@@ -75,16 +77,16 @@ test("the hero image stays under 150 kB", async () => {
 });
 
 test("page transitions last 250 to 400 ms", () => {
-  const motion = base.split("@media (prefers-reduced-motion: no-preference)")[1];
+  const motion = base.split(MOTION_QUERY)[1];
   assert.match(motion, /@view-transition\s*\{\s*navigation:\s*auto;/);
   const duration = Number(motion.match(/::view-transition-group\(\*\)[^{]*\{[^}]*animation-duration:\s*(\d+)ms/)?.[1]);
   assert.ok(duration >= 250 && duration <= 400, `${duration} ms`);
 });
 
 test("scroll motion covers entry and exit and spares open cards", () => {
-  const [outside, motion] = base.split("@media (prefers-reduced-motion: no-preference)");
+  const [outside, motion] = base.split(MOTION_QUERY);
   const supported = motion.slice(motion.indexOf("@supports ((animation-timeline: view())"));
-  assert.match(supported, /\[data-reveal\]\s*\{[^}]*animation:\s*reveal 1ms linear backwards,\s*leave 1ms linear forwards;[^}]*animation-timeline:\s*view\(block\);[^}]*animation-range:\s*entry 0% entry 60%,\s*exit 50% exit 100%;/);
+  assert.match(supported, /\[data-reveal\]\s*\{[^}]*animation:\s*reveal 1ms linear backwards,\s*leave 1ms linear forwards;[^}]*animation-timeline:\s*view\(block 0px\);[^}]*animation-range:\s*entry 0% entry 60%,\s*exit 50% exit 100%;/);
   assert.match(supported, /\[data-reveal\]:has\(details\[open\]\)\s*\{[^}]*animation-name:\s*reveal, none;/);
   assert.match(motion, /@keyframes reveal\s*\{\s*from\s*\{\s*opacity:\s*0;\s*transform:\s*translateY\(3rem\);/);
   assert.match(motion, /@keyframes leave\s*\{\s*to\s*\{\s*opacity:\s*0\.25;\s*transform:\s*translateY\(-2rem\);/);
@@ -92,7 +94,7 @@ test("scroll motion covers entry and exit and spares open cards", () => {
 });
 
 test("disclosures animate their height only for people who accept motion", async () => {
-  const [outside, motion] = base.split("@media (prefers-reduced-motion: no-preference)");
+  const [outside, motion] = base.split(MOTION_QUERY);
   assert.match(motion, /interpolate-size:\s*allow-keywords/);
   assert.match(motion, /\.disclosure::details-content\s*\{[^}]*block-size:\s*0;[^}]*transition:[^}]*320ms/);
   assert.match(motion, /\.disclosure\[open\]::details-content\s*\{[^}]*block-size:\s*auto;/);

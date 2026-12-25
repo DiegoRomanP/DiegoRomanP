@@ -19,21 +19,23 @@ const isExternal = (href: string) => href.startsWith("https://");
     <h2 class="home-title">Capacidades</h2>
     <div class="capabilities">
       {web.capabilities.map(({ area, title, summary, stack, evidence }) => (
-        <article class="capability" id={`capacidad-${area}`} data-area={area} data-reveal>
-          <h3>{title}</h3>
-          <TechStack items={stack} label={`Tecnologías de ${title}`} />
-          <ul class="capability-links" aria-label={`Proyectos de ${title}`}>
-            {evidence.map(({ label, href }) => (
-              <li>
-                <a class="text-link" href={isExternal(href) ? href : `${baseUrl}${href}`}>
-                  {label} <ArrowIcon direction={isExternal(href) ? "up-right" : "right"} />
-                </a>
-              </li>
-            ))}
-          </ul>
-          <Disclosure label="Detalles" context={title}>
-            <p>{summary}</p>
-          </Disclosure>
+        <article class="capability" id={`capacidad-${area}`} data-area={area}>
+          <div data-reveal>
+            <h3>{title}</h3>
+            <TechStack items={stack} label={`Tecnologías de ${title}`} />
+            <ul class="capability-links" aria-label={`Proyectos de ${title}`}>
+              {evidence.map(({ label, href }) => (
+                <li>
+                  <a class="text-link" href={isExternal(href) ? href : `${baseUrl}${href}`}>
+                    {label} <ArrowIcon direction={isExternal(href) ? "up-right" : "right"} />
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <Disclosure label="Detalles" context={title}>
+              <p>{summary}</p>
+            </Disclosure>
+          </div>
         </article>
       ))}
     </div>

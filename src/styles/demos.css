@@ -171,7 +171,7 @@
 .rag-evidence {
   --pad: clamp(1rem, 3cqi, 1.75rem);
   position: relative;
-  scroll-margin-block: calc(var(--header-height) + 1rem) 8rem;
+  scroll-margin-bottom: 8rem;
   padding: 0 var(--pad) var(--pad);
   background: var(--surface);
 }
@@ -294,7 +294,7 @@
 
 .rag-result {
   display: grid;
-  scroll-margin-block: calc(var(--header-height) + 1rem) 8rem;
+  scroll-margin-bottom: 8rem;
   padding: 1.25rem;
   border: 1px solid var(--area);
   border-radius: var(--radius);
