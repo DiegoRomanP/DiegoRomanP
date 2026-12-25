@@ -186,9 +186,9 @@ type WebContent = {
 
 **Consume:** `profile.web`. **Produce:** cada componente recibe `{ web: WebContent; baseUrl: string }`; `CaseStudies` asigna `view-transition-name: case-<slug>` a cada imagen.
 
-- [ ] Pruebas que fallen: 3 casos enlazados a `/DiegoRomanP/proyectos/<slug>/`; 7 proyectos adicionales; cada capacidad enlaza a su evidencia; no aparecen contadores de estrellas ni de seguidores; Difusión y Save a Life indican trabajo en equipo.
-- [ ] Implementar. Los casos usan composiciones amplias alternadas; los demás proyectos, una lista compacta. La actividad de GitHub queda en una línea: repositorios públicos y enlace al perfil.
-- [ ] Commit por sección, por ejemplo `feat: add case studies section`.
+- [x] Pruebas que fallen: 3 casos enlazados a `/DiegoRomanP/proyectos/<slug>/`; 7 proyectos adicionales; cada capacidad enlaza a su evidencia; no aparecen contadores de estrellas ni de seguidores; Difusión y Save a Life indican trabajo en equipo.
+- [x] Implementar. Los casos usan composiciones amplias alternadas; los demás proyectos, una lista compacta. La actividad de GitHub queda en una línea: repositorios públicos y enlace al perfil.
+- [x] Commit por sección, por ejemplo `feat: add case studies section`.
 
 ### Tarea 5 (pista B): material visual y CV
 
@@ -196,9 +196,9 @@ type WebContent = {
 
 **Archivos:** crear `src/assets/cases/{lexitrace,studyai,difusion}/*`, `public/assets/og/{home,lexitrace,studyai,difusion}.png`, `public/assets/cv-diego-roman.pdf`; modificar `tests/test_profile.py`.
 
-- [ ] Copiar desde los repositorios públicos: `mesa-evidencia-desktop-1440.png` de LexiTrace; `02-inicio` y `09-sesion-estudio` de StudyAI (las otras dos muestran pantallas vacías); `evidencia/denoising.gif`, `muestras_64.png` y `previews/step_*.png` de Difusión. Revisar cada imagen: sin datos personales ni claves.
-- [ ] Extraer 6 fotogramas de `denoising.gif` como `difusion/noise-0.webp` … `noise-5.webp`.
-- [ ] Compilar con `lualatex` una copia de `cv/main_fullstack_ia.tex` sin teléfono, fuera de ambos repositorios, y copiar solo el PDF. `/main_fullstack_ia.*` sigue ignorado.
+- [x] Copiar desde los repositorios públicos: `mesa-evidencia-desktop-1440.png` de LexiTrace; `02-inicio` y `09-sesion-estudio` de StudyAI (las otras dos muestran pantallas vacías); `evidencia/denoising.gif`, `muestras_64.png` y `previews/step_*.png` de Difusión. Revisar cada imagen: sin datos personales ni claves.
+- [x] Extraer 6 fotogramas de `denoising.gif` como `difusion/noise-0.webp` … `noise-5.webp`.
+- [x] Compilar con `lualatex` una copia de `cv/main_fullstack_ia.tex` sin teléfono, fuera de ambos repositorios, y copiar solo el PDF. `/main_fullstack_ia.*` sigue ignorado.
 - [ ] Prueba: el único PDF en `dist` es `assets/cv-diego-roman.pdf`, y ni su texto ni sus metadatos contienen el teléfono. **Diego revisa el PDF antes del commit.**
 - [ ] Commits: `feat: add case study media` y `feat: add public CV without phone number`.
 
@@ -210,9 +210,9 @@ type WebContent = {
 
 **Produce:** ranura `demo` en `CaseBody` para las islas de la Tarea 7.
 
-- [ ] Pruebas que fallen: se generan exactamente 3 páginas con un solo `<h1>`; cada una muestra problema, solución, decisiones, resultado, límites y stack; enlaza al repositorio, al caso siguiente y a la portada.
-- [ ] Implementar con `getStaticPaths()` sobre `web.caseStudies` e imágenes de `astro:assets` con dimensiones explícitas.
-- [ ] Commit: `feat: add case study pages`.
+- [x] Pruebas que fallen: se generan exactamente 3 páginas con un solo `<h1>`; cada una muestra problema, solución, decisiones, resultado, límites y stack; enlaza al repositorio, al caso siguiente y a la portada.
+- [x] Implementar con `getStaticPaths()` sobre `web.caseStudies` e imágenes de `astro:assets` con dimensiones explícitas.
+- [x] Commit: `feat: add case study pages`.
 
 ### Tarea 7 (pista C): demostraciones con React
 
@@ -222,11 +222,11 @@ type WebContent = {
 
 **Produce:** `clampStep(step: number, total: number): number`; `ragStages: { id: "pdf" | "chunks" | "search" | "answer"; title: string; text: string }[]`; `<RagTraceDemo />`; `<DiffusionDemo frames={{ src: string; alt: string }[]} />`.
 
-- [ ] Pruebas que fallen: `clampStep(-1, 4)` es `0`, `clampStep(9, 4)` es `3`, `clampStep(NaN, 4)` es `0`; `ragStages` tiene 4 etapas en ese orden.
-- [ ] `RagTraceDemo`: el visitante avanza PDF → fragmentos → búsqueda → respuesta con cita, y puede elegir una pregunta sin evidencia para ver la abstención. Rótulo visible: `Simulación con datos de ejemplo`.
-- [ ] `DiffusionDemo`: control deslizante nativo entre los 6 fotogramas, más un botón de reproducir y pausar.
-- [ ] El HTML del servidor muestra el estado final y todo el texto. Si se activa el movimiento reducido, se detiene en el estado final.
-- [ ] Commits: `feat: add interactive RAG trace demo` y `feat: add diffusion denoising demo`.
+- [x] Pruebas que fallen: `clampStep(-1, 4)` es `0`, `clampStep(9, 4)` es `3`, `clampStep(NaN, 4)` es `0`; `ragStages` tiene 4 etapas en ese orden.
+- [x] `RagTraceDemo`: el visitante avanza PDF → fragmentos → búsqueda → respuesta con cita, y puede elegir una pregunta sin evidencia para ver la abstención. Rótulo visible: `Simulación con datos de ejemplo`.
+- [x] `DiffusionDemo`: control deslizante nativo entre los 6 fotogramas, más un botón de reproducir y pausar.
+- [x] El HTML del servidor muestra el estado final y todo el texto. Si se activa el movimiento reducido, se detiene en el estado final.
+- [x] Commits: `feat: add interactive RAG trace demo` y `feat: add diffusion denoising demo`.
 
 ## Fase 4 — Integración (bloqueante)
 
