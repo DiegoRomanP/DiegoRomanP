@@ -112,3 +112,10 @@ test("the home image and the case header share one view transition name", async 
 test("Diego speaks in first person when inviting contact", () => {
   for (const html of pages.values()) assert.match(textOf(html), /Escríbeme/);
 });
+
+test("page styles win over base styles whatever the stylesheet order", async () => {
+  const files = (await readdir(join(outDir, "_astro"))).filter((file) => file.startsWith("BaseLayout") && file.endsWith(".css"));
+  assert.equal(files.length, 1);
+  const css = await readFile(join(outDir, "_astro", files[0]), "utf8");
+  assert.ok(css.indexOf("@layer base{") !== -1 && css.indexOf("@layer base{") < css.indexOf(".button{"));
+});
