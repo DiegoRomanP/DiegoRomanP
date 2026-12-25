@@ -1,0 +1,51 @@
+:root {
+  color-scheme: light dark;
+
+  --font-display: "Inria Serif", Georgia, "Times New Roman", serif;
+  --font-body: "Gothic A1", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --page: light-dark(#f5f2eb, #0d1114);
+  --surface: light-dark(#ece7dd, #131a20);
+  --surface-alt: light-dark(#e3ddd1, #19232b);
+  --ink: light-dark(#101418, #eee9df);
+  --muted: light-dark(#3d444b, #b9c0c6);
+  --rule: light-dark(#c8c0b2, #28343e);
+
+  --area-rag: light-dark(#0b665e, #2dd4bf);
+  --area-dl: light-dark(#7d5200, #f2b84b);
+  --area-auto: light-dark(#a63a1f, #ff8a6b);
+  --area-full: light-dark(#1f5a9e, #7cb8ff);
+
+  --container: 1520px;
+  --gutter: clamp(1.25rem, 4vw, 4rem);
+  --section-space: clamp(4rem, 9vw, 8rem);
+  --header-height: 4.5rem;
+  --radius: 4px;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"],
+[data-tone="dark"] {
+  color-scheme: dark;
+}
+
+[data-area="rag"] {
+  --area: var(--area-rag);
+}
+
+[data-area="dl"] {
+  --area: var(--area-dl);
+}
+
+[data-area="auto"] {
+  --area: var(--area-auto);
+}
+
+[data-area="full"] {
+  --area: var(--area-full);
+}

@@ -1,0 +1,40 @@
+---
+interface Props {
+  name: string;
+  baseUrl: string;
+}
+
+const { name, baseUrl } = Astro.props;
+const links = [
+  { label: "Proyectos", href: `${baseUrl}#proyectos` },
+  { label: "Capacidades", href: `${baseUrl}#capacidades` },
+  { label: "Trayectoria", href: `${baseUrl}#trayectoria` },
+  { label: "Contacto", href: `${baseUrl}#contacto` },
+];
+const themes = [
+  { value: "system", label: "Sistema" },
+  { value: "light", label: "Claro" },
+  { value: "dark", label: "Oscuro" },
+];
+---
+
+<header class="site-header" data-tone="dark">
+  <div class="site-header-inner container">
+    <a class="site-brand" href={baseUrl}>{name}</a>
+    <button class="menu-button" type="button" popovertarget="site-menu">Menú</button>
+    <div class="site-menu" id="site-menu" data-tone="dark" popover>
+      <nav aria-label="Principal">
+        <ul class="site-links">
+          {links.map(({ label, href }) => <li><a href={href}>{label}</a></li>)}
+        </ul>
+      </nav>
+      <div class="theme-switch" data-theme-controls hidden role="group" aria-label="Tema de color">
+        {themes.map(({ value, label }) => (
+          <button type="button" class="theme-btn" data-theme-choice={value} aria-pressed={value === "system" ? "true" : "false"}>
+            {label}
+          </button>
+        ))}
+      </div>
+    </div>
+  </div>
+</header>

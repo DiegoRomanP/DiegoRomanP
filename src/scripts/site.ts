@@ -67,6 +67,13 @@ function setupThemeControls(): void {
   controls.hidden = false;
 }
 
+function setupSiteMenu(): void {
+  const menu = document.querySelector<HTMLElement>("#site-menu");
+  menu?.addEventListener("click", (event) => {
+    if ((event.target as Element).closest("a") && menu.matches(":popover-open")) menu.hidePopover();
+  });
+}
+
 function setupProjectFilters(): void {
   const filterGroup = document.querySelector<HTMLElement>("[data-project-filters]");
   const grid = document.querySelector<HTMLElement>("[data-projects-grid]");
@@ -168,5 +175,6 @@ function setupMotion(): void {
 }
 
 setupThemeControls();
+setupSiteMenu();
 setupProjectFilters();
 setupMotion();

@@ -1,0 +1,75 @@
+import assert from "node:assert/strict";
+import { readFile, stat } from "node:fs/promises";
+import test from "node:test";
+
+const read = (file) => readFile(new URL(`../${file}`, import.meta.url), "utf8");
+const tokens = await read("src/styles/tokens.css");
+const base = await read("src/styles/base.css");
+
+function pair(name) {
+  const match = tokens.match(new RegExp(`--${name}:\\s*light-dark\\((#[0-9a-f]{6}),\\s*(#[0-9a-f]{6})\\)`, "i"));
+  assert.ok(match, `--${name} must define a light and a dark value`);
+  return { light: match[1], dark: match[2] };
+}
+
+function luminance(hex) {
+  const [r, g, b] = [1, 3, 5]
+    .map((start) => parseInt(hex.slice(start, start + 2), 16) / 255)
+    .map((value) => (value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4));
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+}
+
+function contrast(first, second) {
+  const [high, low] = [luminance(first), luminance(second)].sort((a, b) => b - a);
+  return (high + 0.05) / (low + 0.05);
+}
+
+test("text and area colors meet WCAG AA on every surface of both themes", () => {
+  for (const text of ["ink", "muted", "area-rag", "area-dl", "area-auto", "area-full"]) {
+    for (const surface of ["page", "surface", "surface-alt"]) {
+      for (const theme of ["light", "dark"]) {
+        const ratio = contrast(pair(text)[theme], pair(surface)[theme]);
+        assert.ok(ratio >= 4.5, `${text} on ${surface} (${theme}): ${ratio.toFixed(2)}`);
+      }
+    }
+  }
+});
+
+test("header, sections and footer share one container", async () => {
+  assert.match(tokens, /--container:\s*1520px/);
+  assert.match(tokens, /--gutter:\s*clamp\(1\.25rem, 4vw, 4rem\)/);
+  for (const component of ["StickyHeader", "HomeHero", "PageFooter"]) {
+    assert.match(await read(`src/components/${component}.astro`), /class="[^"]*\bcontainer\b/);
+  }
+});
+
+test("anchored sections clear the sticky header", () => {
+  assert.match(base, /\[id\]\s*\{[^}]*scroll-margin-top:\s*calc\(var\(--header-height\)/);
+});
+
+test("the shared layout provides sharing metadata, skip link and canonical URL", async () => {
+  const layout = await read("src/layouts/BaseLayout.astro");
+  for (const property of ["og:title", "og:description", "og:image", "og:url", "og:type", "og:locale"]) {
+    assert.ok(layout.includes(`property="${property}"`), property);
+  }
+  assert.match(layout, /name="twitter:card" content="summary_large_image"/);
+  assert.match(layout, /class="skip-link" href="#contenido"/);
+  assert.match(layout, /rel="canonical"/);
+});
+
+test("the mobile menu opens without JavaScript", async () => {
+  const header = await read("src/components/StickyHeader.astro");
+  assert.match(header, /popovertarget="site-menu"/);
+  assert.match(header, /id="site-menu"[^>]*popover/);
+});
+
+test("motion is opt-in for people who accept it", () => {
+  assert.match(base, /@media \(prefers-reduced-motion: no-preference\)/);
+  const outside = base.split("@media (prefers-reduced-motion: no-preference)")[0];
+  assert.doesNotMatch(outside, /animation(?:-timeline|-name)?:|@view-transition/);
+});
+
+test("the hero image stays under 150 kB", async () => {
+  const { size } = await stat(new URL("../public/assets/plates/monolith-mesh.webp", import.meta.url));
+  assert.ok(size <= 150 * 1024, `${size} B`);
+});
