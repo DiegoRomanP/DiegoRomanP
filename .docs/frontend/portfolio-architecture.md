@@ -23,7 +23,13 @@
 - **Comunes:** `StickyHeader`, `PageFooter` y `ArrowIcon`.
 - **Islas de React:** `src/islands/RagTraceDemo.tsx` y `DiffusionDemo.tsx`, montadas con `client:visible`. Sus datos están en `src/lib/demo-steps.ts`.
 
-Para añadir un caso: agregarlo a `web.caseStudies`, ampliar `CaseStudy["slug"]` en `src/types.ts` y añadir sus imágenes en `src/assets/cases/<slug>/` y `public/assets/og/<slug>.png`.
+Para añadir un caso:
+
+1. Agregarlo a `web.caseStudies` y a `CASE_STUDY_SLUGS` en `scripts/check-profile-data.mjs`.
+2. Ampliar `CaseStudy["slug"]` en `src/types.ts` y `sizes` en `CaseStudies.astro`.
+3. Añadir sus imágenes en `src/assets/cases/<slug>/` y `public/assets/og/<slug>.png`.
+4. Si lleva demostración, montarla en `[slug].astro` y sumar la página a `INTERACTIVE_PAGES` en `scripts/check-bundle-budget.mjs`.
+5. Actualizar las pruebas que fijan los tres casos (`web-case` y `web-content`).
 
 ## Estilos
 
@@ -33,7 +39,8 @@ Para añadir un caso: agregarlo a `web.caseStudies`, ampliar `CaseStudy["slug"]`
 
 - Transiciones entre páginas con `@view-transition`, sin JavaScript. La imagen de cada caso comparte `view-transition-name: case-<slug>` entre portada y caso. Los navegadores sin soporte navegan con normalidad.
 - Revelado al desplazarse con `animation-timeline: view()`; `site.ts` usa `IntersectionObserver` y `motion/mini` como alternativa.
-- Todo está dentro de `prefers-reduced-motion: no-preference`. Si la preferencia cambia durante una reproducción, la demostración se detiene en su estado final.
+- Todo está dentro de `prefers-reduced-motion: no-preference`. Si la preferencia cambia durante una reproducción, la demostración se detiene en su estado final. Esto último se verifica a mano en el navegador: no hay prueba automatizada.
+- Sin JavaScript, el menú móvil queda abierto al elegir una sección y se cierra con Escape o al pulsar fuera.
 
 ## Presupuesto y verificación
 

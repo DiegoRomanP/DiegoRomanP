@@ -276,10 +276,16 @@ Comprobado en Chrome y Firefox. Safari queda sin probar: faltan dependencias de 
 
 **Skills:** `code-review-and-quality`, `superpowers:requesting-code-review`
 
-- [ ] Revisar el diff completo con un agente sin contexto previo, frente a las 9 métricas y las restricciones globales: corrección, seguridad, privacidad, accesibilidad, rendimiento y simplicidad.
-- [ ] Corregir los hallazgos y repetir las verificaciones afectadas.
+- [x] Revisar el diff completo con un agente sin contexto previo, frente a las 9 métricas y las restricciones globales: corrección, seguridad, privacidad, accesibilidad, rendimiento y simplicidad.
+- [x] Corregir los hallazgos y repetir las verificaciones afectadas.
 - [ ] Entregar a Diego capturas, tabla de métricas y pendientes. Con su confirmación: estado `terminado` y registro en Engram con la ruta de este plan.
 - [ ] Merge y `git push` solo cuando Diego lo indique.
+
+**Revisión (2026-12-25):** 0 hallazgos críticos, 3 importantes y 7 menores. Corregidos: auditoría de privacidad en las cuatro páginas, rechazo de teléfonos y correos no aprobados en los datos, transiciones de `transform` con movimiento reducido, una prueba que no podía fallar, props sin uso, guía para añadir casos y precisión sobre los extras de StudyAI.
+
+**Aceptado sin cambio:** la detención de Difusión al activar movimiento reducido se verifica a mano; sin JavaScript, el menú móvil queda abierto al elegir una sección; en CI, sin `pdftotext`, se omite la prueba del teléfono en el CV.
+
+**Pendiente de Diego:** confirmar que Operación Tigre fue en equipo, permiso de ACECOM y borrado de los archivos sin uso.
 
 ## Fuera de alcance
 
