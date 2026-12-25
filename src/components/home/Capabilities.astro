@@ -1,6 +1,8 @@
 ---
 import type { WebContent } from "../../types";
 import ArrowIcon from "../ArrowIcon.astro";
+import Disclosure from "../Disclosure.astro";
+import TechStack from "../TechStack.astro";
 import "../../styles/home.css";
 
 interface Props {
@@ -16,11 +18,11 @@ const isExternal = (href: string) => href.startsWith("https://");
   <div class="container">
     <h2 class="home-title">Lo que sé hacer</h2>
     <div class="capabilities">
-      {web.capabilities.map(({ area, title, summary, evidence }) => (
+      {web.capabilities.map(({ area, title, summary, stack, evidence }) => (
         <article class="capability" id={`capacidad-${area}`} data-area={area} data-reveal>
           <h3>{title}</h3>
-          <p>{summary}</p>
-          <ul aria-label={`Proyectos de ${title}`}>
+          <TechStack items={stack} label={`Tecnologías de ${title}`} />
+          <ul class="capability-links" aria-label={`Proyectos de ${title}`}>
             {evidence.map(({ label, href }) => (
               <li>
                 <a class="text-link" href={isExternal(href) ? href : `${baseUrl}${href}`}>
@@ -29,6 +31,9 @@ const isExternal = (href: string) => href.startsWith("https://");
               </li>
             ))}
           </ul>
+          <Disclosure label="Qué hago" context={title}>
+            <p>{summary}</p>
+          </Disclosure>
         </article>
       ))}
     </div>
