@@ -1,6 +1,6 @@
 # Reenfoque del portafolio a AI / Software Engineer
 
-- **Estado:** aprobado
+- **Estado:** terminado
 - **Último cambio:** 2026-12-25
 - **Tipo:** tarea nueva. Rama `feat/portfolio-ai-engineer-refocus`, en worktree. Sin `git push` hasta que Diego lo indique.
 - **Ejecución:** tarea por tarea con `superpowers:subagent-driven-development` o `superpowers:executing-plans`. Este documento es a la vez el diseño y el plan.
@@ -285,7 +285,7 @@ Comprobado en Chrome y Firefox. Safari queda sin probar: faltan dependencias de 
 
 **Aceptado sin cambio:** la detención de Difusión al activar movimiento reducido se verifica a mano; sin JavaScript, el menú móvil queda abierto al elegir una sección; en CI, sin `pdftotext`, se omite la prueba del teléfono en el CV.
 
-**Pendiente de Diego:** confirmar que Operación Tigre fue en equipo, permiso de ACECOM y borrado de los archivos sin uso.
+**Seguimiento fuera de este plan:** confirmar que Operación Tigre fue en equipo, permiso de ACECOM y borrado de los archivos sin uso.
 
 ## Fuera de alcance
 
