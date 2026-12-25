@@ -17,18 +17,18 @@ Portafolio web estático en GitHub Pages (`https://diegoromanp.github.io/DiegoRo
 
 ## Positioning
 
-Ingeniería verificable orientada a evidencia y restricciones reales: sistemas RAG con citas a documento/página/fragmento y abstención explícita, PWA offline-first bajo 15 kB gzip sin PII estudiantil, coordinación hospitalaria con datos sintéticos y OpenAPI 3.1, modelos de difusión DDPM/DDIM/SDEdit entrenados desde cero en PyTorch con métricas reproducibles (FID 10.10, KID 0.0039), pipelines gráficos OpenGL 3.3 + GLSL 330 propios, y plugins publicados para Claude Code y Obsidian.
+Portafolio personal de un estudiante de Ciencia de la Computación enfocado en AI Engineering y Software Engineering. El protagonista es Diego y lo que sabe hacer (RAG, machine learning y deep learning, automatización y herramientas para agentes, software full stack), demostrado con proyectos reales, sus decisiones y sus límites. No es una landing de producto: no usa lenguaje de ventas, testimonios ni contadores de vanidad.
 
 ## Operating Context
 
-- Sitio estático generado con Astro 7.3.5, TypeScript estricto y Motion 14 (`motion/mini`), publicado bajo base path `/DiegoRomanP/`.
+- Sitio estático generado con Astro 7.5.3, TypeScript estricto, React 19 solo en dos demostraciones y Motion 14 (`motion/mini`), publicado bajo base path `/DiegoRomanP/`.
 - Fuente única de verdad en `data/profile.json` y `data/github-stats.json`, sincronizada con `README.md` y actualizada automáticamente vía GitHub Actions (semanal y manual).
 - Visitado en desktop y móvil por perfiles técnicos que exigen carga inmediata, cero ruido publicitario y enlaces directos al código fuente.
 
 ## Capabilities and Constraints
 
-- **Contenido completo del README:** presentar los 3 pilares de ingeniería, los 6 proyectos destacados (`Jaqaru Aprende`, `StudyAI`, `Save a Life` con demo en vivo, `LexiTrace` con su esquema visual de trazabilidad, `Difusión DDPM & SDEdit desde cero` y `Operación Tigre`), los 3 proyectos de ecosistema y plugins (`LegalHub PE`, `Context IA Obsidian` con Release v0.1.0, `Give me some Credit`), telemetría pública de GitHub (repos propios sin forks, estrellas, seguidores, lenguajes principales con su aclaración metodológica), stack tecnológico categorizado y formación/certificaciones/idiomas.
-- **Rendimiento y privacidad estrictos:** recursos 100% locales bajo `/DiegoRomanP/` (cero peticiones a terceros en la web, cero trackers, cero `img.shields.io` remotos en HTML/CSS; los badges y widgets visuales se renderizan localmente), JavaScript first-party bajo presupuesto estrictamente acotado (`<= 35 kB` gzip; objetivo muy inferior), carga rápida (LCP/CLS/INP optimizados).
+- **Contenido de la web:** la clave `web` de `data/profile.json` define la portada (tres casos, siete proyectos más, cuatro capacidades, trayectoria, certificados y contacto) y las tres páginas de caso (`lexitrace`, `studyai`, `difusion`). La web prioriza; `README.md` conserva el catálogo completo.
+- **Rendimiento y privacidad estrictos:** recursos 100% locales bajo `/DiegoRomanP/` (cero peticiones a terceros en la web, cero trackers, cero `img.shields.io` remotos en HTML/CSS; los badges y widgets visuales se renderizan localmente), JavaScript first-party acotado por página (`<= 35 kB` gzip; `<= 100 kB` en los casos con demostración interactiva), carga rápida (LCP/CLS/INP optimizados).
 - **Tema y movimiento:** soporte de tema claro, oscuro y sistema (`prefers-color-scheme` + control accesible `>= 44×44px`), transiciones de scroll y animaciones fluidas que degradan limpiamente con `prefers-reduced-motion: reduce` y sin JavaScript.
 - **Compatibilidad de datos y CI:** preservar la estructura validada en `data/profile.json` (`profile.projects` + `readmeShowcase`), los SVG generados por `scripts/github-stats.mjs`, la paridad de `README.md` (`npm run readme:check`) y el artefacto estático sin archivos privados ni secretos (`main_fullstack_ia.*` excluido).
 
@@ -36,7 +36,7 @@ Ingeniería verificable orientada a evidencia y restricciones reales: sistemas R
 
 - **Nombre e identidad:** Diego Román (`@DiegoRomanP`), Ciencia de la Computación — Universidad Nacional de Ingeniería (UNI), Lima, Perú.
 - **Idioma y voz:** Español técnico, directo, sobrio y orientado a hechos verificables (sin exageraciones ni afirmaciones no comprobables).
-- **Coherencia con `README.md`:** la web debe sentirse parte del mismo ecosistema editorial y técnico presentado en `README.md` (pilares numerados, telemetría transparente, badges de stack por categoría, esquema LexiTrace y plugins).
+- **Contacto público:** correo profesional, LinkedIn, GitHub y un CV sin teléfono. El trabajo en equipo se identifica como tal y no se presenta experiencia laboral formal que no exista.
 
 ## Evidence on Hand
 
@@ -46,7 +46,7 @@ Ingeniería verificable orientada a evidencia y restricciones reales: sistemas R
 - `public/assets/github-telemetry-dark.svg`, `public/assets/github-telemetry-light.svg` y `public/assets/github-languages.svg`: telemetría SVG generada desde `github-stats.json`.
 - `public/assets/lexitrace-flow.svg` y `public/assets/lexitrace-flow-mobile.svg`: diagramas vectoriales del flujo de trazabilidad de LexiTrace.
 - `public/assets/favicon.svg`: favicon local.
-- **Ausencias que no se deben fabricar:** no existen testimonios de clientes, métricas de tráfico privado, datos personales de contacto (teléfono/email/DNI) ni fotos de estudio; no inventar métricas fuera de `data/profile.json` y `data/github-stats.json`.
+- **Ausencias que no se deben fabricar:** no existen testimonios de clientes, métricas de tráfico privado, teléfono ni DNI publicados ni fotos de estudio; no inventar métricas fuera de `data/profile.json` y `data/github-stats.json`.
 
 ## Product Principles
 
