@@ -3,6 +3,7 @@ import type { ImageMetadata } from "astro";
 import { getImage, Image } from "astro:assets";
 import type { CaseStudy } from "../../types";
 import ArrowIcon from "../ArrowIcon.astro";
+import TechStack from "../TechStack.astro";
 
 interface Props {
   study: CaseStudy;
@@ -28,6 +29,7 @@ const sizes = square
       <h1>{study.name}</h1>
       <div class="case-summary">
         <p class="case-tagline">{study.tagline}</p>
+        <TechStack items={study.stack} label={`Stack de ${study.name}`} />
         <p class="case-meta">{areaTitle}{study.team && <span>{study.team}</span>}</p>
         <a class="button case-repo" href={study.repoUrl}>Ver código en GitHub <ArrowIcon direction="up-right" /></a>
       </div>
