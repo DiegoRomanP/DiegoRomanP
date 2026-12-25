@@ -6,6 +6,12 @@ import { renderLanguageChart, renderTelemetryCard, validateSnapshot } from "./gi
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const EXPECTED_PROJECT_IDS = ["lexitrace", "studyai", "contextia", "give-me-some-credit"];
 const LOCAL_SVG_ASSET_PATTERN = /^public\/assets\/[A-Za-z0-9._-]+\.svg$/;
+const CASE_STUDY_SLUGS = ["lexitrace", "studyai", "difusion"];
+const AREAS = ["rag", "dl", "auto", "full"];
+const PUBLIC_CV_PATH = "assets/cv-diego-roman.pdf";
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const ANY_EMAIL_PATTERN = /[^\s@"]+@[^\s@"]+\.[^\s@"]+/;
+const PHONE_PATTERN = /(?<!\d)9\d{2}[\s-]?\d{3}[\s-]?\d{3}(?!\d)|\+\d{6,}/;
 const PLACEHOLDER_PATTERN = /\b(?:placeholder|TODO|FIXME|your name)\b/i;
 
 function fail(message) {
@@ -157,6 +163,80 @@ function validateReadmeShowcase(showcase, username) {
   }
 }
 
+function assertArea(value, label) {
+  if (!AREAS.includes(value)) {
+    fail(`${label} debe ser una de estas áreas: ${AREAS.join(", ")}.`);
+  }
+}
+
+export function validateWebContent(web, username) {
+  if (!web || typeof web !== "object" || Array.isArray(web)) {
+    fail("data/profile.json debe incluir el objeto web.");
+  }
+  assertNonEmptyString(web.hero?.role, "web.hero.role");
+  assertNonEmptyString(web.hero?.pitch, "web.hero.pitch");
+
+  if (JSON.stringify(web.caseStudies?.map(({ slug }) => slug)) !== JSON.stringify(CASE_STUDY_SLUGS)) {
+    fail("web.caseStudies debe mantener los casos en el orden aprobado.");
+  }
+  for (const study of web.caseStudies) {
+    for (const key of ["name", "tagline", "problem", "solution", "result", "limits"]) {
+      assertNonEmptyString(study[key], `${key} de ${study.slug}`);
+    }
+    assertArea(study.area, `area de ${study.slug}`);
+    assertOwnGitHubUrl(study.repoUrl, username, `repoUrl de ${study.slug}`);
+    assertNonEmptyString(study.image?.src, `image.src de ${study.slug}`);
+    assertNonEmptyString(study.image?.alt, `image.alt de ${study.slug}`);
+    if (!study.decisions?.length || !study.stack?.length) {
+      fail(`${study.slug} debe incluir decisiones y stack.`);
+    }
+    for (const decision of study.decisions) {
+      assertNonEmptyString(decision.title, `decisión de ${study.slug}`);
+      assertNonEmptyString(decision.reason, `motivo de ${study.slug}`);
+    }
+  }
+  if (!web.caseStudies[2].team) {
+    fail("El caso difusion debe reconocer el trabajo en equipo.");
+  }
+
+  for (const project of web.moreProjects) {
+    assertNonEmptyString(project.name, "web.moreProjects[].name");
+    assertNonEmptyString(project.summary, `summary de ${project.name}`);
+    assertArea(project.area, `area de ${project.name}`);
+    assertOwnGitHubUrl(project.url, username, `url de ${project.name}`);
+    if (project.liveUrl !== undefined) assertHttpsUrl(project.liveUrl, `liveUrl de ${project.name}`);
+  }
+
+  if (JSON.stringify(web.capabilities?.map(({ area }) => area).sort()) !== JSON.stringify([...AREAS].sort())) {
+    fail("web.capabilities debe incluir una capacidad por área.");
+  }
+  for (const capability of web.capabilities) {
+    assertNonEmptyString(capability.title, "web.capabilities[].title");
+    assertNonEmptyString(capability.summary, `summary de ${capability.title}`);
+    if (!capability.evidence?.length) fail(`${capability.title} debe enlazar al menos una evidencia.`);
+    for (const { label, href } of capability.evidence) {
+      assertNonEmptyString(label, `evidencia de ${capability.title}`);
+      if (!CASE_STUDY_SLUGS.some((slug) => href === `proyectos/${slug}/`)) {
+        assertOwnGitHubUrl(href, username, `evidencia ${label}`);
+      }
+    }
+  }
+
+  for (const item of web.practice) {
+    assertNonEmptyString(item.title, "web.practice[].title");
+    assertNonEmptyString(item.summary, `summary de ${item.title}`);
+    assertOwnGitHubUrl(item.href, username, `href de ${item.title}`);
+  }
+  for (const certificate of web.certificates) {
+    assertNonEmptyString(certificate.name, "web.certificates[].name");
+    assertNonEmptyString(certificate.issuer, `issuer de ${certificate.name}`);
+    if (!["main", "secondary"].includes(certificate.tier)) fail(`tier no válido en ${certificate.name}.`);
+  }
+
+  if (!EMAIL_PATTERN.test(web.contact?.email ?? "")) fail("web.contact.email debe ser un correo válido.");
+  if (web.contact.cv !== PUBLIC_CV_PATH) fail(`El CV público debe ser ${PUBLIC_CV_PATH}.`);
+}
+
 export function validateProfileData(profile, stats) {
   if (!profile || typeof profile !== "object" || Array.isArray(profile)) {
     fail("data/profile.json debe ser un objeto.");
@@ -194,12 +274,18 @@ export function validateProfileData(profile, stats) {
     fail("Las tecnologías deben agruparse por función.");
   }
   validateReadmeShowcase(profile.readmeShowcase, profile.username);
+  validateWebContent(profile.web, profile.username);
   validateSnapshot(stats);
 
-  const serialized = JSON.stringify({ profile, stats }).toLowerCase();
+  const { email: _approvedEmail, ...contact } = profile.web.contact;
+  const screened = { ...profile, web: { ...profile.web, contact } };
+  const serialized = JSON.stringify({ profile: screened, stats }).toLowerCase();
   if (/"(?:email|phone|telephone|dni|token|authorization|secret|private)"\s*:/.test(serialized)) {
     fail("Los datos del perfil contienen un campo sensible no permitido.");
   }
+  const profileText = JSON.stringify(screened);
+  if (PHONE_PATTERN.test(profileText)) fail("El perfil no puede contener un número de teléfono.");
+  if (ANY_EMAIL_PATTERN.test(profileText)) fail("El único correo permitido es web.contact.email.");
   if (serialized.includes("main_fullstack_ia")) {
     fail("No se debe incluir ni enlazar el CV local privado.");
   }

@@ -1,0 +1,25 @@
+---
+import type { CaseStudy } from "../../types";
+import ArrowIcon from "../ArrowIcon.astro";
+
+interface Props {
+  next: CaseStudy;
+  baseUrl: string;
+}
+
+const { next, baseUrl } = Astro.props;
+---
+
+<nav class="case-nav" aria-label="Seguir explorando">
+  <div class="container">
+    <a class="case-next" data-area={next.area} href={`${baseUrl}proyectos/${next.slug}/`}>
+      <span>Siguiente caso</span>
+      <strong>{next.name} <ArrowIcon /></strong>
+      <span>{next.tagline}</span>
+    </a>
+    <div class="case-nav-links">
+      <a class="button" href={baseUrl}>Volver a la portada</a>
+      <a class="button" href={`${baseUrl}#contacto`}>Escríbeme</a>
+    </div>
+  </div>
+</nav>

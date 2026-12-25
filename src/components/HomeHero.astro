@@ -1,0 +1,46 @@
+---
+import type { WebContent } from "../types";
+import ArrowIcon from "./ArrowIcon.astro";
+
+interface Props {
+  name: string;
+  web: WebContent;
+  baseUrl: string;
+}
+
+const { name, web, baseUrl } = Astro.props;
+const roleParts = web.hero.role.split(/(AI Engineering|Software Engineering)/);
+---
+
+<section class="hero" id="inicio" data-tone="dark">
+  <div class="hero-media" aria-hidden="true">
+    <img
+      src={`${baseUrl}assets/plates/monolith-mesh.webp`}
+      alt=""
+      width="1552"
+      height="1148"
+      fetchpriority="high"
+    />
+  </div>
+  <div class="hero-inner container">
+    <div class="hero-copy">
+      <h1>{name}</h1>
+      <p class="hero-role">
+        {roleParts.map((part, index) => (index % 2 === 1 ? <strong>{part}</strong> : part))}
+      </p>
+      <p class="hero-pitch">{web.hero.pitch}</p>
+      <div class="hero-actions">
+        <a class="button button-primary" href="#proyectos">Ver proyectos <ArrowIcon /></a>
+        <a class="button" href={`${baseUrl}${web.contact.cv}`} download>Descargar CV</a>
+        <a class="button" href="#contacto">Contacto</a>
+      </div>
+    </div>
+    <ul class="hero-areas" aria-label="Áreas de trabajo">
+      {web.capabilities.map(({ area, title }) => (
+        <li data-area={area}>
+          <a href={`#capacidad-${area}`}>{title} <ArrowIcon /></a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

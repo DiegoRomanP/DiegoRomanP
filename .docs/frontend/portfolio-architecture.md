@@ -1,30 +1,47 @@
-# Arquitectura Frontend — Portafolio Curatorial (`DiegoRomanP`)
+# Arquitectura frontend del portafolio
 
 ## Fuente única de verdad
-- `data/profile.json` (`readmeShowcase`, `education`, `links`, `projects`) alimenta tanto `README.md` como el sitio estático Astro en `src/pages/index.astro`.
-- `data/github-stats.json` alimenta las cifras públicas, gráficos SVG (`public/assets/github-languages.svg`, `public/assets/github-telemetry-dark.svg`, `public/assets/github-telemetry-light.svg`) y la banda de telemetría del portafolio.
 
-## Mapa de componentes (`src/pages/index.astro`)
-La portada importa `src/styles/exhibition.css` y compone ocho módulos Astro sobre `output: "static"` bajo la base `/DiegoRomanP/`:
+- `data/profile.json`: la clave `web` alimenta la portada y las páginas de caso; `readmeShowcase`, `education` y `links` alimentan `README.md` y parte de la web.
+- `data/github-stats.json`: número de repositorios públicos en Contacto y gráficos SVG de `README.md`.
+- `scripts/check-profile-data.mjs` valida ambos. El único correo permitido es `web.contact.email`.
 
-1. `src/components/ExhibitionHero.astro` (`#inicio`): apertura *Monolito de Galería* con placa local `public/assets/plates/monolith-mesh.png`, masthead, conmutador de tema (`Sistema / Claro / Oscuro`, objetivos táctiles `>= 44×44 px`), `<h1>` único, banda institucional/telemetría y barra de navegación hacia las 4 salas (`#proyectos`, `#plugins`, `#github-stats`, `#formacion`).
-2. `src/components/PillarsBand.astro`: síntesis introductoria (`profile.intro`) y las 3 líneas de trabajo de `readmeShowcase.pillars`.
-3. `src/components/ProjectsGallery.astro` (`#proyectos`): catálogo de los 6 proyectos destacados de `readmeShowcase.featuredProjects` (`Jaqaru Aprende`, `StudyAI`, `Save a Life` con demo en vivo, `LexiTrace`, `Difusión DDPM & SDEdit desde cero`, `Operación Tigre`), filtro por dominio con View Transitions (`Todos`, `IA & RAG`, `Full Stack`, `DL & Gráficos`) y `<details>` con los esquemas locales `lexitrace-flow.svg` / `lexitrace-flow-mobile.svg`.
-4. `src/components/PluginsShowcase.astro` (`#plugins`): ecosistema de 3 proyectos (`LegalHub PE`, `Context IA Obsidian` con enlace a `Release v0.1.0`, `Give me some Credit`).
-5. `src/components/TelemetryRoom.astro` (`#github-stats`): KPIs públicos, tarjeta SVG adaptable a tema (`github-telemetry-dark.svg` / `github-telemetry-light.svg`), gráfico `github-languages.svg` y conteo textual accesible por lenguaje principal.
-6. `src/components/StackMatrix.astro` (`#herramientas`): matriz de tecnologías por dominio renderizada con badges locales CSS (cero peticiones a `img.shields.io` en HTML/CSS).
-7. `src/components/CredentialsRoom.astro` (`#formacion`): formación universitaria en la UNI, cursos clave, idiomas (español nativo, inglés C1 ICPNA) y certificaciones complementarias.
-8. `src/components/SiteFooter.astro`: cierre con CTA a repositorios públicos, enlaces profesionales y revisión de build (`PUBLIC_BUILD_REVISION`).
+## Páginas
 
-## Activos locales y tipografía self-hosted
-- **Tipografías locales (`public/assets/fonts/*.woff2`):** `Inria Serif` (400/700, `latin` y `latin-ext`), `Gothic A1` (400/700, `latin` y `latin-ext`) y `JetBrains Mono` (400–700 variable, `latin` y `latin-ext`), declaradas vía `@font-face` con `font-display: swap` en `src/styles/exhibition.css` y precarga (`rel="preload"`) para los cortes principales en `src/pages/index.astro`.
-- **Placa hero local:** `public/assets/plates/monolith-mesh.png` (`1552×1148`, `fetchpriority="high"`, `decoding="async"`).
-- **Cero dependencias de red en runtime:** sin Google Fonts, sin CDNs, sin `img.shields.io` en el sitio y sin analítica de terceros.
+| Ruta | Origen | JavaScript |
+|---|---|---|
+| `/DiegoRomanP/` | `src/pages/index.astro` | `site.ts` |
+| `/DiegoRomanP/proyectos/{lexitrace,studyai,difusion}/` | `src/pages/proyectos/[slug].astro` | `site.ts`; React solo en LexiTrace y Difusión |
+| `/DiegoRomanP/landing-preview/` | `src/pages/landing-preview.astro` | Ninguno. Maqueta anterior, independiente |
 
-## Animación, accesibilidad y rendimiento
-- **Scroll-driven animations nativas en CSS:** barra de progreso superior (`animation-timeline: scroll(root block)`) y revelado por placa (`[data-reveal]`, `animation-timeline: view(block)`, `animation-range: entry 0% entry 24%`) protegidos con `@supports` y `@media (prefers-reduced-motion: no-preference)`.
-- **Fallback ligero en `src/scripts/site.ts`:** cuando el navegador no soporta `animation-timeline: view()`, usa `IntersectionObserver` + `motion/mini` (`animate`) con cancelación inmediata (`controls.stop()`) si cambia `prefers-reduced-motion: reduce`. Además gestiona el tema persistido en `localStorage` (`diego-profile-theme`) y el filtrado de proyectos con `document.startViewTransition`.
-- **Sin FOUC de tema:** script inline mínimo en `<head>` que sincroniza `document.documentElement.dataset.theme` y `<meta name="color-scheme">` antes del primer pintado.
-- **Aislamiento de layout:** `contain: layout style` en salas fuera del primer viewport para aislar recálculos sin provocar regiones sin pintar en saltos rápidos o impresión.
-- **Contraste WCAG AA (`>= 4.5:1`):** validado en pruebas automatizadas para los tokens claros y oscuros (`--page`, `--surface`, `--surface-alt`, `--ink`, `--muted`, `--quiet`, `--accent-strong`), el CTA primario (`#0d1114` sobre `#a8863a`) y las losetas de sala.
-- **Presupuesto JS first-party:** `~4.0 kB` gzip (`4056 B` gzip medidos por `npm run check:budget`, frente al límite CI de `35 kB` / `35840 B`).
+`src/layouts/BaseLayout.astro` aporta metadatos, Open Graph, tema inicial, cabecera fija, enlace de salto y pie.
+
+## Componentes
+
+- **Portada:** `HomeHero` (`#inicio`) y, en `src/components/home/`, `CaseStudies` (`#proyectos`), `MoreProjects` (`#mas-proyectos`), `Capabilities` (`#capacidades`), `Trajectory` (`#trayectoria`) y `Contact` (`#contacto`).
+- **Casos:** `src/components/case/`, con `CaseHeader`, `CaseBody` (ranura `demo`) y `CaseNav`.
+- **Comunes:** `StickyHeader`, `PageFooter` y `ArrowIcon`.
+- **Islas de React:** `src/islands/RagTraceDemo.tsx` y `DiffusionDemo.tsx`, montadas con `client:visible`. Sus datos están en `src/lib/demo-steps.ts`.
+
+Para añadir un caso:
+
+1. Agregarlo a `web.caseStudies` y a `CASE_STUDY_SLUGS` en `scripts/check-profile-data.mjs`.
+2. Ampliar `CaseStudy["slug"]` en `src/types.ts` y `sizes` en `CaseStudies.astro`.
+3. Añadir sus imágenes en `src/assets/cases/<slug>/` y `public/assets/og/<slug>.png`.
+4. Si lleva demostración, montarla en `[slug].astro` y sumar la página a `INTERACTIVE_PAGES` en `scripts/check-bundle-budget.mjs`.
+5. Actualizar las pruebas que fijan los tres casos (`web-case` y `web-content`).
+
+## Estilos
+
+`fonts.css`, `tokens.css` y `site.css` se cargan en todas las páginas; `home.css`, `case.css` y `demos.css`, donde se usan. `site.css` importa `base.css` dentro de `@layer base`: al compilar, Astro puede enlazar la hoja de la página antes que la del layout, y la capa garantiza que los estilos de página ganen siempre. Hay que revisar los cambios visuales en `npm run preview`, no solo en `npm run dev`.
+
+## Movimiento
+
+- Transiciones entre páginas con `@view-transition`, sin JavaScript. La imagen de cada caso comparte `view-transition-name: case-<slug>` entre portada y caso. Los navegadores sin soporte navegan con normalidad.
+- Revelado al desplazarse con `animation-timeline: view()`; `site.ts` usa `IntersectionObserver` y `motion/mini` como alternativa.
+- Todo está dentro de `prefers-reduced-motion: no-preference`. Si la preferencia cambia durante una reproducción, la demostración se detiene en su estado final. Esto último se verifica a mano en el navegador: no hay prueba automatizada.
+- Sin JavaScript, el menú móvil queda abierto al elegir una sección y se cierra con Escape o al pulsar fuera.
+
+## Presupuesto y verificación
+
+`npm run check:budget` limita el JavaScript gzip por página: 35 kB en general y 100 kB en los casos con isla. Las pruebas que compilan páginas usan un directorio temporal dentro de `node_modules`, porque Astro no puede mover archivos entre sistemas de ficheros distintos.

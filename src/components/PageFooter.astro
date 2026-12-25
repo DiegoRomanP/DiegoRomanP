@@ -1,0 +1,21 @@
+---
+import type { Profile } from "../types";
+
+interface Props {
+  profile: Profile;
+  buildRevision: string;
+}
+
+const { profile, buildRevision } = Astro.props;
+---
+
+<footer class="site-footer" data-tone="dark">
+  <div class="site-footer-inner container">
+    <p>{profile.name} · Lima, Perú</p>
+    <ul aria-label="Enlaces profesionales">
+      <li><a href={profile.links.github}>GitHub</a></li>
+      <li><a href={profile.links.linkedin}>LinkedIn</a></li>
+    </ul>
+    <p>Hecho con Astro · <code>{buildRevision.slice(0, 7)}</code></p>
+  </div>
+</footer>

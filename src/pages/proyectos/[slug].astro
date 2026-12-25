@@ -1,0 +1,56 @@
+---
+import profile from "../../../data/profile.json";
+import CaseBody from "../../components/case/CaseBody.astro";
+import CaseHeader from "../../components/case/CaseHeader.astro";
+import CaseNav from "../../components/case/CaseNav.astro";
+import DiffusionDemo from "../../islands/DiffusionDemo.tsx";
+import RagTraceDemo from "../../islands/RagTraceDemo.tsx";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import type { CaseStudy, WebContent } from "../../types";
+import "../../styles/case.css";
+
+export function getStaticPaths() {
+  const { caseStudies } = profile.web as WebContent;
+  return caseStudies.map((study, index) => ({
+    params: { slug: study.slug },
+    props: { study, next: caseStudies[(index + 1) % caseStudies.length] },
+  }));
+}
+
+interface Props {
+  study: CaseStudy;
+  next: CaseStudy;
+}
+
+const { study, next } = Astro.props;
+const baseUrl = import.meta.env.BASE_URL;
+const areaTitle = profile.web.capabilities.find(({ area }) => area === study.area)!.title;
+const noise = import.meta.glob<{ default: ImageMetadata }>("../../assets/cases/difusion/noise-*.webp", { eager: true });
+const frames = [
+  "Ruido puro, sin ninguna forma",
+  "Ruido con zonas claras apenas perceptibles",
+  "Ruido en el que asoma la silueta de un rostro",
+  "Rostro reconocible bajo mucho ruido",
+  "Rostro casi completo con ruido ligero",
+  "Rostro anime generado, sin ruido",
+].map((alt, index) => ({ src: noise[`../../assets/cases/difusion/noise-${index}.webp`].default.src, alt }));
+---
+
+<BaseLayout
+  title={`${study.name} · Diego Román`}
+  description={`${study.tagline}. Caso de estudio de Diego Román: problema, decisiones, resultado y límites.`}
+  path={`proyectos/${study.slug}/`}
+  ogImage={`assets/og/${study.slug}.png`}
+>
+  <article data-area={study.area}>
+    <CaseHeader study={study} areaTitle={areaTitle} baseUrl={baseUrl} />
+    <CaseBody study={study}>
+      {study.slug === "lexitrace" ? (
+        <RagTraceDemo slot="demo" client:visible />
+      ) : study.slug === "difusion" ? (
+        <DiffusionDemo slot="demo" client:visible frames={frames} />
+      ) : null}
+    </CaseBody>
+  </article>
+  <CaseNav next={next} baseUrl={baseUrl} />
+</BaseLayout>

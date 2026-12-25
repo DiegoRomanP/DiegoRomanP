@@ -422,5 +422,225 @@
         ]
       }
     ]
+  },
+  "web": {
+    "hero": {
+      "role": "Estudiante de Ciencia de la Computación en la UNI, enfocado en AI Engineering y Software Engineering",
+      "pitch": "Construyo software con IA, del modelo al producto."
+    },
+    "caseStudies": [
+      {
+        "slug": "lexitrace",
+        "name": "LexiTrace",
+        "area": "rag",
+        "tagline": "Preguntas a documentos legales con respuestas que muestran su fuente",
+        "problem": "Un modelo de lenguaje puede responder con seguridad y sin fuente. Al investigar documentos legales, una cita inventada invalida todo el trabajo.",
+        "solution": "Construí una aplicación que indexa PDF por página, busca los fragmentos relevantes y responde citando documento, página y fragmento. Si la evidencia no alcanza, lo dice y no consulta al modelo.",
+        "result": "Un MVP local completo: carga de PDF, consulta de hasta 20 documentos a la vez y un panel para revisar cada fuente.",
+        "decisions": [
+          {
+            "title": "Abstenerse antes que adivinar",
+            "reason": "El modelo no se invoca cuando ningún fragmento supera el umbral de relevancia."
+          },
+          {
+            "title": "Citas construidas por el sistema",
+            "reason": "Los datos de cada fuente salen de los fragmentos recuperados, no del texto que escribe el modelo."
+          },
+          {
+            "title": "Metadatos y vectores separados",
+            "reason": "SQLite guarda los documentos y Qdrant los vectores, conectados por puertos para poder cambiar cada pieza."
+          }
+        ],
+        "limits": "Una cita demuestra de dónde salió el texto, no que sea jurídicamente correcto. No ofrece asesoría legal ni está desplegado en producción.",
+        "team": null,
+        "stack": ["FastAPI", "Qdrant", "SQLite", "React", "TypeScript", "Docker"],
+        "repoUrl": "https://github.com/DiegoRomanP/lexitrace-legal-evidence-rag",
+        "image": {
+          "src": "lexitrace/workspace.png",
+          "alt": "LexiTrace con la biblioteca de documentos, una respuesta y el panel de fuentes, con datos sintéticos"
+        }
+      },
+      {
+        "slug": "studyai",
+        "name": "StudyAI",
+        "area": "full",
+        "tagline": "Convierte tus apuntes en un plan de estudio que se adapta a tus resultados",
+        "problem": "Tener los apuntes no dice qué estudiar primero, cuándo repasarlo ni qué se está olvidando.",
+        "solution": "Desarrollé una aplicación full stack que analiza documentos PDF o Markdown, prioriza los temas, los reparte en sesiones y genera material, tarjetas y preguntas con IA.",
+        "result": "El recorrido completo funciona sin claves en modo demo y, al instalar los extras y conectar un proveedor, usa inferencia real y RAG semántico sin cambiar el código.",
+        "decisions": [
+          {
+            "title": "Pocas llamadas al modelo",
+            "reason": "Un plan cuesta 2 + N llamadas, donde N son las sesiones. Si algo falla, se retoma desde el último paso guardado."
+          },
+          {
+            "title": "La adaptación no usa IA",
+            "reason": "Los repasos se calculan con reglas deterministas y SM-2: es más barato y se puede auditar."
+          },
+          {
+            "title": "Seguridad desde el diseño",
+            "reason": "Las claves se guardan cifradas y las URL de los proveedores se validan contra SSRF."
+          }
+        ],
+        "limits": "Funciona en local. En modo demo, el material de estudio es contenido simulado.",
+        "team": null,
+        "stack": ["Python", "FastAPI", "SQLAlchemy", "React", "TypeScript", "ChromaDB"],
+        "repoUrl": "https://github.com/DiegoRomanP/StudyAI",
+        "image": {
+          "src": "studyai/inicio.png",
+          "alt": "Pantalla de inicio de StudyAI con la sesión de estudio del día"
+        }
+      },
+      {
+        "slug": "difusion",
+        "name": "Difusión desde cero",
+        "area": "dl",
+        "tagline": "Un modelo que aprende a convertir ruido en imágenes",
+        "problem": "Usar un generador de imágenes ya entrenado no enseña cómo aprende. Queríamos entrenar uno, medirlo y poder explicarlo.",
+        "solution": "Entrenamos desde cero un modelo de difusión DDPM en PyTorch que genera rostros anime de 64×64 y añadimos SDEdit para transformar una imagen en otra.",
+        "result": "87 274 pasos en una RTX 4070 Ti, con FID 10.10 y KID 0.0039 sobre 4 152 imágenes de test.",
+        "decisions": [
+          {
+            "title": "Datos sin copias entre particiones",
+            "reason": "Eliminamos duplicados y agrupamos imágenes casi iguales para que la prueba no incluya copias del entrenamiento."
+          },
+          {
+            "title": "Pesos promediados para generar",
+            "reason": "La media móvil de los pesos da muestras más estables que los pesos del último paso."
+          },
+          {
+            "title": "La prueba se usa una sola vez",
+            "reason": "Las decisiones se tomaron con validación; el conjunto de test se reservó para la medida final."
+          }
+        ],
+        "limits": "Hay una sola corrida con una semilla y FID se diseñó con fotos naturales, así que en anime la medida es orientativa.",
+        "team": "Proyecto académico desarrollado en equipo",
+        "stack": ["PyTorch", "Diffusers", "DDPM/DDIM", "SDEdit", "Python"],
+        "repoUrl": "https://github.com/DiegoRomanP/Difusion-Y-SDEdit",
+        "image": {
+          "src": "difusion/muestras.png",
+          "alt": "Cuadrícula de rostros anime generados por el modelo a partir de ruido"
+        }
+      }
+    ],
+    "moreProjects": [
+      {
+        "name": "What-AI-Do",
+        "area": "auto",
+        "summary": "Servidor MCP local que registra lo que hacen los agentes de código y lo muestra como una línea de tiempo.",
+        "url": "https://github.com/DiegoRomanP/What-AI-Do"
+      },
+      {
+        "name": "Save a Life",
+        "area": "full",
+        "summary": "Plataforma que coordina hospitales y donantes voluntarios de Lima. Prototipo académico con datos sintéticos.",
+        "url": "https://github.com/DiegoRomanP/Safe-a-Life",
+        "liveUrl": "https://safe-a-life-frontend.vercel.app",
+        "team": "En equipo"
+      },
+      {
+        "name": "Jaqaru Aprende",
+        "area": "full",
+        "summary": "Aplicación que funciona sin conexión para enseñar y preservar el idioma jaqaru.",
+        "url": "https://github.com/DiegoRomanP/Jaqaru-Education-System"
+      },
+      {
+        "name": "Context IA Obsidian",
+        "area": "auto",
+        "summary": "Plugin publicado para resumir notas, investigar con fuentes y generar imágenes dentro de Obsidian.",
+        "url": "https://github.com/DiegoRomanP/context-ia-obsidian"
+      },
+      {
+        "name": "LegalHub PE",
+        "area": "auto",
+        "summary": "Colección de plugins y skills de Claude Code orientados al derecho peruano.",
+        "url": "https://github.com/DiegoRomanP/legalhub-pe"
+      },
+      {
+        "name": "Give me some Credit",
+        "area": "dl",
+        "summary": "Predicción de riesgo crediticio con XGBoost, servida con una API y una interfaz web.",
+        "url": "https://github.com/DiegoRomanP/Give-me-some-Credit"
+      },
+      {
+        "name": "Operación Tigre",
+        "area": "full",
+        "summary": "Videojuego 3D y 2D en Python con shaders propios en OpenGL.",
+        "url": "https://github.com/DiegoRomanP/Game-Jam-3Personas-hacen-un-Tigre",
+        "team": "En equipo"
+      }
+    ],
+    "capabilities": [
+      {
+        "area": "rag",
+        "title": "RAG y búsqueda semántica",
+        "summary": "Preparo documentos, embeddings y búsqueda vectorial para que las respuestas se puedan comprobar.",
+        "evidence": [
+          { "label": "LexiTrace", "href": "proyectos/lexitrace/" },
+          { "label": "StudyAI", "href": "proyectos/studyai/" }
+        ]
+      },
+      {
+        "area": "dl",
+        "title": "Machine learning y deep learning",
+        "summary": "Preparo datos, entreno modelos y explico sus métricas junto con sus límites.",
+        "evidence": [
+          { "label": "Difusión desde cero", "href": "proyectos/difusion/" },
+          { "label": "Give me some Credit", "href": "https://github.com/DiegoRomanP/Give-me-some-Credit" }
+        ]
+      },
+      {
+        "area": "auto",
+        "title": "Automatización y herramientas para agentes",
+        "summary": "Creo servidores MCP, plugins y skills que integran la IA en el trabajo diario.",
+        "evidence": [
+          { "label": "What-AI-Do", "href": "https://github.com/DiegoRomanP/What-AI-Do" },
+          { "label": "Context IA Obsidian", "href": "https://github.com/DiegoRomanP/context-ia-obsidian" }
+        ]
+      },
+      {
+        "area": "full",
+        "title": "Software full stack",
+        "summary": "Desarrollo la API, los datos y la interfaz, con pruebas automatizadas y Docker.",
+        "evidence": [
+          { "label": "StudyAI", "href": "proyectos/studyai/" },
+          { "label": "Save a Life", "href": "https://github.com/DiegoRomanP/Safe-a-Life" }
+        ]
+      }
+    ],
+    "practice": [
+      {
+        "title": "Plataforma web en equipo",
+        "period": "2026",
+        "summary": "Save a Life: desarrollo full stack con contrato OpenAPI, integración continua y una demo pública.",
+        "href": "https://github.com/DiegoRomanP/Safe-a-Life"
+      },
+      {
+        "title": "Entrenamiento de un modelo generativo en equipo",
+        "period": "2026",
+        "summary": "Difusión desde cero: preparación de datos, entrenamiento en GPU y evaluación con FID y KID.",
+        "href": "https://github.com/DiegoRomanP/Difusion-Y-SDEdit"
+      },
+      {
+        "title": "Plugin de código abierto publicado",
+        "period": "2026",
+        "summary": "Context IA Obsidian: versión 0.1.0 con integración continua y análisis de seguridad.",
+        "href": "https://github.com/DiegoRomanP/context-ia-obsidian/releases/tag/v0.1.0"
+      }
+    ],
+    "certificates": [
+      { "name": "Diplomado en Ciencia de Datos Avanzada", "issuer": "Data Mining Consulting", "period": "2025", "tier": "main" },
+      { "name": "AI Foundations Associate", "issuer": "Oracle University", "period": "2025", "tier": "main" },
+      { "name": "Claude Code in Action", "issuer": "Anthropic", "period": "2026", "tier": "main" },
+      { "name": "Claude Code 101", "issuer": "Anthropic", "period": "2026", "tier": "main" },
+      { "name": "AWS Concepts", "issuer": "DataCamp", "period": "2026", "tier": "main" },
+      { "name": "AWS Cloud Technology and Services Concepts", "issuer": "DataCamp", "period": "2026", "tier": "main" },
+      { "name": "Fundamentos de Azure", "issuer": "Código Facilito", "period": "2026", "tier": "secondary" },
+      { "name": "Introducción a DevOps", "issuer": "Código Facilito", "period": "2026", "tier": "secondary" }
+    ],
+    "contact": {
+      "email": "diego.roman.1234.dr@gmail.com",
+      "cv": "assets/cv-diego-roman.pdf"
+    }
   }
 }
