@@ -4,6 +4,7 @@ import html
 import json
 from pathlib import Path
 import re
+import shutil
 import subprocess
 import unittest
 from urllib.parse import unquote, urlsplit
@@ -20,6 +21,7 @@ CSS_PATHS = [ROOT / "src" / "styles" / f"{name}.css" for name in ("fonts", "toke
 SCRIPT_PATH = ROOT / "src" / "scripts" / "site.ts"
 DIST_PATH = ROOT / "dist"
 BASE_PATH = "/DiegoRomanP/"
+PUBLIC_CV = "assets/cv-diego-roman.pdf"
 PROJECT_IDS = ("lexitrace", "studyai", "contextia", "give-me-some-credit")
 HTML_URI_ATTRIBUTES = {"href", "src", "srcset", "action", "formaction", "poster", "xlink:href"}
 
@@ -527,12 +529,27 @@ class ProfileReadmeTests(unittest.TestCase):
         for path in DIST_PATH.rglob("*") if DIST_PATH.exists() else ():
             if path.is_file():
                 with self.subTest(built_file=path.relative_to(DIST_PATH)):
-                    self.assertNotIn(path.suffix.lower(), private_document_extensions)
+                    if path.relative_to(DIST_PATH).as_posix() != PUBLIC_CV:
+                        self.assertNotIn(path.suffix.lower(), private_document_extensions)
                     self.assertNotIn("main_fullstack_ia", path.name)
                     self.assertNotIn(".opencode", path.parts)
                     self.assertNotIn(".serena", path.parts)
                     self.assertNotIn(".playwright-mcp", path.parts)
                     self.assertNotIn("live-site-net.txt", path.name)
+
+    def test_the_linked_cv_is_published(self):
+        self.assertEqual(self.profile["web"]["contact"]["cv"], PUBLIC_CV)
+        self.assertIn(f"{BASE_PATH}{PUBLIC_CV}", self.page.links)
+        self.assertTrue((DIST_PATH / PUBLIC_CV).is_file())
+
+    @unittest.skipUnless(shutil.which("pdftotext"), "pdftotext no está instalado")
+    def test_the_public_cv_has_no_phone_number(self):
+        content = "".join(
+            subprocess.run(command, check=True, capture_output=True, text=True).stdout
+            for command in (["pdftotext", ROOT / "public" / PUBLIC_CV, "-"], ["pdfinfo", ROOT / "public" / PUBLIC_CV])
+        )
+        self.assertIn(self.profile["web"]["contact"]["email"], content)
+        self.assertNotRegex(content, r"(?<!\d)9\d{2}[\s-]?\d{3}[\s-]?\d{3}(?!\d)")
 
     @staticmethod
     def _is_ignored(path):
