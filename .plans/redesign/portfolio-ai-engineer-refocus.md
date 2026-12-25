@@ -93,9 +93,9 @@ F0, F1, F2, F4, F5 y F6 son **bloqueantes**. F3A, F3B y F3C son **paralelas**: n
 
 **Skill:** `superpowers:using-git-worktrees`
 
-- [ ] Crear la rama y el worktree desde `main`. No tocar el cambio local de `.pi/settings.json`.
-- [ ] `npm ci && npm run check && npm run build && npm test && npm run check:budget`. Esperado: todo en 0. Si algo falla, parar y avisar.
-- [ ] Commit de este plan: `docs: add AI engineer refocus plan`.
+- [x] Crear la rama y el worktree desde `main`. No tocar el cambio local de `.pi/settings.json`.
+- [x] `npm ci && npm run check && npm run build && npm test && npm run check:budget`. Esperado: todo en 0. Si algo falla, parar y avisar.
+- [x] Commit de este plan: `docs: add AI engineer refocus plan`.
 
 ## Fase 1 — Datos y herramientas (bloqueante)
 
@@ -129,7 +129,7 @@ type WebContent = {
 };
 ```
 
-- [ ] Escribir pruebas que fallen:
+- [x] Escribir pruebas que fallen:
   - los slugs son exactamente `["lexitrace", "studyai", "difusion"]`;
   - hay 4 capacidades, una por área, cada una con al menos una evidencia;
   - los 6 certificados principales coinciden con la lista de este plan;
@@ -137,11 +137,11 @@ type WebContent = {
   - se rechaza una `repoUrl` fuera de `github.com/DiegoRomanP/`;
   - se rechaza cualquier clave `phone` y cualquier `email` fuera de `web.contact`;
   - `contact.cv` es exactamente `assets/cv-diego-roman.pdf`.
-- [ ] `node --test tests/web-content.test.mjs`. Esperado: FAIL.
-- [ ] Implementar el validador. La regla que prohíbe datos sensibles sigue activa; la única excepción es `web.contact.email`.
-- [ ] Redactar el contenido en primera persona, usando solo hechos de los README públicos. Métricas permitidas en Difusión: `87 274 pasos`, `FID 10.10`, `KID 0.0039`, `4 152 imágenes de test`.
-- [ ] `npm run check` y la prueba. Esperado: PASS, con `README.md` sin cambios.
-- [ ] Commit: `feat: add web content model for case studies and contact`.
+- [x] `node --test tests/web-content.test.mjs`. Esperado: FAIL.
+- [x] Implementar el validador. La regla que prohíbe datos sensibles sigue activa; la única excepción es `web.contact.email`.
+- [x] Redactar el contenido en primera persona, usando solo hechos de los README públicos. Métricas permitidas en Difusión: `87 274 pasos`, `FID 10.10`, `KID 0.0039`, `4 152 imágenes de test`.
+- [x] `npm run check` y la prueba. Esperado: PASS, con `README.md` sin cambios.
+- [x] Commit: `feat: add web content model for case studies and contact`.
 
 ### Tarea 2: React y presupuesto por página
 
@@ -151,11 +151,11 @@ type WebContent = {
 
 **Produce:** `collectPageScripts(html: string, distDir: string): Promise<string[]>`, que sigue `<script src>`, `component-url`, `renderer-url` y los `import` estáticos; y `budgetFor(pagePath: string): number`.
 
-- [ ] Prueba que falle: `budgetFor("index.html")` es `35 * 1024`; `budgetFor("proyectos/lexitrace/index.html")` y `budgetFor("proyectos/difusion/index.html")` son `100 * 1024`; un script importado desde dos módulos cuenta una sola vez.
-- [ ] Actualizar Astro a `^7.4.9` y añadir `@astrojs/react`, `react`, `react-dom` y sus tipos. `oxc-transform-react` debe quedar en `>=0.145.0 <0.157.0`, el rango que exige la integración.
-- [ ] Implementar el presupuesto por página y ejecutar las cuatro verificaciones. Esperado: 0, y la portada sin React.
-- [ ] `npm audit`: comparar con `MAINTENANCE.md` y documentar diferencias.
-- [ ] Commits: `build: upgrade Astro and add React integration` y `ci: enforce JavaScript budget per page`.
+- [x] Prueba que falle: `budgetFor("index.html")` es `35 * 1024`; `budgetFor("proyectos/lexitrace/index.html")` y `budgetFor("proyectos/difusion/index.html")` son `100 * 1024`; un script importado desde dos módulos cuenta una sola vez.
+- [x] Actualizar Astro a `^7.4.9` y añadir `@astrojs/react`, `react`, `react-dom` y sus tipos. `oxc-transform-react` debe quedar en `>=0.145.0 <0.157.0`, el rango que exige la integración.
+- [x] Implementar el presupuesto por página y ejecutar las cuatro verificaciones. Esperado: 0, y la portada sin React.
+- [x] `npm audit`: comparar con `MAINTENANCE.md` y documentar diferencias.
+- [x] Commits: `build: upgrade Astro and add React integration` y `ci: enforce JavaScript budget per page`.
 
 ## Fase 2 — Base visual (bloqueante)
 
@@ -163,18 +163,18 @@ type WebContent = {
 
 **Skills:** `modern-web-guidance`, `frontend-ui-engineering`, `impeccable`
 
-**Archivos:** crear `src/layouts/BaseLayout.astro`, `src/components/StickyHeader.astro`, `src/components/HomeHero.astro`, `src/styles/tokens.css`, `src/styles/base.css`; crear `public/assets/plates/monolith-mesh.webp`; modificar `src/components/SiteFooter.astro`; crear `tests/web-layout.test.mjs`.
+**Archivos:** crear `src/layouts/BaseLayout.astro`, `src/components/StickyHeader.astro`, `src/components/HomeHero.astro`, `src/styles/tokens.css`, `src/styles/base.css`; crear `public/assets/plates/monolith-mesh.webp`; crear `src/components/PageFooter.astro` (sustituye a `SiteFooter`, que la portada actual usa hasta la Fase 4), `src/styles/fonts.css` y `tests/web-layout.test.mjs`.
 
 **Produce:**
 - `BaseLayout` con props `{ title: string; description: string; path: string; ogImage?: string }`: `<head>`, fuentes, tema sin parpadeo, enlace de salto, cabecera y pie.
 - Clase `.container` con los tokens `--container` y `--gutter`, y los cuatro tokens de área.
 
-- [ ] Pruebas que fallen: los 8 colores de área cumplen ≥ 4.5:1 sobre las superficies de su tema; `--container` es `1520px`; las secciones con ancla tienen `scroll-margin-top`; `BaseLayout` incluye las etiquetas Open Graph.
-- [ ] Implementar. La imagen principal se funde con el fondo en sus cuatro lados mediante `mask-image`, sin bordes visibles. Cabecera `position: sticky` con enlaces a secciones; en móvil, menú con `<details>` utilizable sin JS.
-- [ ] Botones de la portada: `Ver proyectos`, `Descargar CV`, `Contacto`.
-- [ ] Medir con Playwright las métricas 1 y 3.
+- [x] Pruebas que fallen: los 8 colores de área cumplen ≥ 4.5:1 sobre las superficies de su tema; `--container` es `1520px`; las secciones con ancla tienen `scroll-margin-top`; `BaseLayout` incluye las etiquetas Open Graph.
+- [x] Implementar. La imagen principal se funde con el fondo en sus cuatro lados mediante `mask-image`, sin bordes visibles. Cabecera `position: sticky` con enlaces a secciones; en móvil, menú con `popover` nativo utilizable sin JS (sustituye a `<details>`: se cierra con Escape y al pulsar fuera).
+- [x] Botones de la portada: `Ver proyectos`, `Descargar CV`, `Contacto`.
+- [x] Medir con Playwright las métricas 1 y 3.
 - [ ] Capturas a 390 y 1440 px en ambos temas y **parada para el visto bueno visual de Diego** antes de la Fase 3.
-- [ ] Commits: `feat: add shared layout grid and area color tokens` y `feat: add role-focused hero and sticky header`.
+- [x] Commits: `feat: add shared layout grid and area color tokens` y `feat: add role-focused hero and sticky header`.
 
 ## Fase 3 — Contenido (tres pistas paralelas)
 
@@ -234,7 +234,7 @@ type WebContent = {
 
 **Skills:** `modern-web-guidance`, `code-simplification`
 
-**Archivos:** modificar `src/pages/index.astro`, `src/pages/proyectos/[slug].astro`, `src/scripts/site.ts`, `src/styles/base.css`, `tests/profile.test.mjs`, `tests/test_profile.py`; eliminar `ExhibitionHero`, `PillarsBand`, `ProjectsGallery`, `PluginsShowcase`, `TelemetryRoom`, `StackMatrix`, `CredentialsRoom` y `src/styles/exhibition.css`.
+**Archivos:** modificar `src/pages/index.astro`, `src/pages/proyectos/[slug].astro`, `src/scripts/site.ts`, `src/styles/base.css`, `tests/profile.test.mjs`, `tests/test_profile.py`; eliminar `ExhibitionHero`, `PillarsBand`, `ProjectsGallery`, `PluginsShowcase`, `TelemetryRoom`, `StackMatrix`, `CredentialsRoom`, `SiteFooter` y `src/styles/exhibition.css`.
 
 - [ ] Fusionar las tres pistas y montar la portada y las demostraciones con `client:visible`.
 - [ ] Añadir las transiciones entre páginas dentro de `@media (prefers-reduced-motion: no-preference)`; duración de 250 a 400 ms.
