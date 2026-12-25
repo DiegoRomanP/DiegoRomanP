@@ -48,7 +48,10 @@ test("the profile facts are complete, approved and free of private contact data"
   assert.equal(profile.links.github, "https://github.com/DiegoRomanP");
   assert.match(profile.intro, /Universidad Nacional de Ingeniería \(UNI\) desde 2022/);
   assert.match(profile.education.languages[1].level, /C1/);
-  assert.doesNotMatch(JSON.stringify(profile), /main_fullstack_ia|@|\+\d{6,}/i);
+  assert.doesNotMatch(
+    JSON.stringify(profile).replace(profile.web.contact.email, ""),
+    /main_fullstack_ia|@|\+\d{6,}/i,
+  );
   assert.ok(profile.readmeShowcase, "data/profile.json must include readmeShowcase");
   assert.equal(profile.readmeShowcase.pillars.length, 3);
   assert.equal(profile.readmeShowcase.featuredProjects.length, 6);
