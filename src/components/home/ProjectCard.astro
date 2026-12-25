@@ -1,0 +1,45 @@
+---
+import type { ImageMetadata } from "astro";
+import { Image } from "astro:assets";
+import type { Area } from "../../types";
+import Disclosure from "../Disclosure.astro";
+import TechStack from "../TechStack.astro";
+import "../../styles/cards.css";
+
+interface Props {
+  name: string;
+  area: Area;
+  tagline: string;
+  stack: string[];
+  team: boolean;
+  file: ImageMetadata;
+  alt: string;
+  sizes: string;
+  transitionName?: string;
+}
+
+const { name, area, tagline, stack, team, file, alt, sizes, transitionName } = Astro.props;
+const widths = [...[400, 640, 960, 1200].filter((width) => width < file.width), file.width];
+---
+
+<article class="card" data-area={area} data-reveal>
+  <div class="card-media">
+    <Image
+      src={file}
+      alt={alt}
+      widths={widths}
+      sizes={sizes}
+      style={transitionName && `view-transition-name: ${transitionName}`}
+    />
+  </div>
+  <div class="card-body">
+    <div class="card-head">
+      <h3>{name}</h3>
+      {team && <span class="team">En equipo</span>}
+    </div>
+    <p class="card-tagline">{tagline}</p>
+    <TechStack items={stack} label={`Tecnologías de ${name}`} />
+    <div class="card-links"><slot name="links" /></div>
+    <Disclosure label="Cómo funciona" context={name}><slot /></Disclosure>
+  </div>
+</article>

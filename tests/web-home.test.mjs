@@ -13,11 +13,11 @@ let server;
 const linksIn = (markup) => [...markup.matchAll(/<a\b[^>]*\bhref="([^"]*)"/g)].map(([, href]) => href);
 const blocks = (markup, tag) => markup.match(new RegExp(`<${tag}\\b[\\s\\S]*?</${tag}>`, "g")) ?? [];
 const textOf = (markup) => markup.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
-const blockWith = (markup, tag, text) => {
-  const match = blocks(markup, tag).find((block) => textOf(block).includes(text));
-  assert.ok(match, `${text} must be rendered`);
-  return match;
-};
+const outsideDetails = (markup) => markup.replace(/<details\b[\s\S]*?<\/details>/g, "");
+const projectCards = () => [
+  ...blocks(html.CaseStudies, "article").map((card, index) => ({ card, project: web.caseStudies[index] })),
+  ...blocks(html.MoreProjects, "article").map((card, index) => ({ card, project: web.moreProjects[index] })),
+];
 
 before(async () => {
   const config = await getViteConfig({ logLevel: "silent" }, { logLevel: "silent" })({ mode: "test", command: "serve" });
@@ -61,16 +61,61 @@ test("the three case studies link to their page and repository and show a sized 
 });
 
 test("the seven additional projects link to their repository and available demos", () => {
-  const items = blocks(html.MoreProjects, "li");
-  assert.equal(items.length, 7);
+  const cards = blocks(html.MoreProjects, "article");
+  assert.equal(cards.length, 7);
   web.moreProjects.forEach(({ url, liveUrl }, index) => {
-    assert.deepEqual(linksIn(items[index]), liveUrl ? [url, liveUrl] : [url]);
+    assert.deepEqual(linksIn(cards[index]), liveUrl ? [url, liveUrl] : [url]);
   });
 });
 
-test("team projects say so", () => {
-  assert.match(textOf(blockWith(html.CaseStudies, "article", "Difusión desde cero")), /en equipo/i);
-  assert.match(textOf(blockWith(html.MoreProjects, "li", "Save a Life")), /en equipo/i);
+test("every project card shows its name, image, tagline, stack and links while closed", () => {
+  const cards = projectCards();
+  assert.equal(cards.length, 10);
+  for (const { card, project } of cards) {
+    const visible = outsideDetails(card);
+    assert.match(card, new RegExp(`^<article\\b[^>]*\\bdata-area="${project.area}"[^>]*\\bdata-reveal`), project.name);
+    assert.equal(textOf(blocks(visible, "h3")[0]), project.name);
+    assert.ok(textOf(visible).includes(project.tagline), project.tagline);
+
+    const [img] = visible.match(/<img\b[^>]*>/);
+    assert.ok(img.includes(`alt="${project.image.alt}"`), project.name);
+    for (const attribute of [/\bwidth="\d+"/, /\bheight="\d+"/, /\bsrcset="[^"]+"/, /\bsizes="[^"]+"/]) {
+      assert.match(img, attribute, project.name);
+    }
+
+    const [stack] = visible.match(/<ul\b[^>]*class="tech-stack"[\s\S]*?<\/ul>/);
+    assert.deepEqual(blocks(stack, "li").map(textOf), project.stack);
+
+    assert.deepEqual(linksIn(visible), linksIn(card));
+    for (const [link] of visible.matchAll(/<a\b[^>]*>/g)) {
+      assert.match(link, new RegExp(`aria-label="[^"]*${project.name}`));
+    }
+  }
+});
+
+test("every project card explains itself in a closed native disclosure named after the project", () => {
+  for (const { card, project } of projectCards()) {
+    const details = blocks(card, "details");
+    assert.equal(details.length, 1, project.name);
+    assert.doesNotMatch(details[0], /^<details\b[^>]*\sopen\b/);
+    assert.doesNotMatch(card, /<(script|button)\b|\shidden\b/);
+
+    const [summary] = blocks(details[0], "summary");
+    assert.doesNotMatch(summary, /<h\d/);
+    assert.match(textOf(summary), /^Cómo funciona/);
+    assert.ok(textOf(summary).includes(project.name));
+
+    const explanations = project.summary ? [project.summary] : [project.problem, project.solution, project.result];
+    for (const explanation of explanations) {
+      assert.ok(textOf(details[0]).includes(explanation), explanation);
+      assert.ok(!textOf(outsideDetails(card)).includes(explanation), explanation);
+    }
+  }
+});
+
+test("team projects, and only those, say so while closed", () => {
+  const team = projectCards().filter(({ card }) => textOf(outsideDetails(card)).includes("En equipo"));
+  assert.deepEqual(team.map(({ project }) => project.name), ["Difusión desde cero", "Save a Life", "Operación Tigre"]);
 });
 
 test("each capability has an anchor and links to its evidence", () => {
