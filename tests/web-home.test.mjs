@@ -102,7 +102,7 @@ test("every project card explains itself in a closed native disclosure named aft
 
     const [summary] = blocks(details[0], "summary");
     assert.doesNotMatch(summary, /<h\d/);
-    assert.match(textOf(summary), /^Cómo funciona/);
+    assert.match(textOf(summary), /^Detalles/);
     assert.ok(textOf(summary).includes(project.name));
 
     const explanations = project.summary ? [project.summary] : [project.problem, project.solution, project.result];

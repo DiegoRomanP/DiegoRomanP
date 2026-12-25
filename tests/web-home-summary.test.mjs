@@ -53,7 +53,7 @@ test("each capability shows its stack and evidence and folds its summary", () =>
     assert.ok(!textOf(visible).includes(summary), title);
     assert.equal(details.length, 1);
     assert.ok(textOf(details[0]).includes(summary), title);
-    assert.equal(summaryOf(details[0]), `Qué hago: ${title}`);
+    assert.equal(summaryOf(details[0]), `Detalles: ${title}`);
   });
 });
 
@@ -66,7 +66,7 @@ test("education and experience titles stay visible while their detail is folded"
   web.practice.forEach(({ title, period, summary }, index) => {
     assert.ok(visible.includes(`${period} ${title}`), title);
     assert.ok(!visible.includes(summary), title);
-    assert.equal(summaryOf(details[index]), `Detalle: ${title}`);
+    assert.equal(summaryOf(details[index]), `Detalles: ${title}`);
     assert.ok(textOf(details[index]).includes(summary), title);
   });
 });

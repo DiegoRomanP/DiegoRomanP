@@ -16,7 +16,7 @@ const isExternal = (href: string) => href.startsWith("https://");
 
 <section class="home-section" id="capacidades" data-tone="dark">
   <div class="container">
-    <h2 class="home-title">Lo que sé hacer</h2>
+    <h2 class="home-title">Capacidades</h2>
     <div class="capabilities">
       {web.capabilities.map(({ area, title, summary, stack, evidence }) => (
         <article class="capability" id={`capacidad-${area}`} data-area={area} data-reveal>
@@ -31,7 +31,7 @@ const isExternal = (href: string) => href.startsWith("https://");
               </li>
             ))}
           </ul>
-          <Disclosure label="Qué hago" context={title}>
+          <Disclosure label="Detalles" context={title}>
             <p>{summary}</p>
           </Disclosure>
         </article>

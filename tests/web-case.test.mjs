@@ -143,3 +143,13 @@ test("page styles win over base styles whatever the stylesheet order", async () 
   const css = await readFile(join(outDir, "_astro", files[0]), "utf8");
   assert.ok(css.indexOf("@layer base{") !== -1 && css.indexOf("@layer base{") < css.indexOf(".button{"));
 });
+
+test("the compiled scroll animations keep a duration", async () => {
+  const [file] = (await readdir(join(outDir, "_astro"))).filter((name) => name.startsWith("BaseLayout") && name.endsWith(".css"));
+  const css = await readFile(join(outDir, "_astro", file), "utf8");
+  const [, rule] = css.match(/\[data-reveal\]\{([^}]*)\}/);
+  assert.match(rule, /reveal/);
+  assert.match(rule, /leave/);
+  assert.doesNotMatch(rule, /(?<![\d.])0s,0s;animation-timing|animation-duration:0s/);
+  assert.doesNotMatch(css, /animation:[^;}]*(?:view|scroll)\(/);
+});

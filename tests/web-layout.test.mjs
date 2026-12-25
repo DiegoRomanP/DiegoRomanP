@@ -84,7 +84,7 @@ test("page transitions last 250 to 400 ms", () => {
 test("scroll motion covers entry and exit and spares open cards", () => {
   const [outside, motion] = base.split("@media (prefers-reduced-motion: no-preference)");
   const supported = motion.slice(motion.indexOf("@supports ((animation-timeline: view())"));
-  assert.match(supported, /\[data-reveal\]\s*\{[^}]*animation:\s*reveal linear backwards,\s*leave linear forwards;[^}]*animation-timeline:\s*view\(block\);[^}]*animation-range:\s*entry 0% entry 60%,\s*exit 50% exit 100%;/);
+  assert.match(supported, /\[data-reveal\]\s*\{[^}]*animation:\s*reveal 1ms linear backwards,\s*leave 1ms linear forwards;[^}]*animation-timeline:\s*view\(block\);[^}]*animation-range:\s*entry 0% entry 60%,\s*exit 50% exit 100%;/);
   assert.match(supported, /\[data-reveal\]:has\(details\[open\]\)\s*\{[^}]*animation-name:\s*reveal, none;/);
   assert.match(motion, /@keyframes reveal\s*\{\s*from\s*\{\s*opacity:\s*0;\s*transform:\s*translateY\(3rem\);/);
   assert.match(motion, /@keyframes leave\s*\{\s*to\s*\{\s*opacity:\s*0\.25;\s*transform:\s*translateY\(-2rem\);/);
@@ -98,4 +98,8 @@ test("disclosures animate their height only for people who accept motion", async
   assert.match(motion, /\.disclosure\[open\]::details-content\s*\{[^}]*block-size:\s*auto;/);
   assert.doesNotMatch(outside, /details-content|interpolate-size/);
   assert.doesNotMatch(await read("src/styles/disclosure.css"), /transition|animation/);
+});
+
+test("card images zoom inside their frame without creating a scroll container", async () => {
+  assert.match(await read("src/styles/cards.css"), /\.card-media\s*\{[^}]*overflow:\s*clip;/);
 });

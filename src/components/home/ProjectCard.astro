@@ -40,6 +40,6 @@ const widths = [...[400, 640, 960, 1200].filter((width) => width < file.width), 
     <p class="card-tagline">{tagline}</p>
     <TechStack items={stack} label={`Tecnologías de ${name}`} />
     <div class="card-links"><slot name="links" /></div>
-    <Disclosure label="Cómo funciona" context={name}><slot /></Disclosure>
+    <Disclosure label="Detalles" context={name}><slot /></Disclosure>
   </div>
 </article>

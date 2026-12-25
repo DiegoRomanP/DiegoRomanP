@@ -46,7 +46,7 @@ Petición de Diego: «el stack siempre muestra y si puedes también sus iconos c
 │ LexiTrace            │ │ Difusión     │
 │ Respuestas con fuente│ │ [PyTorch]    │
 │ [FastAPI] [Qdrant]…  │ │ En equipo    │
-│ ▸ Cómo funciona      │ │ ▸            │
+│ ▸ Detalles           │ │ ▸            │
 └──────────────────────┘ └──────────────┘
 ```
 
@@ -176,7 +176,7 @@ Cada pista carga `frontend-ui-engineering` y `test-driven-development`. Las tres
 **Archivos:** crear `src/components/home/ProjectCard.astro` y `src/styles/cards.css`; modificar `CaseStudies.astro`, `MoreProjects.astro` y `tests/web-home.test.mjs`.
 
 **Consume:** `TechStack` y los campos de la Tarea 2.
-**Produce:** `<article class="card" data-area data-reveal>` con `.card-media`, `.card-body`, `TechStack`, `.card-links` y `<details class="disclosure"><summary>Cómo funciona</summary><div class="disclosure-content">`.
+**Produce:** `<article class="card" data-area data-reveal>` con `.card-media`, `.card-body`, `TechStack`, `.card-links` y `<details class="disclosure"><summary>Detalles</summary><div class="disclosure-content">`.
 
 - [ ] Pruebas: 3 y 7 `article`; en cada uno, imagen con dimensiones y `alt`, frase, y `tech-stack` y enlaces fuera de `<details>`; los casos contienen problema, solución y resultado dentro de `<details>`; «En equipo» fuera de `<details>`; ningún `<details>` lleva `open` ni depende de JavaScript; el título queda fuera de `<summary>`; cada `summary` tiene un nombre accesible con el del proyecto.
 - [ ] `node --test tests/web-home.test.mjs`. Esperado: FAIL.

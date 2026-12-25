@@ -22,11 +22,15 @@
   min-width: 0;
 }
 
+.card-media {
+  overflow: clip;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+}
+
 .card-media img {
   width: 100%;
   aspect-ratio: 16 / 10;
-  border: 1px solid var(--rule);
-  border-radius: var(--radius);
   object-fit: cover;
 }
 
