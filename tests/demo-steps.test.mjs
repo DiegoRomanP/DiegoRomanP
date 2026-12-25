@@ -18,6 +18,7 @@ after(() => server.close());
 const load = (file) => server.ssrLoadModule(`/src/${file}`);
 const render = async (file, props) =>
   renderToString(createElement((await load(file)).default, props)).replaceAll("<!-- -->", "");
+const frames = Array.from({ length: 6 }, (_, index) => ({ src: `/noise-${index}.webp`, alt: `Imagen ${index}` }));
 
 test("clampStep keeps every step inside the available range", async () => {
   const { clampStep } = await load("lib/demo-steps.ts");
@@ -56,4 +57,16 @@ test("the server renders the RAG trace finished, with both outcomes", async () =
   }
   assert.match(html, /data-stage="answer"/);
   assert.match(html, /data-area="rag"/);
+});
+
+test("the server renders the diffusion demo on its last frame", async () => {
+  const html = await render("islands/DiffusionDemo.tsx", { frames });
+  assert.match(html, /data-area="dl"/);
+  assert.match(html, /<input[^>]*type="range"/);
+  assert.match(html, /<input[^>]*value="5"/);
+  assert.match(html, /aria-valuetext="Momento 6 de 6: [^"]+"/);
+  assert.match(html, /<img[^>]*data-active="true"[^>]*alt="Imagen 5"/);
+  assert.equal(html.match(/data-active="true"/g).length, 1);
+  assert.match(html, /Reproducir/);
+  for (const frame of frames) assert.ok(html.includes(frame.src), frame.src);
 });
