@@ -471,7 +471,11 @@ class ProfileReadmeTests(unittest.TestCase):
         self.assertNotRegex(astro_config, r"\badapter\s*:")
         self.assertEqual(
             {path.name for path in DIST_PATH.iterdir()},
-            {"index.html", "_astro", "assets", "landing-preview"},
+            {"index.html", "_astro", "assets", "landing-preview", "proyectos"},
+        )
+        self.assertEqual(
+            {path.relative_to(DIST_PATH / "proyectos").as_posix() for path in (DIST_PATH / "proyectos").rglob("*") if path.is_file()},
+            {f"{study['slug']}/index.html" for study in self.profile["web"]["caseStudies"]},
         )
         preview_file = DIST_PATH / "landing-preview" / "index.html"
         self.assertTrue(preview_file.is_file())

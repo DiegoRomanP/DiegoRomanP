@@ -1,0 +1,52 @@
+---
+import type { ImageMetadata } from "astro";
+import { getImage, Image } from "astro:assets";
+import type { CaseStudy } from "../../types";
+import ArrowIcon from "../ArrowIcon.astro";
+
+interface Props {
+  study: CaseStudy;
+  areaTitle: string;
+  baseUrl: string;
+}
+
+const { study, areaTitle, baseUrl } = Astro.props;
+const images = import.meta.glob<ImageMetadata>("../../assets/cases/**/*.{png,webp}", { eager: true, import: "default" });
+const image = images[`../../assets/cases/${study.image.src}`];
+if (!image) throw new Error(`Falta la imagen ${study.image.src}`);
+const full = await getImage({ src: image });
+const square = image.width === image.height;
+const sizes = square
+  ? "(max-width: 560px) 92vw, 512px"
+  : `(max-width: 700px) 145vw, (max-width: ${image.width}px) 92vw, ${image.width}px`;
+---
+
+<header class:list={["case-header", { "case-header-square": square }]}>
+  <div class="case-band">
+    <div class="case-intro container">
+      <a class="case-back" href={`${baseUrl}#proyectos`}><ArrowIcon /> Todos los proyectos</a>
+      <h1>{study.name}</h1>
+      <div class="case-summary">
+        <p class="case-tagline">{study.tagline}</p>
+        <p class="case-meta">{areaTitle}{study.team && <span>{study.team}</span>}</p>
+        <a class="button case-repo" href={study.repoUrl}>Ver código en GitHub <ArrowIcon direction="up-right" /></a>
+      </div>
+    </div>
+  </div>
+  <figure class="case-shot case-hero-shot">
+    <Image
+      src={image}
+      alt={study.image.alt}
+      widths={[360, 512, 720, 1080, image.width]}
+      sizes={sizes}
+      loading="eager"
+      fetchpriority="high"
+      decoding="sync"
+      style={`view-transition-name: case-${study.slug}`}
+    />
+    <figcaption>
+      <span aria-hidden="true">{study.image.alt}.</span>
+      {!square && <a href={full.src}>Ver captura completa</a>}
+    </figcaption>
+  </figure>
+</header>
