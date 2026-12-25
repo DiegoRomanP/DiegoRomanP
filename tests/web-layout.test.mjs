@@ -66,7 +66,7 @@ test("the mobile menu opens without JavaScript", async () => {
 test("motion is opt-in for people who accept it", () => {
   assert.match(base, /@media \(prefers-reduced-motion: no-preference\)/);
   const outside = base.split("@media (prefers-reduced-motion: no-preference)")[0];
-  assert.doesNotMatch(outside, /animation(?:-timeline|-name)?:|@view-transition/);
+  assert.doesNotMatch(outside, /animation(?:-timeline|-name)?:|@view-transition|transition:[^;]*\btransform\b/);
 });
 
 test("the hero image stays under 150 kB", async () => {

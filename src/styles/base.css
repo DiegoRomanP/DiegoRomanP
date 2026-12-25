@@ -119,7 +119,6 @@ a {
 
 .ui-arrow {
   flex: none;
-  transition: transform 0.25s var(--ease-out);
 }
 
 a:hover > .ui-arrow {
@@ -190,7 +189,6 @@ a:hover > .ui-arrow {
   background: var(--area-rag);
   transform: scaleX(0);
   transform-origin: left;
-  transition: transform 0.3s var(--ease-out);
 }
 
 .site-links a:is(:hover, :focus-visible)::after {
@@ -429,6 +427,11 @@ a:hover > .ui-arrow {
 
   html {
     scroll-behavior: smooth;
+  }
+
+  .ui-arrow,
+  .site-links a::after {
+    transition: transform 0.3s var(--ease-out);
   }
 
   .hero-copy > * {

@@ -89,9 +89,7 @@ test("the main image is prioritized, sized, described and served locally", async
 });
 
 test("an unused demo slot leaves nothing behind", () => {
-  for (const [slug, html] of pages) {
-    assert.doesNotMatch(html, /<div class="case-demo"[^>]*>\s+<\/div>/, slug);
-  }
+  assert.match(pages.get("studyai"), /<div class="case-demo[^>]*><\/div>/);
 });
 
 test("LexiTrace and Difusión mount their demo and StudyAI ships no island", () => {
