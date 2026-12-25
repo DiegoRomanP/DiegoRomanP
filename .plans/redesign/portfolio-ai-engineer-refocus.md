@@ -278,8 +278,8 @@ Comprobado en Chrome y Firefox. Safari queda sin probar: faltan dependencias de 
 
 - [x] Revisar el diff completo con un agente sin contexto previo, frente a las 9 métricas y las restricciones globales: corrección, seguridad, privacidad, accesibilidad, rendimiento y simplicidad.
 - [x] Corregir los hallazgos y repetir las verificaciones afectadas.
-- [ ] Entregar a Diego capturas, tabla de métricas y pendientes. Con su confirmación: estado `terminado` y registro en Engram con la ruta de este plan.
-- [ ] Merge y `git push` solo cuando Diego lo indique.
+- [x] Entregar a Diego capturas, tabla de métricas y pendientes. Con su confirmación: estado `terminado` y registro en Engram con la ruta de este plan.
+- [x] `git push` de la rama autorizado por Diego; pull request #1 abierto. El merge lo decide Diego.
 
 **Revisión (2026-12-25):** 0 hallazgos críticos, 3 importantes y 7 menores. Corregidos: auditoría de privacidad en las cuatro páginas, rechazo de teléfonos y correos no aprobados en los datos, transiciones de `transform` con movimiento reducido, una prueba que no podía fallar, props sin uso, guía para añadir casos y precisión sobre los extras de StudyAI.
 
