@@ -252,6 +252,14 @@ Cada pista carga `frontend-ui-engineering` y `test-driven-development`. Las tres
 
 **Skill:** `superpowers:requesting-code-review`
 
-- [ ] Un revisor nuevo evalúa toda la rama contra las nueve métricas, las restricciones y los cinco riesgos.
-- [ ] Corregir los hallazgos importantes y repetir la Fase 4, paso 1, y las métricas afectadas.
+- [x] Un revisor nuevo evalúa toda la rama contra las nueve métricas, las restricciones y los cinco riesgos.
+- [x] Corregir los hallazgos importantes y repetir la Fase 4, paso 1, y las métricas afectadas.
 - [ ] Diego revisa el resultado en local. Con su confirmación, pasar el plan a `terminado` y registrar la decisión en Engram.
+
+### Resultado del review
+
+Sin hallazgos críticos. Corregidos, con prueba: la impresión en blanco, las anclas de capacidades tapadas por la cabecera y el foco oculto al retroceder con el teclado. También el desbordamiento de tecnologías largas en Capacidades y el recorte de la captura de Jaqaru.
+
+**Pendiente de Diego:** la salida desde `exit 50%` atenúa texto que aún se lee; LexiTrace baja de 4.5:1 durante ese tramo. Propuesta: atenuar solo la imagen.
+
+**Menores aplazados:** las pruebas de movimiento comprueban el CSS y no el comportamiento; `.impeccable/design.json` aún describe las fuentes anteriores.
