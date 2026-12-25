@@ -1,0 +1,31 @@
+---
+import stats from "../../../data/github-stats.json";
+import profile from "../../../data/profile.json";
+import type { WebContent } from "../../types";
+import ArrowIcon from "../ArrowIcon.astro";
+import "../../styles/home.css";
+
+interface Props {
+  web: WebContent;
+  baseUrl: string;
+}
+
+const { web, baseUrl } = Astro.props;
+const { github, linkedin, repositories } = profile.links;
+---
+
+<section class="home-section contact" id="contacto" data-tone="dark">
+  <div class="container">
+    <h2>Hablemos</h2>
+    <p class="contact-invite">Si mi trabajo encaja con lo que buscas, escríbeme.</p>
+    <a class="contact-email" href={`mailto:${web.contact.email}`}>{web.contact.email}</a>
+    <div class="contact-links">
+      <a class="button" href={`${baseUrl}${web.contact.cv}`} download>Descargar CV</a>
+      <a class="button" href={linkedin}>LinkedIn <ArrowIcon direction="up-right" /></a>
+      <a class="button" href={github}>GitHub <ArrowIcon direction="up-right" /></a>
+    </div>
+    <p class="contact-github muted">
+      <a href={repositories}>{stats.metrics.publicOwnedRepositories} repositorios públicos en GitHub</a>
+    </p>
+  </div>
+</section>
