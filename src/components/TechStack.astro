@@ -1,0 +1,25 @@
+---
+import { techIcon } from "../lib/tech-icons";
+import "../styles/tech-stack.css";
+
+interface Props {
+  items: string[];
+  label: string;
+}
+
+const { items, label } = Astro.props;
+const technologies = items.map((name) => ({ name, icon: techIcon(name) }));
+---
+
+<ul class="tech-stack" aria-label={label}>
+  {technologies.map(({ name, icon }) => (
+    <li>
+      {icon && (
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d={icon.path} />
+        </svg>
+      )}
+      <span>{name}</span>
+    </li>
+  ))}
+</ul>
