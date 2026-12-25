@@ -173,7 +173,7 @@ type WebContent = {
 - [x] Implementar. La imagen principal se funde con el fondo en sus cuatro lados mediante `mask-image`, sin bordes visibles. Cabecera `position: sticky` con enlaces a secciones; en móvil, menú con `popover` nativo utilizable sin JS (sustituye a `<details>`: se cierra con Escape y al pulsar fuera).
 - [x] Botones de la portada: `Ver proyectos`, `Descargar CV`, `Contacto`.
 - [x] Medir con Playwright las métricas 1 y 3.
-- [ ] Capturas a 390 y 1440 px en ambos temas y **parada para el visto bueno visual de Diego** antes de la Fase 3.
+- [x] Capturas a 390 y 1440 px en ambos temas y **parada para el visto bueno visual de Diego** antes de la Fase 3.
 - [x] Commits: `feat: add shared layout grid and area color tokens` y `feat: add role-focused hero and sticky header`.
 
 ## Fase 3 — Contenido (tres pistas paralelas)
@@ -199,8 +199,8 @@ type WebContent = {
 - [x] Copiar desde los repositorios públicos: `mesa-evidencia-desktop-1440.png` de LexiTrace; `02-inicio` y `09-sesion-estudio` de StudyAI (las otras dos muestran pantallas vacías); `evidencia/denoising.gif`, `muestras_64.png` y `previews/step_*.png` de Difusión. Revisar cada imagen: sin datos personales ni claves.
 - [x] Extraer 6 fotogramas de `denoising.gif` como `difusion/noise-0.webp` … `noise-5.webp`.
 - [x] Compilar con `lualatex` una copia de `cv/main_fullstack_ia.tex` sin teléfono, fuera de ambos repositorios, y copiar solo el PDF. `/main_fullstack_ia.*` sigue ignorado.
-- [ ] Prueba: el único PDF en `dist` es `assets/cv-diego-roman.pdf`, y ni su texto ni sus metadatos contienen el teléfono. **Diego revisa el PDF antes del commit.**
-- [ ] Commits: `feat: add case study media` y `feat: add public CV without phone number`.
+- [x] Prueba: el único PDF en `dist` es `assets/cv-diego-roman.pdf`, y ni su texto ni sus metadatos contienen el teléfono. **Diego revisa el PDF antes del commit.**
+- [x] Commits: `feat: add case study media` y `feat: add public CV without phone number`.
 
 ### Tarea 6 (pista B): páginas de caso
 
@@ -250,11 +250,27 @@ type WebContent = {
 
 **Skills:** `superpowers:verification-before-completion`, `documentation-and-adrs`
 
-- [ ] `npm run preview` y Playwright en las 4 páginas, a los 7 anchos y en ambos temas. Registrar métricas 1 a 8 en una tabla.
-- [ ] Recorrido con teclado, sin JavaScript, con movimiento reducido, zoom al 200 % y entrada directa por URL y por ancla.
-- [ ] Revisar consola, red y registros del servidor.
-- [ ] Actualizar `.docs/frontend/portfolio-architecture.md`, `DESIGN.md` y `PRODUCT.md`, que hoy prohíbe publicar el correo.
-- [ ] Commit: `docs: update portfolio architecture and design system`.
+- [x] `npm run preview` y Playwright en las 4 páginas, a los 7 anchos y en ambos temas. Registrar métricas 1 a 8 en una tabla.
+- [x] Recorrido con teclado, sin JavaScript, con movimiento reducido, zoom al 200 % y entrada directa por URL y por ancla.
+- [x] Revisar consola, red y registros del servidor.
+- [x] Actualizar `.docs/frontend/portfolio-architecture.md`, `DESIGN.md` y `PRODUCT.md`, que hoy prohíbe publicar el correo.
+- [x] Commit: `docs: update portfolio architecture and design system`.
+
+**Resultados (2026-12-25, `npm run preview`, 4 páginas × 7 anchos × 2 temas = 56 cargas):**
+
+| Métrica | Resultado |
+|---|---|
+| 1. Mensaje visible sin scroll | Sí, en los 7 anchos |
+| 2. Casos con imagen y página | 3 de 3 |
+| 3. Alineación y márgenes | Diferencia de 0 px |
+| 4. Responsive | Sin desbordamiento; portada a 390 px: 8 331 px |
+| 5. JavaScript gzip | Portada y StudyAI 3,9 kB; LexiTrace 75,2 kB; Difusión 74,9 kB |
+| 6. Rendimiento | LCP máximo 604 ms; CLS máximo 0,012; imagen principal 91 kB |
+| 7. Accesibilidad | Contraste AA, incluido el texto sobre la imagen en 13 anchos; teclado completo; sin animación con movimiento reducido; zoom al 200 % sin cortes |
+| 8. Compartir | Metadatos completos e imágenes de 1200×630 en las 4 páginas |
+| 9. Calidad | Verificaciones en 0; 65 pruebas de Node y 13 de Python; sin errores de consola ni peticiones externas |
+
+Comprobado en Chrome y Firefox. Safari queda sin probar: faltan dependencias de WebKit en el equipo.
 
 ## Fase 6 — Code review final (bloqueante)
 
