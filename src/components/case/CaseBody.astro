@@ -2,6 +2,7 @@
 import { getImage, Image } from "astro:assets";
 import session from "../../assets/cases/studyai/sesion.png";
 import type { CaseStudy } from "../../types";
+import Disclosure from "../Disclosure.astro";
 
 interface Props {
   study: CaseStudy;
@@ -45,8 +46,7 @@ const fullSession = await getImage({ src: session });
     <ol class="case-decisions">
       {study.decisions.map(({ title, reason }) => (
         <li data-reveal>
-          <h3>{title}</h3>
-          <p>{reason}</p>
+          <Disclosure label={title}><p>{reason}</p></Disclosure>
         </li>
       ))}
     </ol>
@@ -62,12 +62,5 @@ const fullSession = await getImage({ src: session });
   <section class="case-row container">
     <h2>Límites</h2>
     <p class="case-lead">{study.limits}</p>
-  </section>
-
-  <section class="case-row container">
-    <h2>Stack</h2>
-    <ul class="case-stack">
-      {study.stack.map((tool) => <li>{tool}</li>)}
-    </ul>
   </section>
 </div>
