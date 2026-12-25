@@ -346,7 +346,7 @@ class ProfileReadmeTests(unittest.TestCase):
                 self._assert_page_is_private_and_local(source, page)
 
         css_font_urls = re.findall(r'url\("(/DiegoRomanP/assets/fonts/[^"]+\.woff2)"\)', self.css)
-        self.assertGreaterEqual(len(css_font_urls), 6)
+        self.assertEqual(len(css_font_urls), 4)
         for font_url in css_font_urls:
             with self.subTest(font=font_url):
                 self.assertTrue((DIST_PATH / font_url.removeprefix(BASE_PATH)).is_file(), font_url)

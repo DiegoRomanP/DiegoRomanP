@@ -163,6 +163,16 @@ function validateReadmeShowcase(showcase, username) {
   }
 }
 
+function assertStack(stack, label) {
+  if (!Array.isArray(stack) || stack.length === 0) fail(`stack de ${label} debe incluir tecnologías.`);
+  for (const name of stack) assertNonEmptyString(name, `stack de ${label}`);
+}
+
+function assertTagline(tagline, label) {
+  assertNonEmptyString(tagline, `tagline de ${label}`);
+  if (tagline.split(/\s+/).length > 8) fail(`tagline de ${label} no puede superar ocho palabras.`);
+}
+
 function assertArea(value, label) {
   if (!AREAS.includes(value)) {
     fail(`${label} debe ser una de estas áreas: ${AREAS.join(", ")}.`);
@@ -180,15 +190,17 @@ export function validateWebContent(web, username) {
     fail("web.caseStudies debe mantener los casos en el orden aprobado.");
   }
   for (const study of web.caseStudies) {
-    for (const key of ["name", "tagline", "problem", "solution", "result", "limits"]) {
+    for (const key of ["name", "problem", "solution", "result", "limits"]) {
       assertNonEmptyString(study[key], `${key} de ${study.slug}`);
     }
+    assertTagline(study.tagline, study.slug);
+    assertStack(study.stack, study.slug);
     assertArea(study.area, `area de ${study.slug}`);
     assertOwnGitHubUrl(study.repoUrl, username, `repoUrl de ${study.slug}`);
     assertNonEmptyString(study.image?.src, `image.src de ${study.slug}`);
     assertNonEmptyString(study.image?.alt, `image.alt de ${study.slug}`);
-    if (!study.decisions?.length || !study.stack?.length) {
-      fail(`${study.slug} debe incluir decisiones y stack.`);
+    if (!study.decisions?.length) {
+      fail(`${study.slug} debe incluir decisiones.`);
     }
     for (const decision of study.decisions) {
       assertNonEmptyString(decision.title, `decisión de ${study.slug}`);
@@ -201,6 +213,11 @@ export function validateWebContent(web, username) {
 
   for (const project of web.moreProjects) {
     assertNonEmptyString(project.name, "web.moreProjects[].name");
+    if (!/^[a-z0-9-]+$/.test(project.slug ?? "")) fail(`slug de ${project.name} no es válido.`);
+    assertTagline(project.tagline, project.name);
+    assertStack(project.stack, project.name);
+    assertNonEmptyString(project.image?.src, `image.src de ${project.name}`);
+    assertNonEmptyString(project.image?.alt, `image.alt de ${project.name}`);
     assertNonEmptyString(project.summary, `summary de ${project.name}`);
     assertArea(project.area, `area de ${project.name}`);
     assertOwnGitHubUrl(project.url, username, `url de ${project.name}`);
@@ -212,6 +229,7 @@ export function validateWebContent(web, username) {
   }
   for (const capability of web.capabilities) {
     assertNonEmptyString(capability.title, "web.capabilities[].title");
+    assertStack(capability.stack, capability.title);
     assertNonEmptyString(capability.summary, `summary de ${capability.title}`);
     if (!capability.evidence?.length) fail(`${capability.title} debe enlazar al menos una evidencia.`);
     for (const { label, href } of capability.evidence) {

@@ -40,12 +40,12 @@ test("each case tells the whole story in order", () => {
     const text = textOf(mainOf(pages.get(study.slug)));
     const story = [
       study.tagline,
+      ...study.stack,
       study.problem,
       study.solution,
       ...study.decisions.flatMap(({ title, reason }) => [title, reason]),
       study.result,
       study.limits,
-      ...study.stack,
     ];
     let position = 0;
     for (const part of story) {
@@ -54,7 +54,33 @@ test("each case tells the whole story in order", () => {
       position = found + part.length;
     }
     const sections = [...mainOf(pages.get(study.slug)).matchAll(/<h2\b[^>]*>(.*?)<\/h2>/gs)].map(([, title]) => title.trim());
-    assert.deepEqual(sections, ["Problema", "Solución", "Decisiones", "Resultado", "Límites", "Stack"]);
+    assert.deepEqual(sections, ["Problema", "Solución", "Decisiones", "Resultado", "Límites"]);
+  }
+});
+
+test("the stack stays visible in the header next to the tagline", () => {
+  for (const { slug, tagline, stack } of web.caseStudies) {
+    const main = mainOf(pages.get(slug));
+    const [header] = main.match(/<header\b.*?<\/header>/s);
+    assert.ok(header.includes(tagline), slug);
+    assert.doesNotMatch(header, /<details\b/);
+    assert.equal(main.match(/<ul class="tech-stack"/g).length, 1, slug);
+    const [, list] = header.match(/<ul class="tech-stack"[^>]*>(.*?)<\/ul>/s);
+    assert.deepEqual([...list.matchAll(/<span\b[^>]*>(.*?)<\/span>/gs)].map(([, name]) => name), stack);
+    assert.match(list, /<svg\b[^>]*aria-hidden="true"/);
+  }
+});
+
+test("each decision shows its title and folds its reason", () => {
+  for (const { slug, decisions } of web.caseStudies) {
+    const [list] = mainOf(pages.get(slug)).match(/<ol class="case-decisions".*?<\/ol>/s);
+    const folds = [...list.matchAll(/<details\b([^>]*)>\s*<summary\b[^>]*>(.*?)<\/summary>(.*?)<\/details>/gs)];
+    assert.deepEqual(
+      folds.map(([, , title, reason]) => ({ title: textOf(title).trim(), reason: textOf(reason).trim() })),
+      decisions,
+    );
+    for (const [, attributes] of folds) assert.doesNotMatch(attributes, /\bopen\b/);
+    assert.doesNotMatch(list, /<h[1-6]\b/);
   }
 });
 
@@ -116,4 +142,14 @@ test("page styles win over base styles whatever the stylesheet order", async () 
   assert.equal(files.length, 1);
   const css = await readFile(join(outDir, "_astro", files[0]), "utf8");
   assert.ok(css.indexOf("@layer base{") !== -1 && css.indexOf("@layer base{") < css.indexOf(".button{"));
+});
+
+test("the compiled scroll animations keep a duration", async () => {
+  const [file] = (await readdir(join(outDir, "_astro"))).filter((name) => name.startsWith("BaseLayout") && name.endsWith(".css"));
+  const css = await readFile(join(outDir, "_astro", file), "utf8");
+  const [, rule] = css.match(/\[data-reveal\]\{([^}]*)\}/);
+  assert.match(rule, /reveal/);
+  assert.match(rule, /leave/);
+  assert.doesNotMatch(rule, /(?<![\d.])0s,0s;animation-timing|animation-duration:0s/);
+  assert.doesNotMatch(css, /animation:[^;}]*(?:view|scroll)\(/);
 });

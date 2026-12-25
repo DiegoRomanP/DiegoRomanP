@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { readFile } from "node:fs/promises";
+import { readFile, stat } from "node:fs/promises";
 import test from "node:test";
 import { validateProfileData } from "../scripts/check-profile-data.mjs";
 
@@ -66,4 +66,45 @@ test("phone numbers and other emails are rejected anywhere in the profile texts"
     rejects((copy) => { copy.web.caseStudies[0].limits = leak; }, /teléfono|correo/);
     rejects((copy) => { copy.intro = leak; }, /teléfono|correo/);
   }
+});
+
+const PROJECTS = [
+  ["LexiTrace", "Respuestas legales con su fuente", null],
+  ["StudyAI", "De tus apuntes a un plan de estudio", null],
+  ["Difusión desde cero", "Del ruido a una imagen", null],
+  ["What-AI-Do", "Mira qué hacen tus agentes", ["TypeScript", "MCP", "SQLite"], "what-ai-do"],
+  ["Save a Life", "Conecta hospitales y donantes", ["React", "Node.js", "Express", "Supabase", "PostgreSQL"], "save-a-life"],
+  ["Jaqaru Aprende", "Aprende jaqaru sin conexión", ["Python", "FastAPI", "Preact", "TypeScript", "PostgreSQL"], "jaqaru-aprende"],
+  ["Context IA Obsidian", "IA dentro de tus notas", ["TypeScript", "Obsidian"], "context-ia-obsidian"],
+  ["LegalHub PE", "Claude Code para derecho peruano", ["Claude Code", "Bash"], "legalhub-pe"],
+  ["Give me some Credit", "Predice el riesgo crediticio", ["Python", "XGBoost", "FastAPI", "Streamlit", "Docker"], "give-me-some-credit"],
+  ["Operación Tigre", "Videojuego 3D y 2D", ["Python", "Pygame", "OpenGL"], "operacion-tigre"],
+];
+
+test("every project has its approved tagline, stack and slug", () => {
+  const projects = [...profile.web.caseStudies, ...profile.web.moreProjects];
+  assert.equal(projects.length, PROJECTS.length);
+  PROJECTS.forEach(([name, tagline, stack, slug], index) => {
+    assert.equal(projects[index].name, name);
+    assert.equal(projects[index].tagline, tagline);
+    if (stack) assert.deepEqual(projects[index].stack, stack, name);
+    if (slug) assert.equal(projects[index].slug, slug);
+  });
+});
+
+test("every additional project has a described image under 150 kB", async () => {
+  for (const { slug, image } of profile.web.moreProjects) {
+    assert.equal(image.src, `${slug}.webp`);
+    assert.ok(image.alt.trim(), slug);
+    const { size } = await stat(new URL(`../src/assets/projects/${image.src}`, import.meta.url));
+    assert.ok(size <= 150 * 1024, `${slug}: ${size} B`);
+  }
+});
+
+test("projects and capabilities without the visual fields are rejected", () => {
+  for (const field of ["slug", "tagline", "stack", "image"]) {
+    rejects(({ web }) => { delete web.moreProjects[0][field]; }, new RegExp(field));
+  }
+  rejects(({ web }) => { web.capabilities[0].stack = []; }, /stack/);
+  rejects(({ web }) => { web.moreProjects[0].tagline = "Una frase de más de ocho palabras no cabe"; }, /ocho palabras/);
 });

@@ -21,8 +21,19 @@ export type CaseStudy = {
   repoUrl: string;
   image: { src: string; alt: string };
 };
-export type WebProject = { name: string; area: Area; summary: string; url: string; liveUrl?: string; team?: string };
-export type Capability = { area: Area; title: string; summary: string; evidence: { label: string; href: string }[] };
+export type WebProject = {
+  slug: string;
+  name: string;
+  area: Area;
+  tagline: string;
+  summary: string;
+  stack: string[];
+  image: { src: string; alt: string };
+  url: string;
+  liveUrl?: string;
+  team?: string;
+};
+export type Capability = { area: Area; title: string; summary: string; stack: string[]; evidence: { label: string; href: string }[] };
 export type Certificate = { name: string; issuer: string; period: string; tier: "main" | "secondary" };
 export type WebContent = {
   hero: { role: string; pitch: string };

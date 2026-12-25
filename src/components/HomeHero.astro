@@ -28,7 +28,6 @@ const roleParts = web.hero.role.split(/(AI Engineering|Software Engineering)/);
       <p class="hero-role">
         {roleParts.map((part, index) => (index % 2 === 1 ? <strong>{part}</strong> : part))}
       </p>
-      <p class="hero-pitch">{web.hero.pitch}</p>
       <div class="hero-actions">
         <a class="button button-primary" href="#proyectos">Ver proyectos <ArrowIcon /></a>
         <a class="button" href={`${baseUrl}${web.contact.cv}`} download>Descargar CV</a>

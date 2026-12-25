@@ -7,13 +7,14 @@
 html {
   background: var(--page);
   text-size-adjust: 100%;
+  scroll-padding-top: calc(var(--header-height) + 1rem);
 }
 
 body {
   margin: 0;
   background: var(--page);
   color: var(--ink);
-  font: 400 1.0625rem/1.6 var(--font-body);
+  font: 400 1.125rem/1.6 var(--font-body);
 }
 
 h1,
@@ -35,7 +36,7 @@ h1,
 h2,
 h3 {
   font-family: var(--font-display);
-  font-weight: 400;
+  font-weight: 600;
   line-height: 1.08;
   letter-spacing: -0.015em;
   text-wrap: balance;
@@ -56,13 +57,18 @@ a {
   color: inherit;
 }
 
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 :focus-visible {
   outline: 3px solid var(--area-dl);
   outline-offset: 3px;
-}
-
-[id] {
-  scroll-margin-top: calc(var(--header-height) + 1rem);
 }
 
 [data-tone="dark"] {
@@ -100,7 +106,7 @@ a {
   padding: 0.5rem 1.5rem;
   border: 1px solid var(--muted);
   border-radius: var(--radius);
-  font-weight: 700;
+  font-weight: 600;
   text-decoration: none;
   transition: background-color 0.2s, border-color 0.2s, color 0.2s;
 }
@@ -144,7 +150,7 @@ a:hover > .ui-arrow {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  font: 400 1.375rem/1 var(--font-display);
+  font: 600 1.375rem/1 var(--font-display);
   text-decoration: none;
   white-space: nowrap;
 }
@@ -156,7 +162,7 @@ a:hover > .ui-arrow {
   border-radius: var(--radius);
   background: transparent;
   color: inherit;
-  font: 700 1rem/1 var(--font-body);
+  font: 600 1rem/1 var(--font-body);
   cursor: pointer;
 }
 
@@ -221,7 +227,7 @@ a:hover > .ui-arrow {
 .theme-btn[aria-pressed="true"] {
   background: var(--surface-alt);
   color: var(--ink);
-  font-weight: 700;
+  font-weight: 600;
   text-decoration: underline;
   text-underline-offset: 0.3em;
 }
@@ -259,9 +265,9 @@ a:hover > .ui-arrow {
 }
 
 .hero h1 {
-  font-size: clamp(3.5rem, 10.5vw, 9.5rem);
-  line-height: 0.92;
-  letter-spacing: -0.035em;
+  font-size: clamp(3rem, 8vw, 7rem);
+  line-height: 1;
+  letter-spacing: -0.03em;
 }
 
 .hero-role {
@@ -277,12 +283,6 @@ a:hover > .ui-arrow {
 
 .hero-role strong:last-of-type {
   color: var(--area-full);
-}
-
-.hero-pitch {
-  margin-top: 1rem;
-  color: var(--muted);
-  font-size: 1.125rem;
 }
 
 .hero-actions {
@@ -306,7 +306,7 @@ a:hover > .ui-arrow {
   min-height: 3.5rem;
   padding-block: 0.75rem;
   border-top: 2px solid var(--area);
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1.3;
   text-decoration: none;
   transition: color 0.2s;
@@ -401,7 +401,7 @@ a:hover > .ui-arrow {
 @media (max-width: 420px) {
   .hero-actions .button {
     flex: 1 1 40%;
-    padding-inline: 1rem;
+    padding-inline: 0.5rem;
   }
 
   .hero-actions .button-primary {
@@ -409,7 +409,13 @@ a:hover > .ui-arrow {
   }
 }
 
-@media (prefers-reduced-motion: no-preference) {
+@media print {
+  .skip-link {
+    display: none;
+  }
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
   @view-transition {
     navigation: auto;
   }
@@ -427,6 +433,31 @@ a:hover > .ui-arrow {
 
   html {
     scroll-behavior: smooth;
+    interpolate-size: allow-keywords;
+  }
+
+  .card-media img {
+    transition: scale 300ms var(--ease-out);
+  }
+
+  .card:is(:hover, :focus-within) .card-media img {
+    scale: 1.03;
+  }
+
+  .disclosure summary::before {
+    transition: rotate 320ms var(--ease-out);
+  }
+
+  .disclosure::details-content {
+    block-size: 0;
+    overflow: clip;
+    opacity: 0;
+    transition: block-size 320ms var(--ease-out), opacity 320ms var(--ease-out), content-visibility 320ms allow-discrete;
+  }
+
+  .disclosure[open]::details-content {
+    block-size: auto;
+    opacity: 1;
   }
 
   .ui-arrow,
@@ -452,7 +483,10 @@ a:hover > .ui-arrow {
 
   @supports (animation-timeline: scroll()) {
     .hero-media img {
-      animation: drift linear both;
+      animation-name: drift;
+      animation-duration: 1ms;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
       animation-timeline: scroll(root block);
       animation-range: 0 100vh;
     }
@@ -460,9 +494,22 @@ a:hover > .ui-arrow {
 
   @supports ((animation-timeline: view()) and (animation-range: entry)) {
     [data-reveal] {
-      animation: reveal linear both;
-      animation-timeline: view(block);
-      animation-range: entry 0% entry 30%;
+      animation: reveal 1ms linear backwards, leave 1ms linear forwards;
+      animation-timeline: view(block 0px);
+      animation-range: entry 0% entry 60%, exit 50% exit 100%;
+    }
+
+    [data-reveal]:has(details[open]) {
+      animation-name: reveal, none;
+    }
+
+    .card-media {
+      animation-name: grow;
+      animation-duration: 1ms;
+      animation-timing-function: linear;
+      animation-fill-mode: backwards;
+      animation-timeline: view(block 0px);
+      animation-range: entry 0% entry 60%;
     }
   }
 
@@ -481,7 +528,20 @@ a:hover > .ui-arrow {
   @keyframes reveal {
     from {
       opacity: 0;
-      transform: translateY(1.75rem);
+      transform: translateY(3rem);
+    }
+  }
+
+  @keyframes leave {
+    to {
+      opacity: 0.25;
+      transform: translateY(-2rem);
+    }
+  }
+
+  @keyframes grow {
+    from {
+      scale: 0.94;
     }
   }
 }
