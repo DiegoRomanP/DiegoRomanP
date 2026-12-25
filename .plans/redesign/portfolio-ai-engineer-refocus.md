@@ -196,7 +196,7 @@ type WebContent = {
 
 **Archivos:** crear `src/assets/cases/{lexitrace,studyai,difusion}/*`, `public/assets/og/{home,lexitrace,studyai,difusion}.png`, `public/assets/cv-diego-roman.pdf`; modificar `tests/test_profile.py`.
 
-- [ ] Copiar desde los repositorios públicos: `mesa-evidencia-desktop-1440.png` de LexiTrace; `02-inicio`, `07-plan`, `09-sesion-estudio` y `14-estadisticas` de StudyAI; `evidencia/denoising.gif`, `muestras_64.png` y `previews/step_*.png` de Difusión. Revisar cada imagen: sin datos personales ni claves.
+- [ ] Copiar desde los repositorios públicos: `mesa-evidencia-desktop-1440.png` de LexiTrace; `02-inicio` y `09-sesion-estudio` de StudyAI (las otras dos muestran pantallas vacías); `evidencia/denoising.gif`, `muestras_64.png` y `previews/step_*.png` de Difusión. Revisar cada imagen: sin datos personales ni claves.
 - [ ] Extraer 6 fotogramas de `denoising.gif` como `difusion/noise-0.webp` … `noise-5.webp`.
 - [ ] Compilar con `lualatex` una copia de `cv/main_fullstack_ia.tex` sin teléfono, fuera de ambos repositorios, y copiar solo el PDF. `/main_fullstack_ia.*` sigue ignorado.
 - [ ] Prueba: el único PDF en `dist` es `assets/cv-diego-roman.pdf`, y ni su texto ni sus metadatos contienen el teléfono. **Diego revisa el PDF antes del commit.**
