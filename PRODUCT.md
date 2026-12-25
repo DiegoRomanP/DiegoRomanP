@@ -27,7 +27,7 @@ Portafolio personal de un estudiante de Ciencia de la Computación enfocado en A
 
 ## Capabilities and Constraints
 
-- **Contenido de la web:** la clave `web` de `data/profile.json` define la portada (tres casos, siete proyectos más, cuatro capacidades, trayectoria, certificados y contacto) y las tres páginas de caso (`lexitrace`, `studyai`, `difusion`). La web prioriza; `README.md` conserva el catálogo completo.
+- **Contenido de la web:** la clave `web` de `data/profile.json` define la portada (tres casos y siete proyectos más, todos con imagen, frase y stack; cuatro capacidades, trayectoria, certificados y contacto) y las tres páginas de caso (`lexitrace`, `studyai`, `difusion`). La web prioriza; `README.md` conserva el catálogo completo.
 - **Rendimiento y privacidad estrictos:** recursos 100% locales bajo `/DiegoRomanP/` (cero peticiones a terceros en la web, cero trackers, cero `img.shields.io` remotos en HTML/CSS; los badges y widgets visuales se renderizan localmente), JavaScript first-party acotado por página (`<= 35 kB` gzip; `<= 100 kB` en los casos con demostración interactiva), carga rápida (LCP/CLS/INP optimizados).
 - **Tema y movimiento:** soporte de tema claro, oscuro y sistema (`prefers-color-scheme` + control accesible `>= 44×44px`), transiciones de scroll y animaciones fluidas que degradan limpiamente con `prefers-reduced-motion: reduce` y sin JavaScript.
 - **Compatibilidad de datos y CI:** preservar la estructura validada en `data/profile.json` (`profile.projects` + `readmeShowcase`), los SVG generados por `scripts/github-stats.mjs`, la paridad de `README.md` (`npm run readme:check`) y el artefacto estático sin archivos privados ni secretos (`main_fullstack_ia.*` excluido).
