@@ -300,16 +300,15 @@ test("Astro uses one shared profile, static Pages base, system theme and reduced
   assert.doesNotMatch(page + layout, /styles\/(?:global|portfolio|exhibition)\.css|img\.shields\.io/);
   assert.doesNotMatch(preview, /BaseLayout|styles\/(?:base|tokens)\.css/);
   assert.match(layout, /<html lang="es" data-theme="system"/);
-  assert.match(layout, /assets\/fonts\/inria-serif-400-latin\.woff2/);
-  assert.match(layout, /assets\/fonts\/gothic-a1-400-latin\.woff2/);
+  assert.match(layout, /assets\/fonts\/ibm-plex-sans-400-latin\.woff2/);
+  assert.match(layout, /assets\/fonts\/ibm-plex-sans-600-latin\.woff2/);
 
   assert.match(config, /output:\s*["']static["']/);
   assert.match(config, /base:\s*["']\/DiegoRomanP\/["']/);
   assert.match(config, /site:\s*["']https:\/\/diegoromanp\.github\.io["']/);
 
-  for (const family of ["Inria Serif", "Gothic A1", "JetBrains Mono"]) {
-    assert.ok(css.includes(`font-family: "${family}"`), family);
-  }
+  assert.match(css, /font-family: "IBM Plex Sans"/);
+  assert.doesNotMatch(css + layout, /Inria|Gothic|JetBrains|--font-mono/i);
   assert.match(css, /:focus-visible/);
   assert.match(css, /\.theme-btn\s*\{[^}]*min-width:\s*44px;[^}]*min-height:\s*44px;/s);
   assert.match(css, /@supports \(animation-timeline:\s*scroll\(\)\)/);
