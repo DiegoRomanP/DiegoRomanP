@@ -72,7 +72,7 @@ Un portafolio personal que se entiende mirando: imagen, nombre, frase e iconos d
 
 ## Movimiento
 
-- Entrada por scroll: opacidad, 48 px y escala de la imagen desde 0.94. Salida: opacidad hasta 0.25 y 32 px. Una tarjeta abierta no se atenúa al salir.
+- Entrada por scroll: opacidad, 48 px y escala de la imagen desde 0.94. Salida: 32 px hacia arriba, y solo la imagen baja a opacidad 0.25, para que el texto conserve su contraste. Una tarjeta abierta no tiene efecto de salida.
 - Los desplegables animan su altura y opacidad en 320 ms; es la única propiedad de tamaño que se anima.
 - La imagen de una tarjeta crece a 1.03 con el puntero o el foco. Las transiciones entre páginas duran 320 ms.
 - Todo se desactiva con `prefers-reduced-motion: reduce`.
