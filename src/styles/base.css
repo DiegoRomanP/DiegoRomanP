@@ -504,12 +504,16 @@ a:hover > .ui-arrow {
     }
 
     .card-media {
-      animation-name: grow;
+      animation-name: grow, fade;
       animation-duration: 1ms;
       animation-timing-function: linear;
-      animation-fill-mode: backwards;
+      animation-fill-mode: backwards, forwards;
       animation-timeline: view(block 0px);
-      animation-range: entry 0% entry 60%;
+      animation-range: entry 0% entry 60%, exit 50% exit 100%;
+    }
+
+    [data-reveal]:has(details[open]) .card-media {
+      animation-name: grow, none;
     }
   }
 
@@ -534,8 +538,13 @@ a:hover > .ui-arrow {
 
   @keyframes leave {
     to {
-      opacity: 0.25;
       transform: translateY(-2rem);
+    }
+  }
+
+  @keyframes fade {
+    to {
+      opacity: 0.25;
     }
   }
 

@@ -89,7 +89,10 @@ test("scroll motion covers entry and exit and spares open cards", () => {
   assert.match(supported, /\[data-reveal\]\s*\{[^}]*animation:\s*reveal 1ms linear backwards,\s*leave 1ms linear forwards;[^}]*animation-timeline:\s*view\(block 0px\);[^}]*animation-range:\s*entry 0% entry 60%,\s*exit 50% exit 100%;/);
   assert.match(supported, /\[data-reveal\]:has\(details\[open\]\)\s*\{[^}]*animation-name:\s*reveal, none;/);
   assert.match(motion, /@keyframes reveal\s*\{\s*from\s*\{\s*opacity:\s*0;\s*transform:\s*translateY\(3rem\);/);
-  assert.match(motion, /@keyframes leave\s*\{\s*to\s*\{\s*opacity:\s*0\.25;\s*transform:\s*translateY\(-2rem\);/);
+  assert.match(motion, /@keyframes leave\s*\{\s*to\s*\{\s*transform:\s*translateY\(-2rem\);\s*\}/);
+  assert.match(motion, /@keyframes fade\s*\{\s*to\s*\{\s*opacity:\s*0\.25;\s*\}/);
+  assert.match(supported, /\.card-media\s*\{[^}]*animation-name:\s*grow, fade;[^}]*animation-range:\s*entry 0% entry 60%, exit 50% exit 100%;/);
+  assert.match(supported, /\[data-reveal\]:has\(details\[open\]\) \.card-media\s*\{[^}]*animation-name:\s*grow, none;/);
   assert.doesNotMatch(outside, /opacity:\s*0;|data-reveal/);
 });
 

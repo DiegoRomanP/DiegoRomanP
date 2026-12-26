@@ -76,7 +76,7 @@ El stack nuevo sale de los README y lenguajes de cada repositorio. ChromaDB, XGB
 | Momento | Efecto |
 |---|---|
 | Entrada por scroll | opacidad 0 → 1 y 48 px hacia arriba; imagen de escala 0.94 a 1; rango `entry 0%` a `entry 60%` |
-| Salida por scroll | opacidad 1 → 0.25 y 32 px hacia arriba; rango `exit 50%` a `exit 100%` |
+| Salida por scroll | 32 px hacia arriba; solo la imagen baja a opacidad 0.25; rango `exit 50%` a `exit 100%` |
 | Tarjeta abierta | sin efecto de salida, para no atenuar lo que se está leyendo |
 | Abrir y cerrar | altura y opacidad, 320 ms; el indicador gira 45° |
 | Puntero o foco | la imagen escala a 1.03 en 300 ms |
@@ -260,6 +260,6 @@ Cada pista carga `frontend-ui-engineering` y `test-driven-development`. Las tres
 
 Sin hallazgos críticos. Corregidos, con prueba: la impresión en blanco, las anclas de capacidades tapadas por la cabecera y el foco oculto al retroceder con el teclado. También el desbordamiento de tecnologías largas en Capacidades y el recorte de la captura de Jaqaru.
 
-**Pendiente de Diego:** la salida desde `exit 50%` atenúa texto que aún se lee; LexiTrace baja de 4.5:1 durante ese tramo. Propuesta: atenuar solo la imagen.
+**Salida, decidido por Diego el 2026-12-25:** se atenúa solo la imagen, porque atenuar la tarjeta entera bajaba el texto de 4.5:1 mientras aún se leía.
 
 **Menores aplazados:** las pruebas de movimiento comprueban el CSS y no el comportamiento; `.impeccable/design.json` aún describe las fuentes anteriores.
