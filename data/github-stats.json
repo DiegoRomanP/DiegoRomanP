@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-21T17:58:45.909Z",
+  "generatedAt": "2026-12-28T19:12:56.138Z",
   "sources": {
     "profile": "https://api.github.com/users/DiegoRomanP",
     "repositories": "https://api.github.com/users/DiegoRomanP/repos?type=owner&per_page=100"
   },
   "profile": {
     "url": "https://github.com/DiegoRomanP",
-    "followers": 8
+    "followers": 7
   },
   "repositories": [
     {
@@ -47,6 +47,12 @@
       "language": "Jupyter Notebook"
     },
     {
+      "name": "ExplainMe",
+      "url": "https://github.com/DiegoRomanP/ExplainMe",
+      "stars": 0,
+      "language": "TypeScript"
+    },
+    {
       "name": "Game-Jam-3Personas-hacen-un-Tigre",
       "url": "https://github.com/DiegoRomanP/Game-Jam-3Personas-hacen-un-Tigre",
       "stars": 0,
@@ -67,6 +73,12 @@
     {
       "name": "Implement-of-FaceNet-in-recognition-faces",
       "url": "https://github.com/DiegoRomanP/Implement-of-FaceNet-in-recognition-faces",
+      "stars": 0,
+      "language": "Python"
+    },
+    {
+      "name": "IsHealthy",
+      "url": "https://github.com/DiegoRomanP/IsHealthy",
       "stars": 0,
       "language": "Python"
     },
@@ -171,12 +183,18 @@
       "url": "https://github.com/DiegoRomanP/Titanic-dataset-s-analysis",
       "stars": 0,
       "language": "Jupyter Notebook"
+    },
+    {
+      "name": "What-AI-Do",
+      "url": "https://github.com/DiegoRomanP/What-AI-Do",
+      "stars": 0,
+      "language": "TypeScript"
     }
   ],
   "metrics": {
-    "publicOwnedRepositories": 27,
+    "publicOwnedRepositories": 30,
     "stars": 1,
-    "followers": 8,
+    "followers": 7,
     "languages": [
       {
         "name": "Jupyter Notebook",
@@ -184,11 +202,11 @@
       },
       {
         "name": "Python",
-        "count": 9
+        "count": 10
       },
       {
         "name": "TypeScript",
-        "count": 3
+        "count": 5
       },
       {
         "name": "Shell",

@@ -7,7 +7,7 @@
   <p>
     <a href="https://diegoromanp.github.io/DiegoRomanP/"><img src="https://img.shields.io/badge/Portafolio-Web-0F766E?style=for-the-badge&amp;logo=astro&amp;logoColor=white" alt="Portafolio web de Diego Román" /></a>
     <a href="https://www.linkedin.com/in/diego-osvaldo-roman-palomino/"><img src="https://img.shields.io/badge/LinkedIn-Diego_Rom%C3%A1n-0A66C2?style=for-the-badge&amp;logo=linkedin&amp;logoColor=white" alt="Perfil de LinkedIn de Diego Román" /></a>
-    <a href="https://github.com/DiegoRomanP?tab=repositories"><img src="https://img.shields.io/badge/Repositorios-27_p%C3%BAblicos-1E293B?style=for-the-badge&amp;logo=github&amp;logoColor=white" alt="Repositorios públicos en GitHub de Diego Román" /></a>
+    <a href="https://github.com/DiegoRomanP?tab=repositories"><img src="https://img.shields.io/badge/Repositorios-30_p%C3%BAblicos-1E293B?style=for-the-badge&amp;logo=github&amp;logoColor=white" alt="Repositorios públicos en GitHub de Diego Román" /></a>
     <a href="https://github.com/DiegoRomanP"><img src="https://img.shields.io/badge/UNI-Ciencia_de_la_Computaci%C3%B3n-4338CA?style=for-the-badge&amp;logo=academia&amp;logoColor=white" alt="Ciencia de la Computación en la UNI" /></a>
     <a href="https://www.linkedin.com/in/diego-osvaldo-roman-palomino/"><img src="https://img.shields.io/badge/Ingl%C3%A9s-C1_(ICPNA)-B45309?style=for-the-badge" alt="Nivel de inglés avanzado C1 con formación en ICPNA" /></a>
   </p>
@@ -141,11 +141,11 @@ Estudiante de Ciencia de la Computación en la Universidad Nacional de Ingenier�
   </picture>
 </div>
 
-Actualizado: **2026-12-21 17:58 UTC**. Snapshot verificable desde el [perfil público](https://api.github.com/users/DiegoRomanP) y los [repositorios propios](https://api.github.com/users/DiegoRomanP/repos?type=owner&per_page=100) en la API de GitHub: **27** repositorios propios públicos (sin forks) · **1** estrella · **8** seguidores.
+Actualizado: **2026-12-28 19:12 UTC**. Snapshot verificable desde el [perfil público](https://api.github.com/users/DiegoRomanP) y los [repositorios propios](https://api.github.com/users/DiegoRomanP/repos?type=owner&per_page=100) en la API de GitHub: **30** repositorios propios públicos (sin forks) · **1** estrella · **7** seguidores.
 
 El lenguaje principal declarado se cuenta una vez por repositorio; los que no informan lenguaje quedan fuera del denominador. No representa bytes de código ni nivel de dominio.
 
-**Conteos por repositorio:** Jupyter Notebook: 10 · Python: 9 · TypeScript: 3 · Shell: 2 · Java: 1 · JavaScript: 1.
+**Conteos por repositorio:** Jupyter Notebook: 10 · Python: 10 · TypeScript: 5 · Shell: 2 · Java: 1 · JavaScript: 1.
 
 ## Stack Tecnológico
 
